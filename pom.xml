@@ -85,8 +85,8 @@
     <ph-ubl.version>10.2.0</ph-ubl.version>
     <ph-web.version>11.5.2</ph-web.version>
     <peppol-commons.version>13.4.0-SNAPSHOT</peppol-commons.version>
-    <peppol-reporting.version>5.0.0-SNAPSHOT</peppol-reporting.version>
-    <peppol-ap-support.version>2.5.0-SNAPSHOT</peppol-ap-support.version>
+    <peppol-reporting.version>5.0.0</peppol-reporting.version>
+    <peppol-ap-support.version>2.5.0</peppol-ap-support.version>
   </properties>
 
   <dependencyManagement>
