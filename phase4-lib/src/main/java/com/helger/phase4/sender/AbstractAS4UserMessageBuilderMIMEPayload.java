@@ -38,6 +38,7 @@ import com.helger.phase4.incoming.IAS4IncomingReceiverConfiguration;
 import com.helger.phase4.incoming.crypto.AS4IncomingSecurityConfiguration;
 import com.helger.phase4.incoming.crypto.IAS4IncomingSecurityConfiguration;
 import com.helger.phase4.logging.Phase4LoggerFactory;
+import com.helger.phase4.messaging.http.AS4HttpResponseTooLargeException;
 import com.helger.phase4.messaging.http.AS4HttpUnauthorizedException;
 import com.helger.phase4.util.AS4ResourceHelper;
 import com.helger.phase4.util.Phase4Exception;
@@ -279,6 +280,11 @@ public abstract class AbstractAS4UserMessageBuilderMIMEPayload <IMPLTYPE extends
     {
       // HTTP 401 - a retry is not feasible
       throw new Phase4Exception ("The peer responded with HTTP 401", ex).setRetryFeasible (false);
+    }
+    catch (final AS4HttpResponseTooLargeException ex)
+    {
+      // The same response would be received again - a retry is not feasible
+      throw new Phase4Exception ("The HTTP response of the peer is too large", ex).setRetryFeasible (false);
     }
     catch (final Exception ex)
     {

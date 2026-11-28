@@ -123,6 +123,8 @@ public final class HttpRetryClassifierTest
                 HttpRetryClassifier.classifyException (new RequestFailedException ("x")));
     assertSame (EHttpRetryClassification.NO_RETRY,
                 HttpRetryClassifier.classifyException (new AS4HttpUnauthorizedException ("x")));
+    assertSame (EHttpRetryClassification.NO_RETRY,
+                HttpRetryClassifier.classifyException (new AS4HttpResponseTooLargeException (100)));
   }
 
   @Test

@@ -24,7 +24,6 @@ import java.util.Locale;
 import org.apache.hc.core5.http.Header;
 import org.apache.hc.core5.http.HttpResponse;
 import org.apache.hc.core5.http.io.HttpClientResponseHandler;
-import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.apache.wss4j.common.ext.WSSecurityException;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -260,7 +259,7 @@ public final class AS4BidirectionalClientHelper
       final HttpResponseData aResponseData = GenericAS4HttpResponseHandler.INSTANCE.handleResponse (aHttpResponse);
 
       // Read response payload
-      final byte [] aResponsePayload = EntityUtils.toByteArray (aResponseData.entity ());
+      final byte [] aResponsePayload = GenericAS4HttpResponseHandler.getEntityBytes (aResponseData.entity ());
 
       // Check for a SOAP Fault independent of the HTTP status code, because non-conforming peers
       // may return a fault with HTTP 200

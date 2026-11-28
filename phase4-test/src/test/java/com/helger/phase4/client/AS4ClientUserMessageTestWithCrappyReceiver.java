@@ -24,7 +24,6 @@ import java.nio.charset.StandardCharsets;
 
 import org.apache.hc.core5.http.HttpEntity;
 import org.apache.hc.core5.http.io.HttpClientResponseHandler;
-import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.apache.wss4j.common.ext.WSSecurityException;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
@@ -40,6 +39,7 @@ import com.helger.phase4.CAS4;
 import com.helger.phase4.attachment.AS4OutgoingAttachment;
 import com.helger.phase4.incoming.mgr.AS4ProfileSelector;
 import com.helger.phase4.logging.Phase4LoggerFactory;
+import com.helger.phase4.messaging.http.GenericAS4HttpResponseHandler;
 import com.helger.phase4.model.ESoapVersion;
 import com.helger.phase4.model.message.MessageHelperMethods;
 import com.helger.phase4.sender.AbstractAS4UserMessageBuilderMIMEPayload;
@@ -128,7 +128,7 @@ public final class AS4ClientUserMessageTestWithCrappyReceiver
 
     final HttpClientResponseHandler <byte []> aResponseHandlerPlain = aHttpResponse -> {
       final HttpEntity aEntity = aHttpResponse.getEntity ();
-      return EntityUtils.toByteArray (aEntity);
+      return GenericAS4HttpResponseHandler.getEntityBytes (aEntity);
     };
 
     // 1

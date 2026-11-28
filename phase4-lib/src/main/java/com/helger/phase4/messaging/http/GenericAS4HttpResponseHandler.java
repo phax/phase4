@@ -24,9 +24,11 @@ import org.apache.hc.core5.http.io.HttpClientResponseHandler;
 import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.apache.hc.core5.http.message.StatusLine;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.http.CHttp;
+import com.helger.phase4.config.AS4Configuration;
 import com.helger.phase4.messaging.http.GenericAS4HttpResponseHandler.HttpResponseData;
 import com.helger.xml.microdom.IMicroDocument;
 import com.helger.xml.microdom.serialize.MicroReader;
@@ -68,13 +70,65 @@ public class GenericAS4HttpResponseHandler implements HttpClientResponseHandler 
     return new HttpResponseData (aStatusLine, aEntity);
   }
 
+  /**
+   * Read the content of an HTTP response entity into memory, rejecting responses that are larger
+   * than the provided maximum size. Other than
+   * {@link EntityUtils#toByteArray(HttpEntity, int)}, an oversized response is never silently
+   * truncated.
+   *
+   * @param aEntity
+   *        The HTTP entity to read. May not be <code>null</code>.
+   * @param nMaxSizeBytes
+   *        The maximum number of bytes to read. A value &lt; 0 means "no limit".
+   * @return The content of the entity. May be <code>null</code> if the entity has no content.
+   * @throws AS4HttpResponseTooLargeException
+   *         if the entity content is larger than the provided maximum size
+   * @throws IOException
+   *         in case of a read error
+   * @since 5.0.0
+   */
+  @Nullable
+  public static byte [] getEntityBytes (@NonNull final HttpEntity aEntity, final int nMaxSizeBytes) throws IOException
+  {
+    if (nMaxSizeBytes < 0 || nMaxSizeBytes == Integer.MAX_VALUE)
+    {
+      // No limit - EntityUtils already rejects content lengths > Integer.MAX_VALUE
+      return EntityUtils.toByteArray (aEntity, Integer.MAX_VALUE);
+    }
+
+    // Read one byte more than allowed to detect an oversized response
+    final byte [] ret = EntityUtils.toByteArray (aEntity, nMaxSizeBytes + 1);
+    if (ret != null && ret.length > nMaxSizeBytes)
+      throw new AS4HttpResponseTooLargeException (nMaxSizeBytes);
+    return ret;
+  }
+
+  /**
+   * Read the content of an HTTP response entity into memory, rejecting responses that are larger
+   * than {@link AS4Configuration#getOutgoingResponseMaxSizeBytes()}.
+   *
+   * @param aEntity
+   *        The HTTP entity to read. May not be <code>null</code>.
+   * @return The content of the entity. May be <code>null</code> if the entity has no content.
+   * @throws AS4HttpResponseTooLargeException
+   *         if the entity content is larger than the configured maximum size
+   * @throws IOException
+   *         in case of a read error
+   * @since 5.0.0
+   */
+  @Nullable
+  public static byte [] getEntityBytes (@NonNull final HttpEntity aEntity) throws IOException
+  {
+    return getEntityBytes (aEntity, AS4Configuration.getOutgoingResponseMaxSizeBytes ());
+  }
+
   @NonNull
   public static HttpClientResponseHandler <byte []> getHandlerByteArray ()
   {
     return aHttpResponse -> {
       // Accepts all response codes
       final HttpResponseData aResponseData = INSTANCE.handleResponse (aHttpResponse);
-      return EntityUtils.toByteArray (aResponseData.entity);
+      return getEntityBytes (aResponseData.entity);
     };
   }
 
@@ -84,7 +138,7 @@ public class GenericAS4HttpResponseHandler implements HttpClientResponseHandler 
     return aHttpResponse -> {
       // Accepts all response codes
       final HttpResponseData aResponseData = INSTANCE.handleResponse (aHttpResponse);
-      final byte [] aXMLBytes = EntityUtils.toByteArray (aResponseData.entity);
+      final byte [] aXMLBytes = getEntityBytes (aResponseData.entity);
       return MicroReader.readMicroXML (aXMLBytes);
     };
   }

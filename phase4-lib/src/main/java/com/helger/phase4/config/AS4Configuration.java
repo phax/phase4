@@ -191,6 +191,16 @@ public final class AS4Configuration
   public static final String PROPERTY_PHASE4_INCOMING_STRICT_MESSAGE_IDS = "phase4.incoming.strict.messageids";
   public static final boolean DEFAULT_PHASE4_INCOMING_STRICT_MESSAGE_IDS = true;
 
+  /**
+   * The int property for the maximum size of the HTTP response to an outgoing message, in bytes, if
+   * the response is read into memory (e.g. a Receipt, an Error or a SOAP Fault). Larger responses
+   * are rejected and not retried. A value &lt; 0 disables the check.
+   *
+   * @since 5.0.0
+   */
+  public static final String PROPERTY_PHASE4_OUTGOING_RESPONSE_MAX_SIZE_BYTES = "phase4.outgoing.response.maxsize.bytes";
+  public static final int DEFAULT_PHASE4_OUTGOING_RESPONSE_MAX_SIZE_BYTES = 100 * CGlobal.BYTES_PER_MEGABYTE;
+
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (AS4Configuration.class);
 
   private static final MultiConfigurationValueProvider VP = ConfigFactory.createDefaultValueProvider ();
@@ -326,7 +336,6 @@ public final class AS4Configuration
    * @since 5.0.0
    */
   @NonNull
-  @SuppressWarnings ("removal")
   public static EAS4IncomingDuplicateHandling getIncomingDuplicateHandling ()
   {
     final String sValue = getConfig ().getAsString (PROPERTY_PHASE4_INCOMING_DUPLICATE_HANDLING);
@@ -599,5 +608,18 @@ public final class AS4Configuration
   {
     return getConfig ().getAsBoolean (PROPERTY_PHASE4_INCOMING_STRICT_MESSAGE_IDS,
                                       DEFAULT_PHASE4_INCOMING_STRICT_MESSAGE_IDS);
+  }
+
+  /**
+   * @return The maximum size of the HTTP response to an outgoing message, in bytes, if the response
+   *         is read into memory. Defaults to {@link #DEFAULT_PHASE4_OUTGOING_RESPONSE_MAX_SIZE_BYTES}.
+   *         A value &lt; 0 means "no limit".
+   * @since 5.0.0
+   */
+  @CheckForSigned
+  public static int getOutgoingResponseMaxSizeBytes ()
+  {
+    return getConfig ().getAsInt (PROPERTY_PHASE4_OUTGOING_RESPONSE_MAX_SIZE_BYTES,
+                                  DEFAULT_PHASE4_OUTGOING_RESPONSE_MAX_SIZE_BYTES);
   }
 }

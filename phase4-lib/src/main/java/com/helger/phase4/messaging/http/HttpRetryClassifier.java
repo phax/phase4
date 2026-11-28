@@ -95,7 +95,7 @@ public final class HttpRetryClassifier
   public static EHttpRetryClassification classifyException (@NonNull final IOException ex)
   {
     // phase4 specific exception that must never be retried
-    if (ex instanceof AS4HttpUnauthorizedException)
+    if (ex instanceof AS4HttpUnauthorizedException || ex instanceof AS4HttpResponseTooLargeException)
       return EHttpRetryClassification.NO_RETRY;
 
     // An HTTP response was received - decide on the status code. Must be checked before
