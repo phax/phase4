@@ -21,7 +21,6 @@ import java.nio.charset.StandardCharsets;
 import org.apache.hc.client5.http.classic.methods.HttpPost;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
 import org.apache.hc.core5.http.ContentType;
-import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.slf4j.Logger;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
@@ -42,6 +41,7 @@ import com.helger.phase4.crypto.IAS4CryptoFactory;
 import com.helger.phase4.logging.Phase4LoggerFactory;
 import com.helger.phase4.messaging.crypto.AS4Encryptor;
 import com.helger.phase4.messaging.crypto.AS4Signer;
+import com.helger.phase4.messaging.http.GenericAS4HttpResponseHandler;
 import com.helger.phase4.messaging.http.HttpMimeMessageEntity;
 import com.helger.phase4.messaging.http.HttpXMLEntity;
 import com.helger.phase4.messaging.mime.AS4MimeMessage;
@@ -179,7 +179,7 @@ public final class MainOldAS4Client
         }
 
         // re-instantiate if you want to see the request that is getting sent
-        LOGGER.info (EntityUtils.toString (aPost.getEntity ()));
+        LOGGER.info (GenericAS4HttpResponseHandler.getEntityString (aPost.getEntity (), -1));
 
         final String sResponse = aClient.execute (aPost,
                                                   new ResponseHandlerString (ContentType.APPLICATION_XML.withCharset (StandardCharsets.UTF_8)));

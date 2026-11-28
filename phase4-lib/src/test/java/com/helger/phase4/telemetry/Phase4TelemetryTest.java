@@ -30,7 +30,6 @@ import java.time.Duration;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.apache.hc.core5.http.ContentType;
-import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.apache.hc.core5.http.io.entity.StringEntity;
 import org.apache.wss4j.common.crypto.Crypto;
 import org.jspecify.annotations.NonNull;
@@ -61,6 +60,7 @@ import com.helger.phase4.incoming.crypto.AS4IncomingSecurityConfiguration;
 import com.helger.phase4.incoming.mgr.AS4ProfileSelector;
 import com.helger.phase4.messaging.http.BasicHttpPoster;
 import com.helger.phase4.messaging.http.EHttpRetryClassification;
+import com.helger.phase4.messaging.http.GenericAS4HttpResponseHandler;
 import com.helger.phase4.messaging.http.HttpRetrySettings;
 import com.helger.phase4.model.pmode.resolve.AS4DefaultPModeResolver;
 import com.helger.phase4.util.Phase4Exception;
@@ -222,7 +222,7 @@ public final class Phase4TelemetryTest
                                                                                      "msgid",
                                                                                      new HttpRetrySettings ().setMaxRetries (2)
                                                                                                              .setDurationBeforeRetry (Duration.ofMillis (10)),
-                                                                                     aHttpResponse -> EntityUtils.toString (aHttpResponse.getEntity ()),
+                                                                                     aHttpResponse -> GenericAS4HttpResponseHandler.getEntityString (aHttpResponse.getEntity ()),
                                                                                      null,
                                                                                      null,
                                                                                      null);

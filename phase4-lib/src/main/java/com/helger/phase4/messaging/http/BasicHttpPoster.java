@@ -31,7 +31,6 @@ import org.apache.hc.core5.http.Header;
 import org.apache.hc.core5.http.HttpEntity;
 import org.apache.hc.core5.http.HttpHeaders;
 import org.apache.hc.core5.http.io.HttpClientResponseHandler;
-import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.apache.hc.core5.http.io.entity.HttpEntityWrapper;
 import org.apache.hc.core5.http.message.StatusLine;
 import org.jspecify.annotations.NonNull;
@@ -265,6 +264,7 @@ public class BasicHttpPoster implements IHttpPoster
     final StopWatch aSW = StopWatch.createdStarted ();
     LOGGER.info ("Starting to transmit AS4 Message to '" + sURL + "'");
 
+    @SuppressWarnings ("resource")
     final ITelemetrySpan aSpan = Telemetry.startSpan (CPhase4Telemetry.SPAN_HTTP_SEND, ETelemetrySpanKind.CLIENT);
     IOException aCaughtException = null;
     RuntimeException aCaughtRuntimeException = null;
@@ -357,7 +357,7 @@ public class BasicHttpPoster implements IHttpPoster
           ret.append (aHeader.getName ()).append (": ").append (aHeader.getValue ()).append (CHttp.EOL);
         ret.append (CHttp.EOL);
         if (aHttpEntity.isRepeatable ())
-          ret.append (EntityUtils.toString (aHttpEntity));
+          ret.append (GenericAS4HttpResponseHandler.getEntityString (aHttpEntity, -1));
         else
           ret.append ("## The payload is marked as 'not repeatable' and is the therefore not printed in debugging");
       }
@@ -437,9 +437,8 @@ public class BasicHttpPoster implements IHttpPoster
   /**
    * Wrap the provided response handler, so that an HTTP response with a status code that may be
    * retried is turned into an {@link ExtendedHttpResponseException}. The original handler is
-   * invoked first, so that e.g. a received SOAP Fault can veto the retry via
-   * {@link HttpRetryVeto}. If the server asks to retry later than allowed, the response is handled
-   * as usual.
+   * invoked first, so that e.g. a received SOAP Fault can veto the retry via {@link HttpRetryVeto}.
+   * If the server asks to retry later than allowed, the response is handled as usual.
    */
   @NonNull
   private static <T> HttpClientResponseHandler <T> _createRetryStatusCheckingResponseHandler (@NonNull final HttpClientResponseHandler <? extends T> aResponseHandler,
@@ -465,9 +464,9 @@ public class BasicHttpPoster implements IHttpPoster
         }
 
         final Header aRetryAfterHeader = aHttpResponse.getFirstHeader (HttpHeaders.RETRY_AFTER);
-        final Duration aRetryAfter = aRetryAfterHeader == null ? null
-                                                               : HttpRetryClassifier.getRetryAfterDuration (aRetryAfterHeader.getValue (),
-                                                                                                            Instant.now ());
+        final Duration aRetryAfter = aRetryAfterHeader == null ? null : HttpRetryClassifier.getRetryAfterDuration (
+                                                                                                                   aRetryAfterHeader.getValue (),
+                                                                                                                   Instant.now ());
         if (aRetryAfter != null && aRetryAfter.compareTo (aRetrySettings.getMaxRetryAfter ()) > 0)
         {
           LOGGER.info ("The server asked to retry after " +
@@ -560,8 +559,8 @@ public class BasicHttpPoster implements IHttpPoster
                                               @Nullable final Consumer <? super AS4ConnectionDetails> aConnectionDetailsConsumer) throws IOException
   {
     // Parameter or global one - may still be null
-    final IAS4OutgoingDumper aRealOutgoingDumper = aOutgoingDumper != null ? aOutgoingDumper
-                                                                           : AS4DumpManager.getOutgoingDumper ();
+    final IAS4OutgoingDumper aRealOutgoingDumper = aOutgoingDumper != null ? aOutgoingDumper : AS4DumpManager
+                                                                                                             .getOutgoingDumper ();
 
     // This class holds the effective OutputStream to which the dump is written
     final Wrapper <OutputStream> aDumpOSHolder = new Wrapper <> ();
@@ -599,8 +598,8 @@ public class BasicHttpPoster implements IHttpPoster
 
             // On the last try, a response with a retriable status code is handled as usual
             final HttpClientResponseHandler <? extends T> aRealResponseHandler = _createRetryStatusCheckingResponseHandler (aResponseHandler,
-                                                                                                                             aRetrySettings,
-                                                                                                                             !bLastTry);
+                                                                                                                            aRetrySettings,
+                                                                                                                            !bLastTry);
 
             // Dump only for the first try - the remaining tries
             return sendGenericMessage (sURL,
@@ -655,7 +654,8 @@ public class BasicHttpPoster implements IHttpPoster
               final Duration aIncreased = HttpRetrySettings.getIncreased (aDurationBeforeRetry,
                                                                           aRetrySettings.getRetryIncreaseFactor ());
               final Duration aUpperLimit = aRetrySettings.getDurationBeforeRetry ()
-                                                         .compareTo (aMaxDurationBeforeRetry) > 0 ? aRetrySettings.getDurationBeforeRetry ()
+                                                         .compareTo (aMaxDurationBeforeRetry) > 0 ? aRetrySettings
+                                                                                                                  .getDurationBeforeRetry ()
                                                                                                   : aMaxDurationBeforeRetry;
               aDurationBeforeRetry = aIncreased.compareTo (aUpperLimit) > 0 ? aUpperLimit : aIncreased;
             }
@@ -686,8 +686,7 @@ public class BasicHttpPoster implements IHttpPoster
                                                 nTry,
                                                 nMaxTries,
                                                 aEffectiveDurationBeforeRetry.toMillis (),
-                                                ex)
-                                .isBreak ())
+                                                ex).isBreak ())
               {
                 // Explicitly interrupt retry
                 LOGGER.warn (_getErrorText (sMessageID, sURL, ex));

@@ -28,7 +28,6 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.jspecify.annotations.NonNull;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
@@ -54,6 +53,7 @@ import com.helger.phase4.crypto.ECryptoAlgorithmSignDigest;
 import com.helger.phase4.incoming.AS4IncomingHandler;
 import com.helger.phase4.incoming.mgr.AS4ProfileSelector;
 import com.helger.phase4.logging.Phase4LoggerFactory;
+import com.helger.phase4.messaging.http.GenericAS4HttpResponseHandler;
 import com.helger.phase4.model.ESoapVersion;
 import com.helger.phase4.model.message.MessageHelperMethods;
 import com.helger.phase4.server.AbstractAS4TestSetUp;
@@ -522,8 +522,8 @@ public final class AS4ClientUserMessageTest extends AbstractAS4TestSetUp
     aClient.setMessageIDFactory (() -> sMessageIDPrefix + MessageHelperMethods.createRandomMessageID ());
     final String sMessageID = aClient.createMessageID ();
 
-    assertTrue (EntityUtils.toString (aClient.buildMessage (sMessageID, null).getHttpEntity ())
-                           .contains (sMessageIDPrefix));
+    assertTrue (GenericAS4HttpResponseHandler.getEntityString (aClient.buildMessage (sMessageID, null).getHttpEntity (), -1)
+                                             .contains (sMessageIDPrefix));
   }
 
   @Test

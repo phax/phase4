@@ -20,6 +20,7 @@ import java.io.IOException;
 
 import org.apache.hc.core5.http.ClassicHttpResponse;
 import org.apache.hc.core5.http.HttpEntity;
+import org.apache.hc.core5.http.ParseException;
 import org.apache.hc.core5.http.io.HttpClientResponseHandler;
 import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.apache.hc.core5.http.message.StatusLine;
@@ -120,6 +121,65 @@ public class GenericAS4HttpResponseHandler implements HttpClientResponseHandler 
   public static byte [] getEntityBytes (@NonNull final HttpEntity aEntity) throws IOException
   {
     return getEntityBytes (aEntity, AS4Configuration.getOutgoingResponseMaxSizeBytes ());
+  }
+
+  /**
+   * Read the content of an HTTP entity into a String, rejecting content that has more characters
+   * than the provided maximum. The character set is taken from the entity's content type and
+   * defaults to UTF-8. Other than {@link EntityUtils#toString(HttpEntity, int)}, oversized content
+   * is never silently truncated.
+   *
+   * @param aEntity
+   *        The HTTP entity to read. May not be <code>null</code>.
+   * @param nMaxChars
+   *        The maximum number of characters to read. A value &lt; 0 means "no limit".
+   * @return The content of the entity. May be <code>null</code> if the entity has no content.
+   * @throws AS4HttpResponseTooLargeException
+   *         if the entity content has more characters than the provided maximum
+   * @throws IOException
+   *         in case of a read error
+   * @throws ParseException
+   *         if the content type of the entity cannot be parsed
+   * @since 5.0.0
+   */
+  @Nullable
+  public static String getEntityString (@NonNull final HttpEntity aEntity, final int nMaxChars) throws IOException,
+                                                                                                ParseException
+  {
+    if (nMaxChars < 0 || nMaxChars == Integer.MAX_VALUE)
+    {
+      // No limit - EntityUtils already rejects content lengths > Integer.MAX_VALUE
+      return EntityUtils.toString (aEntity, Integer.MAX_VALUE);
+    }
+
+    // Read one character more than allowed to detect an oversized content
+    final String ret = EntityUtils.toString (aEntity, nMaxChars + 1);
+    if (ret != null && ret.length () > nMaxChars)
+      throw new AS4HttpResponseTooLargeException (nMaxChars);
+    return ret;
+  }
+
+  /**
+   * Read the content of an HTTP response entity into a String, rejecting content that has more
+   * characters than {@link AS4Configuration#getOutgoingResponseMaxSizeBytes()}. As every character
+   * takes at least one byte, this is never stricter than the byte limit of
+   * {@link #getEntityBytes(HttpEntity)}.
+   *
+   * @param aEntity
+   *        The HTTP entity to read. May not be <code>null</code>.
+   * @return The content of the entity. May be <code>null</code> if the entity has no content.
+   * @throws AS4HttpResponseTooLargeException
+   *         if the entity content has more characters than the configured maximum
+   * @throws IOException
+   *         in case of a read error
+   * @throws ParseException
+   *         if the content type of the entity cannot be parsed
+   * @since 5.0.0
+   */
+  @Nullable
+  public static String getEntityString (@NonNull final HttpEntity aEntity) throws IOException, ParseException
+  {
+    return getEntityString (aEntity, AS4Configuration.getOutgoingResponseMaxSizeBytes ());
   }
 
   @NonNull

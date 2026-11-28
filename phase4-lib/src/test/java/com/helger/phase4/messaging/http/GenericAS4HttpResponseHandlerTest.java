@@ -21,8 +21,10 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 import org.apache.hc.core5.http.ContentType;
+import org.apache.hc.core5.http.ParseException;
 import org.apache.hc.core5.http.io.entity.ByteArrayEntity;
 import org.junit.Test;
 
@@ -37,9 +39,17 @@ public final class GenericAS4HttpResponseHandlerTest
 {
   private static final byte [] DATA = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
 
+  // Contains characters that take more than one byte in UTF-8
+  private static final String TEXT = "Grüße aus Österreich";
+
   private static ByteArrayEntity _createEntity ()
   {
     return new ByteArrayEntity (DATA, ContentType.APPLICATION_OCTET_STREAM);
+  }
+
+  private static ByteArrayEntity _createTextEntity ()
+  {
+    return new ByteArrayEntity (TEXT.getBytes (StandardCharsets.UTF_8), ContentType.TEXT_PLAIN.withCharset (StandardCharsets.UTF_8));
   }
 
   @Test
@@ -63,6 +73,34 @@ public final class GenericAS4HttpResponseHandlerTest
       {
         GenericAS4HttpResponseHandler.getEntityBytes (_createEntity (), nMax);
         fail ("Expected an exception for a maximum of " + nMax + " bytes");
+      }
+      catch (final AS4HttpResponseTooLargeException ex)
+      {
+        // expected
+      }
+  }
+
+  @Test
+  public void testGetEntityStringWithinLimit () throws IOException, ParseException
+  {
+    assertEquals (TEXT, GenericAS4HttpResponseHandler.getEntityString (_createTextEntity (), 100));
+    // Exactly the limit - the limit is in characters, not in bytes
+    assertEquals (TEXT, GenericAS4HttpResponseHandler.getEntityString (_createTextEntity (), TEXT.length ()));
+    // No limit
+    assertEquals (TEXT, GenericAS4HttpResponseHandler.getEntityString (_createTextEntity (), -1));
+    assertEquals (TEXT, GenericAS4HttpResponseHandler.getEntityString (_createTextEntity (), Integer.MAX_VALUE));
+    // Configured default
+    assertEquals (TEXT, GenericAS4HttpResponseHandler.getEntityString (_createTextEntity ()));
+  }
+
+  @Test
+  public void testGetEntityStringTooLarge () throws IOException, ParseException
+  {
+    for (final int nMax : new int [] { 0, 1, TEXT.length () - 1 })
+      try
+      {
+        GenericAS4HttpResponseHandler.getEntityString (_createTextEntity (), nMax);
+        fail ("Expected an exception for a maximum of " + nMax + " characters");
       }
       catch (final AS4HttpResponseTooLargeException ex)
       {

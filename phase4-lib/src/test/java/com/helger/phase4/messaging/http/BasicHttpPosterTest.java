@@ -37,7 +37,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.apache.hc.core5.http.ContentType;
-import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.apache.hc.core5.http.io.entity.StringEntity;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -66,7 +65,7 @@ public final class BasicHttpPosterTest
     return aPoster.sendGenericMessage (sURL,
                                        null,
                                        new StringEntity ("request", ContentType.TEXT_PLAIN),
-                                       aResponse -> EntityUtils.toString (aResponse.getEntity ()),
+                                       aResponse -> GenericAS4HttpResponseHandler.getEntityString (aResponse.getEntity ()),
                                        null);
   }
 
@@ -113,7 +112,7 @@ public final class BasicHttpPosterTest
                                                                  aRetrySettings,
                                                                  aResponse -> aResponse.getCode () +
                                                                               ":" +
-                                                                              EntityUtils.toString (aResponse.getEntity ()),
+                                                                              GenericAS4HttpResponseHandler.getEntityString (aResponse.getEntity ()),
                                                                  null,
                                                                  aRetryCallback,
                                                                  null);
@@ -242,7 +241,7 @@ public final class BasicHttpPosterTest
                                                                                        HttpRetryVeto.vetoRetry ();
                                                                                        return aResponse.getCode () +
                                                                                               ":" +
-                                                                                              EntityUtils.toString (aResponse.getEntity ());
+                                                                                              GenericAS4HttpResponseHandler.getEntityString (aResponse.getEntity ());
                                                                                      },
                                                                                      null,
                                                                                      null,
@@ -375,7 +374,7 @@ public final class BasicHttpPosterTest
       final String sResponse = aPoster.sendGenericMessage (sURL,
                                                            null,
                                                            new StringEntity ("request", ContentType.TEXT_PLAIN),
-                                                           x -> EntityUtils.toString (x.getEntity ()),
+                                                           x -> GenericAS4HttpResponseHandler.getEntityString (x.getEntity ()),
                                                            x -> {
                                                              aInvoked.set (true);
                                                              aConnectionDetails.set (x);
