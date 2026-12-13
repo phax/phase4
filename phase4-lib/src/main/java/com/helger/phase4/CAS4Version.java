@@ -16,13 +16,8 @@
  */
 package com.helger.phase4;
 
-import org.slf4j.Logger;
-
 import com.helger.annotation.concurrent.Immutable;
-import com.helger.base.rt.NonBlockingProperties;
-import com.helger.base.rt.PropertiesHelper;
-import com.helger.io.resource.ClassPathResource;
-import com.helger.phase4.logging.Phase4LoggerFactory;
+import com.helger.base.version.BuildVersionInfo;
 
 /**
  * Contains application wide constants.
@@ -37,31 +32,11 @@ public final class CAS4Version
   /** Build timestamp - from properties file */
   public static final String BUILD_TIMESTAMP;
 
-  private static final Logger LOGGER = Phase4LoggerFactory.getLogger (CAS4Version.class);
-
   static
   {
-    String sProjectVersion = null;
-    String sProjectTimestamp = null;
-    final NonBlockingProperties aProps = PropertiesHelper.loadProperties (ClassPathResource.getInputStream ("phase4-version.properties",
-                                                                                                            CAS4Version.class.getClassLoader ()));
-    if (aProps != null)
-    {
-      sProjectVersion = aProps.get ("version");
-      sProjectTimestamp = aProps.get ("timestamp");
-    }
-    if (sProjectVersion == null)
-    {
-      sProjectVersion = "undefined";
-      LOGGER.error ("Failed to load phase4 version number. If that happens during development, please rebuild the project.");
-    }
-    BUILD_VERSION = sProjectVersion;
-    if (sProjectTimestamp == null)
-    {
-      sProjectTimestamp = "undefined";
-      LOGGER.error ("Failed to load phase4 timestamp. If that happens during development, please rebuild the project.");
-    }
-    BUILD_TIMESTAMP = sProjectTimestamp;
+    final BuildVersionInfo aInfo = BuildVersionInfo.readFromClassPath (CAS4Version.class, "phase4-version.properties");
+    BUILD_VERSION = aInfo.getVersion ();
+    BUILD_TIMESTAMP = aInfo.getTimestamp ();
   }
 
   private CAS4Version ()
