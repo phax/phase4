@@ -201,6 +201,18 @@ public final class AS4Configuration
   public static final String PROPERTY_PHASE4_OUTGOING_RESPONSE_MAX_SIZE_BYTES = "phase4.outgoing.response.maxsize.bytes";
   public static final int DEFAULT_PHASE4_OUTGOING_RESPONSE_MAX_SIZE_BYTES = 100 * CGlobal.BYTES_PER_MEGABYTE;
 
+  /**
+   * The boolean property to define if the NRR (<code>NonRepudiationInformation</code>) of a received
+   * AS4 Receipt must match the DSig references of the sent UserMessage. If enabled, a mismatch lets
+   * <code>sendMessageAndCheckForReceipt</code> fail with
+   * <code>EAS4UserMessageSendResult.INVALID_SIGNAL_MESSAGE_RECEIVED</code>. If disabled, a mismatch
+   * is only reported to the signal message validation result handler (which logs it by default).
+   *
+   * @since 5.0.0
+   */
+  public static final String PROPERTY_PHASE4_OUTGOING_STRICT_RECEIPT_NRR = "phase4.outgoing.strict.receiptnrr";
+  public static final boolean DEFAULT_PHASE4_OUTGOING_STRICT_RECEIPT_NRR = true;
+
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (AS4Configuration.class);
 
   private static final MultiConfigurationValueProvider VP = ConfigFactory.createDefaultValueProvider ();
@@ -621,5 +633,18 @@ public final class AS4Configuration
   {
     return getConfig ().getAsInt (PROPERTY_PHASE4_OUTGOING_RESPONSE_MAX_SIZE_BYTES,
                                   DEFAULT_PHASE4_OUTGOING_RESPONSE_MAX_SIZE_BYTES);
+  }
+
+  /**
+   * @return <code>true</code> if a received AS4 Receipt whose NRR does not match the DSig references
+   *         of the sent UserMessage lets sending fail, <code>false</code> if the mismatch should only
+   *         be reported to the signal message validation result handler. Defaults to
+   *         {@value #DEFAULT_PHASE4_OUTGOING_STRICT_RECEIPT_NRR}.
+   * @since 5.0.0
+   */
+  public static boolean isOutgoingStrictReceiptNrr ()
+  {
+    return getConfig ().getAsBoolean (PROPERTY_PHASE4_OUTGOING_STRICT_RECEIPT_NRR,
+                                      DEFAULT_PHASE4_OUTGOING_STRICT_RECEIPT_NRR);
   }
 }

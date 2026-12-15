@@ -174,32 +174,58 @@ public final class ValidatingAS4SignalMsgConsumer implements IAS4IncomingSignalM
         bComparedReferences = true;
 
         final ICommonsList <ReferenceType> aSentDSRefs = m_aClientSetMsg.getBuiltMessage ().getAllDSReferences ();
+        boolean bAnyError = false;
         if (aSentDSRefs.size () != aReceivedNRR.getMessagePartNRInformationCount ())
         {
           m_aResultHandler.onError ("The UserMessage sent out contains " +
                                     aSentDSRefs.size () +
-                                    " DSig references, wheres the received Receipt contains " +
+                                    " DSig references, whereas the received Receipt contains " +
                                     aReceivedNRR.getMessagePartNRInformationCount () +
                                     " DSig references. This will lead to follow-up errors.");
+          bAnyError = true;
         }
 
-        int nRefsFound = 0;
+        // Each sent reference must be matched by exactly one received reference, so that duplicate
+        // received references cannot cover up a missing one
+        final ICommonsList <ReferenceType> aUnmatchedSentDSRefs = aSentDSRefs.getClone ();
         for (final MessagePartNRInformation aInfo : aReceivedNRR.getMessagePartNRInformation ())
         {
           final ReferenceType aReceivedRef = aInfo.getReference ();
+          if (aReceivedRef == null)
+          {
+            m_aResultHandler.onError ("The received Receipt contains a MessagePartNRInformation without a DSig reference: " +
+                                      aInfo);
+            bAnyError = true;
+            continue;
+          }
 
-          // Find by content
-          final ReferenceType aMatchingSentRef = aSentDSRefs.findFirst (x -> areSemanticallyEquivalent (aReceivedRef,
-                                                                                                        x));
-          if (aMatchingSentRef == null)
-            m_aResultHandler.onError ("The received DSig reference was not found in the source list: " + aReceivedRef);
+          // Find by content among the sent references that were not yet matched
+          int nMatchIndex = -1;
+          for (int i = 0; i < aUnmatchedSentDSRefs.size (); ++i)
+            if (areSemanticallyEquivalent (aReceivedRef, aUnmatchedSentDSRefs.get (i)))
+            {
+              nMatchIndex = i;
+              break;
+            }
+
+          if (nMatchIndex < 0)
+          {
+            m_aResultHandler.onError ("The received DSig reference was not found in the sent DSig references or it was received more than once: " +
+                                      aReceivedRef);
+            bAnyError = true;
+          }
           else
-            nRefsFound++;
+            aUnmatchedSentDSRefs.remove (nMatchIndex);
         }
 
-        if (nRefsFound != aSentDSRefs.size ())
-          m_aResultHandler.onError ("No all sent DSig references were found in the received AS4 Receipt message");
-        else
+        for (final ReferenceType aSentRef : aUnmatchedSentDSRefs)
+        {
+          m_aResultHandler.onError ("The sent DSig reference was not found in the received AS4 Receipt message: " +
+                                    aSentRef);
+          bAnyError = true;
+        }
+
+        if (!bAnyError)
           m_aResultHandler.onSuccess ();
       }
     }

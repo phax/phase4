@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
+import com.helger.annotation.Nonempty;
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -35,6 +36,7 @@ import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.phase4.attachment.AS4OutgoingAttachment;
 import com.helger.phase4.client.AS4ClientUserMessage;
+import com.helger.phase4.config.AS4Configuration;
 import com.helger.phase4.ebms3header.Ebms3Property;
 import com.helger.phase4.ebms3header.Ebms3SignalMessage;
 import com.helger.phase4.incoming.IAS4IncomingSignalMessageConsumer;
@@ -94,6 +96,7 @@ public abstract class AbstractAS4UserMessageBuilder <IMPLTYPE extends AbstractAS
 
   protected IAS4IncomingSignalMessageConsumer m_aSignalMsgConsumer;
   protected IAS4SignalMessageValidationResultHandler m_aSignalMsgValidationResultHdl;
+  protected boolean m_bStrictReceiptNrr;
   protected IAS4SoapFaultConsumer m_aSoapFaultConsumer;
 
   /**
@@ -101,7 +104,7 @@ public abstract class AbstractAS4UserMessageBuilder <IMPLTYPE extends AbstractAS
    */
   protected AbstractAS4UserMessageBuilder ()
   {
-    // No additional default values here
+    m_bStrictReceiptNrr = AS4Configuration.isOutgoingStrictReceiptNrr ();
   }
 
   /**
@@ -753,7 +756,9 @@ public abstract class AbstractAS4UserMessageBuilder <IMPLTYPE extends AbstractAS
   /**
    * Set an optional Ebms3 Signal Message validation result handler. This handler is invoked, after
    * the synchronous signal message references were evaluated. This handler cannot modify any
-   * message flow - it is an informational callback only.
+   * message flow - it is an informational callback only. Whether a mismatch lets
+   * {@link #sendMessageAndCheckForReceipt()} fail is controlled by
+   * {@link #strictReceiptNrr(boolean)}.
    *
    * @param aSignalMsgValidationResultHdl
    *        The optional signal message consumer. May be <code>null</code>.
@@ -764,6 +769,39 @@ public abstract class AbstractAS4UserMessageBuilder <IMPLTYPE extends AbstractAS
   public final IMPLTYPE signalMsgValidationResultHdl (@Nullable final IAS4SignalMessageValidationResultHandler aSignalMsgValidationResultHdl)
   {
     m_aSignalMsgValidationResultHdl = aSignalMsgValidationResultHdl;
+    return thisAsT ();
+  }
+
+  /**
+   * @return <code>true</code> if a received AS4 Receipt whose NRR does not match the DSig references
+   *         of the sent UserMessage lets {@link #sendMessageAndCheckForReceipt()} fail,
+   *         <code>false</code> if the mismatch is only reported to the signal message validation
+   *         result handler. The default is taken from
+   *         {@link AS4Configuration#isOutgoingStrictReceiptNrr()}.
+   * @since 5.0.0
+   */
+  public final boolean strictReceiptNrr ()
+  {
+    return m_bStrictReceiptNrr;
+  }
+
+  /**
+   * Define whether a received AS4 Receipt whose NRR (<code>NonRepudiationInformation</code>) does not
+   * match the DSig references of the sent UserMessage lets {@link #sendMessageAndCheckForReceipt()}
+   * fail with {@link EAS4UserMessageSendResult#INVALID_SIGNAL_MESSAGE_RECEIVED}. If disabled, the
+   * mismatch is only reported to the signal message validation result handler, which logs it by
+   * default. This only applies to {@link #sendMessageAndCheckForReceipt()} and not to
+   * {@link #sendMessage()}.
+   *
+   * @param bStrictReceiptNrr
+   *        <code>true</code> to fail on a mismatch, <code>false</code> to only report it.
+   * @return this for chaining
+   * @since 5.0.0
+   */
+  @NonNull
+  public final IMPLTYPE strictReceiptNrr (final boolean bStrictReceiptNrr)
+  {
+    m_bStrictReceiptNrr = bStrictReceiptNrr;
     return thisAsT ();
   }
 
@@ -949,6 +987,7 @@ public abstract class AbstractAS4UserMessageBuilder <IMPLTYPE extends AbstractAS
                                                                     @NonNull final Wrapper <Ebms3SignalMessage> aSignalMsgKeeper)
   {
     final IAS4IncomingSignalMessageConsumer aOriginalSignalMsgConsumer = m_aSignalMsgConsumer;
+    final IAS4SignalMessageValidationResultHandler aOriginalSignalMsgValidationResultHdl = m_aSignalMsgValidationResultHdl;
     final IAS4SoapFaultConsumer aOriginalSoapFaultConsumer = m_aSoapFaultConsumer;
     // Store the received data in aSignalMsgKeeper
     final IAS4IncomingSignalMessageConsumer aInternalSignalMsgConsumer = (aSignalMsg,
@@ -957,6 +996,8 @@ public abstract class AbstractAS4UserMessageBuilder <IMPLTYPE extends AbstractAS
       aSignalMsgKeeper.set (aSignalMsg);
     };
     final Wrapper <AS4SoapFault> aSoapFaultKeeper = new Wrapper <> ();
+    // Store the NRR validation errors of a received Receipt
+    final ICommonsList <String> aNrrErrors = new CommonsArrayList <> ();
 
     try
     {
@@ -974,6 +1015,31 @@ public abstract class AbstractAS4UserMessageBuilder <IMPLTYPE extends AbstractAS
           aInternalSignalMsgConsumer.handleSignalMessage (aSignalMsg, aIncomingMessageMetadata, aIncomingState);
           // and Original
           aOriginalSignalMsgConsumer.handleSignalMessage (aSignalMsg, aIncomingMessageMetadata, aIncomingState);
+        };
+      }
+
+      // this is not thread-safe because m_aSignalMsgValidationResultHdl is modified
+      {
+        // Store the errors and call the original handler (or log, if there is none)
+        final IAS4SignalMessageValidationResultHandler aDelegate = aOriginalSignalMsgValidationResultHdl != null ? aOriginalSignalMsgValidationResultHdl
+                                                                                                                 : new LoggingAS4SignalMsgValidationResultHandler ();
+        m_aSignalMsgValidationResultHdl = new IAS4SignalMessageValidationResultHandler ()
+        {
+          public void onSuccess ()
+          {
+            aDelegate.onSuccess ();
+          }
+
+          public void onError (@NonNull @Nonempty final String sErrorMsg)
+          {
+            aNrrErrors.add (sErrorMsg);
+            aDelegate.onError (sErrorMsg);
+          }
+
+          public void onNotApplicable ()
+          {
+            aDelegate.onNotApplicable ();
+          }
         };
       }
 
@@ -1031,6 +1097,20 @@ public abstract class AbstractAS4UserMessageBuilder <IMPLTYPE extends AbstractAS
 
       if (aSignalMsg.getReceipt () != null)
       {
+        if (aNrrErrors.isNotEmpty ())
+        {
+          if (m_bStrictReceiptNrr)
+          {
+            LOGGER.error ("The NRR of the received AS4 Receipt does not match the sent UserMessage (" +
+                          aNrrErrors.size () +
+                          " error(s)) - treating the Receipt as invalid");
+            return EAS4UserMessageSendResult.INVALID_SIGNAL_MESSAGE_RECEIVED;
+          }
+          LOGGER.warn ("The NRR of the received AS4 Receipt does not match the sent UserMessage (" +
+                       aNrrErrors.size () +
+                       " error(s)), but the strict NRR check is disabled - accepting the Receipt");
+        }
+
         // A receipt was returned - this is deemed success
         return EAS4UserMessageSendResult.SUCCESS;
       }
@@ -1063,6 +1143,7 @@ public abstract class AbstractAS4UserMessageBuilder <IMPLTYPE extends AbstractAS
     {
       // Restore the original values
       m_aSignalMsgConsumer = aOriginalSignalMsgConsumer;
+      m_aSignalMsgValidationResultHdl = aOriginalSignalMsgValidationResultHdl;
       m_aSoapFaultConsumer = aOriginalSoapFaultConsumer;
     }
   }
