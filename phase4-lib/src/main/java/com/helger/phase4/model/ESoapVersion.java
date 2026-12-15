@@ -102,6 +102,25 @@ public enum ESoapVersion
   }
 
   /**
+   * Get the value of the HTTP <code>Accept</code> header to be used in outgoing AS4 requests with
+   * this SOAP version. It contains the mime type of this SOAP version (for plain SOAP responses),
+   * <code>multipart/related</code> (for MIME responses with attachments) and a low-priority
+   * <code>*&#47;*</code>, so that receivers performing content negotiation do not reject the request
+   * with HTTP 406. Example for SOAP 1.2:
+   * <code>application/soap+xml, multipart/related, *&#47;*;q=0.1</code>. See SOAP 1.2 Part 2,
+   * section 7.1.4.
+   *
+   * @return The HTTP <code>Accept</code> header value. Neither <code>null</code> nor empty.
+   * @since 5.0.0
+   */
+  @NonNull
+  @Nonempty
+  public String getHttpAcceptHeaderValue ()
+  {
+    return m_aMimeType.getAsString () + ", " + CMimeType.MULTIPART_RELATED.getAsString () + ", */*;q=0.1";
+  }
+
+  /**
    * @return The human readable version string. Neither <code>null</code> nor empty.
    */
   @NonNull

@@ -895,8 +895,6 @@ public abstract class AbstractAS4UserMessageBuilder <IMPLTYPE extends AbstractAS
     {
       // Default HTTP poster
       aUserMsg.getHttpPoster ().setHttpClientFactory (m_aHttpClientFactory);
-      // Otherwise Oxalis dies
-      aUserMsg.getHttpPoster ().setQuoteHttpHeaders (false);
     }
 
     aUserMsg.setSoapVersion (m_eSoapVersion);

@@ -61,6 +61,7 @@ public final class ESoapVersionTest
     assertFalse (ESoapVersion.SOAP_11.isAS4Default ());
     assertEquals ("1", ESoapVersion.SOAP_11.getMustUnderstandValue (true));
     assertEquals ("0", ESoapVersion.SOAP_11.getMustUnderstandValue (false));
+    assertEquals ("text/xml, multipart/related, */*;q=0.1", ESoapVersion.SOAP_11.getHttpAcceptHeaderValue ());
   }
 
   @Test
@@ -71,6 +72,7 @@ public final class ESoapVersionTest
     assertTrue (ESoapVersion.SOAP_12.isAS4Default ());
     assertEquals ("true", ESoapVersion.SOAP_12.getMustUnderstandValue (true));
     assertEquals ("false", ESoapVersion.SOAP_12.getMustUnderstandValue (false));
+    assertEquals ("application/soap+xml, multipart/related, */*;q=0.1", ESoapVersion.SOAP_12.getHttpAcceptHeaderValue ());
   }
 
   @Test

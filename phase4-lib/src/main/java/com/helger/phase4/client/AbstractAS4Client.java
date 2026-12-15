@@ -37,6 +37,7 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.base.trait.IGenericImplTrait;
 import com.helger.base.wrapper.Wrapper;
+import com.helger.http.CHttpHeader;
 import com.helger.http.header.HttpHeaderMap;
 import com.helger.phase4.crypto.AS4CryptParams;
 import com.helger.phase4.crypto.AS4SigningParams;
@@ -517,6 +518,12 @@ public abstract class AbstractAS4Client <IMPLTYPE extends AbstractAS4Client <IMP
         aBuiltHttpHeaders = new HttpHeaderMap ();
       aBuiltHttpHeaders.addHeader ("X-UseEcsProxy", "1");
     }
+
+    // Always send an Accept header (#422) - unless one is already present
+    if (aBuiltHttpHeaders == null)
+      aBuiltHttpHeaders = new HttpHeaderMap ();
+    if (!aBuiltHttpHeaders.containsHeaders (CHttpHeader.ACCEPT))
+      aBuiltHttpHeaders.addHeader (CHttpHeader.ACCEPT, m_eSoapVersion.getHttpAcceptHeaderValue ());
 
     LOGGER.info ("phase4 --- sending.withretries:start");
 

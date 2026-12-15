@@ -361,8 +361,6 @@ public abstract class AbstractAS4PullRequestBuilder <IMPLTYPE extends AbstractAS
     else
     {
       aPullRequestMsg.getHttpPoster ().setHttpClientFactory (m_aHttpClientFactory);
-      // Otherwise Oxalis dies
-      aPullRequestMsg.getHttpPoster ().setQuoteHttpHeaders (false);
     }
 
     aPullRequestMsg.setSoapVersion (m_eSoapVersion);

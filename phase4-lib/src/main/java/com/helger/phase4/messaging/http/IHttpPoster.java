@@ -77,7 +77,11 @@ public interface IHttpPoster
   /**
    * @return <code>true</code> if HTTP header values should be quoted if they contain forbidden
    *         characters, <code>false</code> if not.
+   * @deprecated Quoting breaks the multipart <code>Content-Type</code> header of MIME messages and
+   *             is not supported by all receivers. Header values are never quoted in the next major
+   *             version.
    */
+  @Deprecated (forRemoval = true, since = "5.0.0")
   boolean isQuoteHttpHeaders ();
 
   /**
@@ -87,7 +91,11 @@ public interface IHttpPoster
    * @param bQuoteHttpHeaders
    *        <code>true</code> to quote them, <code>false</code> to not quote them.
    * @return this for chaining
+   * @deprecated Quoting breaks the multipart <code>Content-Type</code> header of MIME messages and
+   *             is not supported by all receivers. Header values are never quoted in the next major
+   *             version.
    */
+  @Deprecated (forRemoval = true, since = "5.0.0")
   @NonNull
   IHttpPoster setQuoteHttpHeaders (boolean bQuoteHttpHeaders);
 

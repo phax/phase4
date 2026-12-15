@@ -48,6 +48,7 @@ import com.helger.base.timing.StopWatch;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.base.wrapper.Wrapper;
 import com.helger.http.CHttp;
+import com.helger.http.CHttpHeader;
 import com.helger.http.header.HttpHeaderMap;
 import com.helger.httpclient.HttpClientFactory;
 import com.helger.httpclient.HttpClientManager;
@@ -87,6 +88,14 @@ public class BasicHttpPoster implements IHttpPoster
     return new HttpClientFactory (new HttpClientSettings ().setDisableAutomaticRetries (true));
   }
 
+  /**
+   * The default value for quoting HTTP header values.
+   *
+   * @deprecated Quoting breaks the multipart <code>Content-Type</code> header of MIME messages and
+   *             is not supported by all receivers. Header values are never quoted in the next major
+   *             version.
+   */
+  @Deprecated (forRemoval = true, since = "5.0.0")
   public static final boolean DEFAULT_QUOTE_HTTP_HEADERS = false;
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (BasicHttpPoster.class);
 
@@ -152,6 +161,16 @@ public class BasicHttpPoster implements IHttpPoster
     return m_aHttpCustomizer;
   }
 
+  /**
+   * Set an optional customizer that is invoked for every HTTP POST, after the custom HTTP headers
+   * were applied. The only exception is the <code>Accept</code> header of the custom HTTP headers:
+   * it is applied after the customizer and only if the customizer did not set an
+   * <code>Accept</code> header itself.
+   *
+   * @param aHttpCustomizer
+   *        The customizer to use. May be <code>null</code>.
+   * @return this for chaining
+   */
   @NonNull
   public final BasicHttpPoster setHttpCustomizer (@Nullable final Consumer <? super HttpPost> aHttpCustomizer)
   {
@@ -159,11 +178,13 @@ public class BasicHttpPoster implements IHttpPoster
     return this;
   }
 
+  @Deprecated (forRemoval = true, since = "5.0.0")
   public final boolean isQuoteHttpHeaders ()
   {
     return m_bQuoteHttpHeaders;
   }
 
+  @Deprecated (forRemoval = true, since = "5.0.0")
   @NonNull
   public final BasicHttpPoster setQuoteHttpHeaders (final boolean bQuoteHttpHeaders)
   {
@@ -339,7 +360,11 @@ public class BasicHttpPoster implements IHttpPoster
     {
       // Always unify line endings
       // By default quoting is disabled
-      aCustomHttpHeaders.forEachSingleHeader (aPost::addHeader, true, m_bQuoteHttpHeaders);
+      // The Accept header is applied after the customizer
+      aCustomHttpHeaders.forEachSingleHeader ( (sName, sValue) -> {
+        if (!sName.equalsIgnoreCase (CHttpHeader.ACCEPT))
+          aPost.addHeader (sName, sValue);
+      }, true, m_bQuoteHttpHeaders);
     }
 
     aPost.setEntity (aHttpEntity);
@@ -347,6 +372,12 @@ public class BasicHttpPoster implements IHttpPoster
     // Invoke optional customizer
     if (m_aHttpCustomizer != null)
       m_aHttpCustomizer.accept (aPost);
+
+    // Apply the Accept header of the custom headers only, if the customizer did not set one (#422)
+    // Never quote it, because a quoted value is not a valid list of media ranges
+    if (aCustomHttpHeaders != null && !aPost.containsHeader (CHttpHeader.ACCEPT))
+      for (final String sValue : aCustomHttpHeaders.getAllHeaderValues (CHttpHeader.ACCEPT))
+        aPost.addHeader (CHttpHeader.ACCEPT, HttpHeaderMap.getUnifiedValue (sValue, false));
 
     // Debug sending
     AS4HttpDebug.debug (() -> {

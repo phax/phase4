@@ -2137,7 +2137,9 @@ public class AS4RequestHandler implements AutoCloseable
           final Document aAsyncResponse;
           {
             final BasicHttpPoster aSender = new BasicHttpPoster ();
-            final HttpHeaderMap aResponseHttpHeaders = null;
+            // Always send an Accept header (#422)
+            final HttpHeaderMap aResponseHttpHeaders = new HttpHeaderMap ();
+            aResponseHttpHeaders.addHeader (CHttpHeader.ACCEPT, eSoapVersion.getHttpAcceptHeaderValue ());
             // TODO make async send parameters customizable
             final HttpRetrySettings aRetrySettings = new HttpRetrySettings ();
             final Consumer <? super AS4ConnectionDetails> aConnectionDetailsConsumer = null;
