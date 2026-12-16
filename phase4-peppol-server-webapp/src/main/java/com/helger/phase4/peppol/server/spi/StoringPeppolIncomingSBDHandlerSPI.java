@@ -27,6 +27,7 @@ import org.slf4j.Logger;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.base.io.stream.StreamHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringParser;
 import com.helger.collection.CollectionFind;
@@ -82,13 +83,14 @@ public class StoringPeppolIncomingSBDHandlerSPI implements IPhase4PeppolIncoming
 
     // Example code snippets how to get data
     LOGGER.info ("Received a new Peppol Message");
-    LOGGER.info ("  C1 = " + aPeppolSBD.getSenderURIEncoded ());
-    LOGGER.info ("  C2 = " + CertificateHelper.getSubjectCN (aIncomingState.getSigningCertificate ()));
+    LOGGER.info ("  C1 = " + LogEscapeHelper.getEscaped (aPeppolSBD.getSenderURIEncoded ()));
+    LOGGER.info ("  C2 = " +
+                 LogEscapeHelper.getEscaped (CertificateHelper.getSubjectCN (aIncomingState.getSigningCertificate ())));
     LOGGER.info ("  C3 = " + sMyPeppolSeatID);
-    LOGGER.info ("  C4 = " + aPeppolSBD.getReceiverURIEncoded ());
-    LOGGER.info ("  DocType = " + aPeppolSBD.getDocumentTypeURIEncoded ());
-    LOGGER.info ("  Process = " + aPeppolSBD.getProcessURIEncoded ());
-    LOGGER.info ("  CountryC1 = " + aPeppolSBD.getCountryC1 ());
+    LOGGER.info ("  C4 = " + LogEscapeHelper.getEscaped (aPeppolSBD.getReceiverURIEncoded ()));
+    LOGGER.info ("  DocType = " + LogEscapeHelper.getEscaped (aPeppolSBD.getDocumentTypeURIEncoded ()));
+    LOGGER.info ("  Process = " + LogEscapeHelper.getEscaped (aPeppolSBD.getProcessURIEncoded ()));
+    LOGGER.info ("  CountryC1 = " + LogEscapeHelper.getEscaped (aPeppolSBD.getCountryC1 ()));
 
     final IParticipantIdentifier aMLSReceiver;
     if (aPeppolSBD.hasMLSToValue ())
@@ -108,7 +110,7 @@ public class StoringPeppolIncomingSBDHandlerSPI implements IPhase4PeppolIncoming
                                                                                                     sC2SeatID.substring (3));
     }
     if (aMLSReceiver != null)
-      LOGGER.info ("  MLS Receiver = " + aMLSReceiver.getURIEncoded ());
+      LOGGER.info ("  MLS Receiver = " + LogEscapeHelper.getEscaped (aMLSReceiver.getURIEncoded ()));
 
     // Example got that stores the data to disk
     final File aFile = StorageHelper.getStorageFile (aMessageMetadata, ".sbd");
@@ -133,7 +135,9 @@ public class StoringPeppolIncomingSBDHandlerSPI implements IPhase4PeppolIncoming
       if (aMockAction != null)
       {
         // Explicitly return an Error - for testing errors
-        LOGGER.info ("Found MockAction to return AS4 Error with value '" + aMockAction.getValue () + "'");
+        LOGGER.info ("Found MockAction to return AS4 Error with value '" +
+                     LogEscapeHelper.getEscaped (aMockAction.getValue ()) +
+                     "'");
         aProcessingErrorMessages.add (EEbmsError.EBMS_OTHER.errorBuilder (Locale.US)
                                                            .errorCode ("MockAction")
                                                            .errorDetail ("Mock error: " + aMockAction.getValue ())
@@ -149,7 +153,9 @@ public class StoringPeppolIncomingSBDHandlerSPI implements IPhase4PeppolIncoming
       if (aMockError != null)
       {
         // Explicitly return an Error - for testing errors
-        LOGGER.info ("Found MockErrorStatusCode to return error with value '" + aMockError.getValue () + "'");
+        LOGGER.info ("Found MockErrorStatusCode to return error with value '" +
+                     LogEscapeHelper.getEscaped (aMockError.getValue ()) +
+                     "'");
         // Default to HTTP 400
         final int nStatusCode = StringParser.parseInt (aMockError.getValue (), CHttp.HTTP_BAD_REQUEST);
         throw new Phase4IncomingException ("Mock error " + aMockError.getValue ()).setHttpStatusCode (nStatusCode);
@@ -223,11 +229,11 @@ public class StoringPeppolIncomingSBDHandlerSPI implements IPhase4PeppolIncoming
       LOGGER.error ("  Response has " +
                     aEbmsErrorMessages.size () +
                     " errors: " +
-                    aEbmsErrorMessages.getAllMapped (x -> StringHelper.getConcatenatedOnDemand (x.getEbmsError ()
-                                                                                                 .getDescriptionValue (),
-                                                                                                " / ",
-                                                                                                x.getEbmsError ()
-                                                                                                 .getErrorDetail ())));
+                    aEbmsErrorMessages.getAllMapped (x -> LogEscapeHelper.getEscaped (StringHelper.getConcatenatedOnDemand (x.getEbmsError ()
+                                                                                                                             .getDescriptionValue (),
+                                                                                                                            " / ",
+                                                                                                                            x.getEbmsError ()
+                                                                                                                             .getErrorDetail ()))));
     }
 
     if (bResponsePayloadIsAvailable)

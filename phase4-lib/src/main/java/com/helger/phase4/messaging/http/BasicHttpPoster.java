@@ -43,6 +43,7 @@ import com.helger.annotation.WillNotClose;
 import com.helger.base.concurrent.ThreadHelper;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.rt.StackTraceHelper;
 import com.helger.base.timing.StopWatch;
 import com.helger.base.tostring.ToStringGenerator;
@@ -339,7 +340,7 @@ public class BasicHttpPoster implements IHttpPoster
                      " ms. Technical details: " +
                      aCaughtException.getClass ().getName () +
                      " - " +
-                     aCaughtException.getMessage ());
+                     LogEscapeHelper.getEscaped (aCaughtException.getMessage ()));
       }
       else
         LOGGER.info ("Finished transmitting AS4 Message to '" + sURL + "' after " + aSW.getMillis () + " ms");
@@ -534,7 +535,7 @@ public class BasicHttpPoster implements IHttpPoster
            "': " +
            ex.getClass ().getSimpleName () +
            " - " +
-           ex.getMessage ();
+           LogEscapeHelper.getEscaped (ex.getMessage ());
   }
 
   /**

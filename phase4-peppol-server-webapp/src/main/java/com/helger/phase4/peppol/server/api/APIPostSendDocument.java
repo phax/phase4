@@ -25,6 +25,7 @@ import org.slf4j.Logger;
 import com.helger.annotation.Nonempty;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.io.stream.StreamHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.mime.CMimeType;
 import com.helger.peppol.security.PeppolTrustedCA;
@@ -82,15 +83,15 @@ public final class APIPostSendDocument extends AbstractVerifyingAPIExecutor
     LOGGER.info ("Trying to send Peppol " +
                  (m_eStage.isTest () ? "Test" : "Production") +
                  " message from '" +
-                 sSenderID +
+                 LogEscapeHelper.getEscaped (sSenderID) +
                  "' to '" +
-                 sReceiverID +
+                 LogEscapeHelper.getEscaped (sReceiverID) +
                  "' using '" +
-                 sDocTypeID +
+                 LogEscapeHelper.getEscaped (sDocTypeID) +
                  "' and '" +
-                 sProcessID +
+                 LogEscapeHelper.getEscaped (sProcessID) +
                  "' for '" +
-                 sCountryCodeC1 +
+                 LogEscapeHelper.getEscaped (sCountryCodeC1) +
                  "'");
     final Phase4PeppolSendingReport aSendingReport = PeppolSender.sendPeppolMessageCreatingSbdh (m_eStage.getSMLInfo (),
                                                                                                  m_eStage.isTest () ? PeppolTrustedCA.peppolTestAP ()

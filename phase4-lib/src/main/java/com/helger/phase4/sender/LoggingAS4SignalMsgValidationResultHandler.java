@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
 import com.helger.annotation.Nonempty;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.phase4.logging.Phase4LoggerFactory;
 
 /**
@@ -38,7 +39,7 @@ public class LoggingAS4SignalMsgValidationResultHandler implements IAS4SignalMes
 
   public void onError (@NonNull @Nonempty final String sErrorMsg)
   {
-    LOGGER.error (sErrorMsg);
+    LOGGER.error (LogEscapeHelper.getEscaped (sErrorMsg));
   }
 
   public void onNotApplicable ()

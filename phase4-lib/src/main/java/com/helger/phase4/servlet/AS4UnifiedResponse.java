@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.base.debug.GlobalDebug;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.rt.StackTraceHelper;
 import com.helger.http.EHttpMethod;
 import com.helger.http.EHttpVersion;
@@ -56,7 +57,7 @@ public class AS4UnifiedResponse extends UnifiedResponse
                                 @NonNull final String sMsg,
                                 @Nullable final Throwable t)
   {
-    LOGGER.error ("HTTP " + nStatusCode + ": " + sMsg, t);
+    LOGGER.error ("HTTP " + nStatusCode + ": " + LogEscapeHelper.getEscaped (sMsg), t);
 
     String sBody = sMsg;
     // The stack trace is logged above and only returned to the client in debug mode

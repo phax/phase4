@@ -22,6 +22,7 @@ import org.slf4j.Logger;
 
 import com.helger.annotation.Nonempty;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.phase4.logging.Phase4LoggerFactory;
 import com.helger.phase4.model.pmode.IPMode;
@@ -91,7 +92,11 @@ public class MultiHopPModeResolver implements IAS4PModeResolver
       if (ret != null)
       {
         if (LOGGER.isDebugEnabled ())
-          LOGGER.debug ("Resolved the PMode ID '" + sPModeID + "' via the multi-hop unit ID '" + sCandidate + "'");
+          LOGGER.debug ("Resolved the PMode ID '" +
+                        LogEscapeHelper.getEscaped (sPModeID) +
+                        "' via the multi-hop unit ID '" +
+                        LogEscapeHelper.getEscaped (sCandidate) +
+                        "'");
         return ret;
       }
     }

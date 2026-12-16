@@ -36,6 +36,7 @@ import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.array.ArrayHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringHex;
 import com.helger.base.tostring.ToStringGenerator;
@@ -540,7 +541,8 @@ public class AS4TlsConnectionDetails
     {
       // Happens e.g. for anonymous cipher suites - not an error
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("The remote TLS peer is not verified, so no peer details are available: " + ex.getMessage ());
+        LOGGER.debug ("The remote TLS peer is not verified, so no peer details are available: " +
+                      LogEscapeHelper.getEscaped (ex.getMessage ()));
     }
 
     // Only filled if TLS client authentication was used

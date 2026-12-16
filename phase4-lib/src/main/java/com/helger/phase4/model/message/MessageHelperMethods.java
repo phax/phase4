@@ -34,6 +34,7 @@ import com.helger.annotation.RegEx;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.cache.regex.RegExHelper;
 import com.helger.collection.commons.CommonsArrayList;
@@ -311,7 +312,7 @@ public final class MessageHelperMethods
     // The referenced ID may stem from a received message, so it is sent unchanged
     if (StringHelper.isNotEmpty (sRefToMessageID) && !isValidMessageID (sRefToMessageID))
       LOGGER.warn ("The RefToMessageID '" +
-                   sRefToMessageID +
+                   LogEscapeHelper.getEscaped (sRefToMessageID) +
                    "' is not a valid RFC 2822 msg-id (expected 'id-left@id-right' without angle brackets)");
 
     final Ebms3MessageInfo aMessageInfo = new Ebms3MessageInfo ();
@@ -614,9 +615,9 @@ public final class MessageHelperMethods
       if (aRefObj == null)
       {
         LOGGER.error ("Failed to read the content of the 'Reference' node as an XMLDsig Reference object: " +
-                      aRefNode +
+                      LogEscapeHelper.getEscaped (aRefNode.toString ()) +
                       " / " +
-                      XMLWriter.getNodeAsString (aRefNode));
+                      LogEscapeHelper.getEscaped (XMLWriter.getNodeAsString (aRefNode)));
         LOGGER.error ("This will most likely end in invalid non-repudiation of receipt information!");
       }
       else

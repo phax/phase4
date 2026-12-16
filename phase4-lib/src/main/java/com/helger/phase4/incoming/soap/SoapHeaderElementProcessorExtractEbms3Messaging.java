@@ -32,6 +32,7 @@ import org.w3c.dom.Element;
 import com.helger.base.charset.CharsetHelper;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.ESuccess;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.CollectionHelper;
@@ -130,7 +131,9 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
 
     if (StringHelper.isNotEmpty (sRefToMessageID))
       if (sThisMessageID.equals (sRefToMessageID))
-        LOGGER.warn ("MessageID and ReferenceToMessageID are the same (" + sThisMessageID + ")!");
+        LOGGER.warn ("MessageID and ReferenceToMessageID are the same (" +
+                     LogEscapeHelper.getEscaped (sThisMessageID) +
+                     ")!");
 
     // If the message has a non-empty reference to a previous message, and this
     // reference differs from this message's ID, than leg 2 should be used
@@ -185,7 +188,7 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
       if (sPModeMPC != null && !aMPCMgr.containsWithID (sPModeMPC))
       {
         final String sDetails = "Error processing the usermessage, PMode-MPC ID '" + sPModeMPC + "' is invalid!";
-        LOGGER.error (sDetails);
+        LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
         aProcessingErrorMessagesTarget.add (EEbmsError.EBMS_PROCESSING_MODE_MISMATCH.errorBuilder (aLocale)
                                                                                     .errorDetail (sDetails)
                                                                                     .build ());
@@ -257,7 +260,7 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
   {
     final String sRefToMessageID = aMsgInfo.getRefToMessageId ();
     if (sRefToMessageID != null && !MessageHelperMethods.isValidMessageID (sRefToMessageID))
-      LOGGER.warn (_getInvalidMessageIDDetails ("RefToMessageId", sRefToMessageID));
+      LOGGER.warn (LogEscapeHelper.getEscaped (_getInvalidMessageIDDetails ("RefToMessageId", sRefToMessageID)));
   }
 
   private void _notifyPModeResolved (@NonNull final IPMode aPMode)
@@ -287,7 +290,11 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
       final IPMode aPMode = aProvider.findPMode (aSignalMessage);
       if (aPMode != null)
       {
-        LOGGER.info ("Found PMode '" + aPMode.getID () + "' for incoming " + sSignalTypeName + " SignalMessage");
+        LOGGER.info ("Found PMode '" +
+                     LogEscapeHelper.getEscaped (aPMode.getID ()) +
+                     "' for incoming " +
+                     sSignalTypeName +
+                     " SignalMessage");
 
         _notifyPModeResolved (aPMode);
         return aPMode;
@@ -325,7 +332,7 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
       for (final IError aError : aErrorList)
       {
         final String sDetails = "Header error: " + aError.getAsString (aLocale);
-        LOGGER.error (sDetails);
+        LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
         // Clone the error and add an error ID
         aProcessingErrorMessagesTarget.add (EEbmsError.EBMS_INVALID_HEADER.errorBuilder (aLocale)
                                                                           .errorDetail (sDetails,
@@ -388,10 +395,10 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
         aIncomingState.setRefToMessageID (aMsgInfo.getRefToMessageId ());
         aIncomingState.setMessageTimestamp (aMsgInfo.getTimestamp ());
         LOGGER.info ("Incoming AS4 UserMessage has AS4 Message ID '" +
-                     aMsgInfo.getMessageId () +
+                     LogEscapeHelper.getEscaped (aMsgInfo.getMessageId ()) +
                      "'," +
                      (aMsgInfo.getRefToMessageId () != null ? " refers to message with AS4 Message ID '" +
-                                                              aMsgInfo.getRefToMessageId () +
+                                                              LogEscapeHelper.getEscaped (aMsgInfo.getRefToMessageId ()) +
                                                               "'" : "") +
                      " and uses timestamp " +
                      aMsgInfo.getTimestamp ());
@@ -408,13 +415,13 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
               aIncomingState.getMessageMode () == EAS4MessageMode.REQUEST &&
               _isUseLeg1 (aUserMessage))
           {
-            LOGGER.error (sDetails);
+            LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
             aProcessingErrorMessagesTarget.add (EEbmsError.EBMS_INVALID_HEADER.errorBuilder (aLocale)
                                                                               .errorDetail (sDetails)
                                                                               .build ());
             return ESuccess.FAILURE;
           }
-          LOGGER.warn (sDetails);
+          LOGGER.warn (LogEscapeHelper.getEscaped (sDetails));
         }
         _warnOnInvalidRefToMessageID (aMsgInfo);
       }
@@ -495,7 +502,7 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
                                   sAddress +
                                   "' using resolver " +
                                   m_aPModeResolver;
-          LOGGER.error (sDetails);
+          LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
           aProcessingErrorMessagesTarget.add (EEbmsError.EBMS_PROCESSING_MODE_MISMATCH.errorBuilder (aLocale)
                                                                                       .errorDetail (sDetails)
                                                                                       .build ());
@@ -543,7 +550,7 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
           LOGGER.debug ("Using leg " +
                         nLegNum +
                         " for Conversation ID '" +
-                        aUserMessage.getCollaborationInfo ().getConversationId () +
+                        LogEscapeHelper.getEscaped (aUserMessage.getCollaborationInfo ().getConversationId ()) +
                         "'");
         if (aEffectiveLeg == null)
         {
@@ -572,7 +579,7 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
           final String sDetails = "Error processing the UserMessage, effective MPC ID '" +
                                   sEffectiveMPCID +
                                   "' is unknown!";
-          LOGGER.error (sDetails);
+          LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
           aProcessingErrorMessagesTarget.add (EEbmsError.EBMS_VALUE_INCONSISTENT.errorBuilder (aLocale)
                                                                                 .errorDetail (sDetails)
                                                                                 .build ());
@@ -656,9 +663,9 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
             if (aIncomingAttachment == null)
             {
               LOGGER.warn ("Failed to resolve MIME attachment '" +
-                           sAttachmentID +
+                           LogEscapeHelper.getEscaped (sAttachmentID) +
                            "' in list of " +
-                           aAttachments.getAllMapped (WSS4JAttachment::getId));
+                           LogEscapeHelper.getEscaped (aAttachments.getAllMapped (WSS4JAttachment::getId).toString ()));
             }
 
             boolean bMimeTypePresent = false;
@@ -688,7 +695,7 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
                                               "' of attachment '" +
                                               sAttachmentID +
                                               "' is not supported.";
-                      LOGGER.error (sDetails);
+                      LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
                       aProcessingErrorMessagesTarget.add (EEbmsError.EBMS_VALUE_INCONSISTENT.errorBuilder (aLocale)
                                                                                             .errorDetail (sDetails)
                                                                                             .build ());
@@ -713,7 +720,7 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
                                                   "' of attachment '" +
                                                   sAttachmentID +
                                                   "' is not supported";
-                          LOGGER.error (sDetails);
+                          LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
                           aProcessingErrorMessagesTarget.add (EEbmsError.EBMS_VALUE_INCONSISTENT.errorBuilder (aLocale)
                                                                                                 .errorDetail (sDetails)
                                                                                                 .build ());
@@ -734,7 +741,7 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
               final String sDetails = "Error processing the UserMessage, MimeType for a compressed attachment ('" +
                                       sAttachmentID +
                                       "') is not present.";
-              LOGGER.error (sDetails);
+              LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
               aProcessingErrorMessagesTarget.add (EEbmsError.EBMS_VALUE_INCONSISTENT.errorBuilder (aLocale)
                                                                                     .errorDetail (sDetails)
                                                                                     .build ());
@@ -778,16 +785,16 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
         aIncomingState.setRefToMessageID (aMsgInfo.getRefToMessageId ());
         aIncomingState.setMessageTimestamp (aMsgInfo.getTimestamp ());
         LOGGER.info ("Incoming AS4 SignalMessage has AS4 Message ID '" +
-                     aMsgInfo.getMessageId () +
+                     LogEscapeHelper.getEscaped (aMsgInfo.getMessageId ()) +
                      "', refers to message with AS4 Message ID '" +
-                     aMsgInfo.getRefToMessageId () +
+                     LogEscapeHelper.getEscaped (aMsgInfo.getRefToMessageId ()) +
                      "' and uses timestamp " +
                      aMsgInfo.getTimestamp ());
 
         // Invalid IDs of SignalMessages are only warned about, to not disrupt the message exchange
         final String sMessageID = aMsgInfo.getMessageId ();
         if (!MessageHelperMethods.isValidMessageID (sMessageID))
-          LOGGER.warn (_getInvalidMessageIDDetails ("MessageId", sMessageID));
+          LOGGER.warn (LogEscapeHelper.getEscaped (_getInvalidMessageIDDetails ("MessageId", sMessageID)));
         _warnOnInvalidRefToMessageID (aMsgInfo);
       }
 
@@ -802,7 +809,7 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
         {
           // Return value not recognized when MPC is not currently saved
           final String sDetails = "Failed to resolve the PullRequest MPC '" + sMPC + "'";
-          LOGGER.error (sDetails);
+          LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
           aProcessingErrorMessagesTarget.add (EEbmsError.EBMS_VALUE_NOT_RECOGNIZED.errorBuilder (aLocale)
                                                                                   .errorDetail (sDetails)
                                                                                   .build ());
@@ -816,11 +823,11 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
           if (aPMode != null)
           {
             LOGGER.info ("Found PMode '" +
-                         aPMode.getID () +
+                         LogEscapeHelper.getEscaped (aPMode.getID ()) +
                          "' for MPC '" +
-                         sMPC +
+                         LogEscapeHelper.getEscaped (sMPC) +
                          "' in SignalMessage " +
-                         aSignalMessage);
+                         LogEscapeHelper.getEscaped (aSignalMessage.toString ()));
 
             _notifyPModeResolved (aPMode);
             break;
@@ -830,7 +837,7 @@ public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHea
         if (aPMode == null)
         {
           final String sDetails = "Failed to resolve PMode for PullRequest with MPC '" + sMPC + "'";
-          LOGGER.error (sDetails);
+          LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
           aProcessingErrorMessagesTarget.add (EEbmsError.EBMS_VALUE_NOT_RECOGNIZED.errorBuilder (aLocale)
                                                                                   .errorDetail (sDetails)
                                                                                   .build ());

@@ -29,6 +29,7 @@ import org.slf4j.Logger;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.phase4.crypto.IAS4CryptoFactory;
 import com.helger.phase4.logging.Phase4LoggerFactory;
 
@@ -96,14 +97,14 @@ public final class AS4KeyStoreCallbackHandler implements CallbackHandler
       {
         aPasswordCallback.setPassword (sKeyPassword);
         LOGGER.info ("Found keystore password for alias '" +
-                     sKeyStoreAlias +
+                     LogEscapeHelper.getEscaped (sKeyStoreAlias) +
                      "' and usage " +
                      _getUsage (nUsage));
       }
       else
       {
         LOGGER.warn ("Found unsupported keystore alias '" +
-                     sKeyStoreAlias +
+                     LogEscapeHelper.getEscaped (sKeyStoreAlias) +
                      "' and usage " +
                      _getUsage (nUsage));
       }

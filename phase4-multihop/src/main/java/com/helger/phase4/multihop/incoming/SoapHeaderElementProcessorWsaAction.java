@@ -21,6 +21,7 @@ import org.slf4j.Logger;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.ESuccess;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.ICommonsList;
@@ -57,7 +58,9 @@ public class SoapHeaderElementProcessorWsaAction implements ISoapHeaderElementPr
 
     if (!CAS4MultiHop.WSA_ACTION_ONEWAY_RECEIPT.equals (sValue) &&
         !CAS4MultiHop.WSA_ACTION_ONEWAY_ERROR.equals (sValue))
-      LOGGER.warn ("The wsa:Action header of the incoming message is the unexpected value '" + sValue + "'");
+      LOGGER.warn ("The wsa:Action header of the incoming message is the unexpected value '" +
+                   LogEscapeHelper.getEscaped (sValue) +
+                   "'");
 
     aIncomingState.putIn (CAS4MultiHop.STATE_ATTR_WSA_ACTION, sValue);
     return ESuccess.SUCCESS;

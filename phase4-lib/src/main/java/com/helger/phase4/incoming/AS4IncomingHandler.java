@@ -46,6 +46,7 @@ import com.helger.base.io.iface.IHasInputStream;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
 import com.helger.base.io.stream.HasInputStream;
 import com.helger.base.io.stream.StreamHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.spi.ServiceLoaderHelper;
 import com.helger.base.state.ESuccess;
 import com.helger.base.string.StringHelper;
@@ -204,7 +205,7 @@ public final class AS4IncomingHandler
         LOGGER.error ("IAS4IncomingMessageProcessingStatusSPI.onMessageProcessingStarted failed. SPI=" +
                       aStatusSPI +
                       "; MessageMetadata=" +
-                      aIncomingMessageMetadata,
+                      LogEscapeHelper.getEscaped (aIncomingMessageMetadata.toString ()),
                       ex);
       }
 
@@ -226,10 +227,10 @@ public final class AS4IncomingHandler
                                                                             .setRetryFeasible (false);
 
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("Received Content-Type string: '" + sContentType + "'");
+        LOGGER.debug ("Received Content-Type string: '" + LogEscapeHelper.getEscaped (sContentType) + "'");
       final IMimeType aContentType = MimeTypeParser.safeParseMimeType (sContentType);
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("Received Content-Type object: " + aContentType);
+        LOGGER.debug ("Received Content-Type object: " + LogEscapeHelper.getEscaped (String.valueOf (aContentType)));
       if (aContentType == null)
         throw new Phase4IncomingException ("Failed to parse Content-Type '" + sContentType + "'").setHttpStatusCode (CAS4Soap.HTTP_STATUS_CODE_SENDER)
                                                                                                  .setRetryFeasible (false);
@@ -254,7 +255,7 @@ public final class AS4IncomingHandler
                                                                                                                  .setRetryFeasible (false);
 
           if (LOGGER.isDebugEnabled ())
-            LOGGER.debug ("MIME Boundary: '" + sBoundary + "'");
+            LOGGER.debug ("MIME Boundary: '" + LogEscapeHelper.getEscaped (sBoundary) + "'");
 
           // Ensure the stream gets closed correctly
           // This methods opens the stream for the incoming dump
@@ -334,12 +335,12 @@ public final class AS4IncomingHandler
                         LOGGER.debug ("Determined SOAP version " +
                                       eSoapVersion +
                                       " from XML root element namespace URI '" +
-                                      sNamespaceURI +
+                                      LogEscapeHelper.getEscaped (sNamespaceURI) +
                                       "'");
                     }
                     else
                       LOGGER.warn ("Failed to determine SOAP version from XML root element namespace URI '" +
-                                   sNamespaceURI +
+                                   LogEscapeHelper.getEscaped (sNamespaceURI) +
                                    "'");
                   }
                 }
@@ -404,12 +405,12 @@ public final class AS4IncomingHandler
                 LOGGER.debug ("Determined SOAP version " +
                               eSoapVersion +
                               " from XML root element namespace URI '" +
-                              sNamespaceURI +
+                              LogEscapeHelper.getEscaped (sNamespaceURI) +
                               "'");
             }
             else
               LOGGER.warn ("Failed to determine SOAP version from XML root element namespace URI '" +
-                           sNamespaceURI +
+                           LogEscapeHelper.getEscaped (sNamespaceURI) +
                            "'");
           }
 
@@ -423,12 +424,12 @@ public final class AS4IncomingHandler
                 LOGGER.debug ("Determined SOAP version " +
                               eSoapVersion +
                               " from Content-Type '" +
-                              aPlainContentType.getAsString () +
+                              LogEscapeHelper.getEscaped (aPlainContentType.getAsString ()) +
                               "'");
             }
             else
               LOGGER.warn ("Failed to determine SOAP version from Content-Type '" +
-                           aPlainContentType.getAsString () +
+                           LogEscapeHelper.getEscaped (aPlainContentType.getAsString ()) +
                            "'");
           }
         }
@@ -455,7 +456,7 @@ public final class AS4IncomingHandler
           {
             aErrorMessage.append (" Technical details:");
             for (final IError aError : aXSDErrorList)
-              aErrorMessage.append ('\n').append (aError.getAsStringLocaleIndepdent ());
+              aErrorMessage.append ('\n').append (LogEscapeHelper.getEscaped (aError.getAsStringLocaleIndepdent ()));
           }
 
           // Don't throw an exception, so that a custom response status code can be returned
@@ -525,7 +526,7 @@ public final class AS4IncomingHandler
           LOGGER.error ("IncomingDumper.onEndRequest failed. Dumper=" +
                         aRealIncomingDumper +
                         "; MessageMetadata=" +
-                        aIncomingMessageMetadata,
+                        LogEscapeHelper.getEscaped (aIncomingMessageMetadata.toString ()),
                         ex);
         }
 
@@ -540,7 +541,7 @@ public final class AS4IncomingHandler
           LOGGER.error ("IAS4IncomingMessageProcessingStatusSPI.onMessageProcessingEnded failed. SPI=" +
                         aStatusSPI +
                         "; MessageMetadata=" +
-                        aIncomingMessageMetadata,
+                        LogEscapeHelper.getEscaped (aIncomingMessageMetadata.toString ()),
                         ex);
         }
 
@@ -622,7 +623,7 @@ public final class AS4IncomingHandler
                         " with processor " +
                         aProcessor +
                         "; error details: " +
-                        aProcessingErrorMessagesTarget);
+                        LogEscapeHelper.getEscaped (aProcessingErrorMessagesTarget.toString ()));
 
           // Remember all errors from this processor
           aEbmsErrorMessagesTarget.addAll (aProcessingErrorMessagesTarget);
@@ -684,7 +685,7 @@ public final class AS4IncomingHandler
     // Determine AS4 profile ID (since 0.13.0)
     final String sProfileID = aAS4ProfileSelector.getAS4ProfileID (aIncomingState);
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("Determined AS4 profile ID '" + sProfileID + "' for current message");
+      LOGGER.debug ("Determined AS4 profile ID '" + LogEscapeHelper.getEscaped (sProfileID) + "' for current message");
 
     if (StringHelper.isEmpty (sProfileID))
     {
@@ -785,7 +786,7 @@ public final class AS4IncomingHandler
                             StringImplode.imploder ().source (aUncoveredParts).separator (", ").build ();
     if (AS4Configuration.isIncomingSignatureRequireFullCoverage ())
     {
-      LOGGER.error (sDetails + ". Rejecting the message.");
+      LOGGER.error (LogEscapeHelper.getEscaped (sDetails) + ". Rejecting the message.");
       aEbmsErrorMessagesTarget.add (EEbmsError.EBMS_POLICY_NONCOMPLIANCE.errorBuilder (aIncomingState.getLocale ())
                                                                         .refToMessageInError (aIncomingState.getMessageID ())
                                                                         .errorDetail (sDetails)
@@ -793,7 +794,7 @@ public final class AS4IncomingHandler
     }
     else
     {
-      LOGGER.warn (sDetails +
+      LOGGER.warn (LogEscapeHelper.getEscaped (sDetails) +
                    ". The message is processed anyway, because the configuration property '" +
                    AS4Configuration.PROPERTY_PHASE4_INCOMING_SIGNATURE_REQUIRE_FULL_COVERAGE +
                    "' is disabled.");
@@ -959,7 +960,7 @@ public final class AS4IncomingHandler
 
             if (LOGGER.isDebugEnabled ())
               LOGGER.debug ("Decompressing attachment with ID '" +
-                            aIncomingAttachment.getId () +
+                            LogEscapeHelper.getEscaped (aIncomingAttachment.getId ()) +
                             "' using " +
                             eCompressionMode);
 
@@ -1008,7 +1009,7 @@ public final class AS4IncomingHandler
             final String sMimeType = aProperty.getValue ();
             if (MimeTypeParser.safeParseMimeType (sMimeType) == null)
               LOGGER.warn ("Value '" +
-                           sMimeType +
+                           LogEscapeHelper.getEscaped (sMimeType) +
                            "' of property '" +
                            MessageHelperMethods.PART_PROPERTY_MIME_TYPE +
                            "' is not a valid MIME type");
@@ -1052,7 +1053,7 @@ public final class AS4IncomingHandler
       else
       {
         LOGGER.debug ("Including the following " + aIncomingAttachments.size () + " attachments:");
-        LOGGER.debug (aIncomingAttachments.toString ());
+        LOGGER.debug (LogEscapeHelper.getEscaped (aIncomingAttachments.toString ()));
       }
     }
 
@@ -1183,7 +1184,7 @@ public final class AS4IncomingHandler
                 final String sDetails = aError.getAsString (aLocale);
                 if (aError.isError ())
                 {
-                  LOGGER.error (sDetails);
+                  LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
                   aEbmsErrorMessagesTarget.add (EEbmsError.EBMS_PROCESSING_MODE_MISMATCH.errorBuilder (aLocale)
                                                                                         .refToMessageInError (aIncomingState.getMessageID ())
                                                                                         .errorDetail (sDetails,
@@ -1191,7 +1192,7 @@ public final class AS4IncomingHandler
                                                                                         .build ());
                 }
                 else
-                  LOGGER.warn (sDetails);
+                  LOGGER.warn (LogEscapeHelper.getEscaped (sDetails));
               }
 
               // Was previously a thrown exception - that's why we break heer
@@ -1245,14 +1246,14 @@ public final class AS4IncomingHandler
                   final String sDetails = aError.getAsString (aLocale);
                   if (aError.isError ())
                   {
-                    LOGGER.error (sDetails);
+                    LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
                     aEbmsErrorMessagesTarget.add (EEbmsError.EBMS_PROCESSING_MODE_MISMATCH.errorBuilder (aLocale)
                                                                                           .refToMessageInError (aIncomingState.getMessageID ())
                                                                                           .errorDetail (sDetails)
                                                                                           .build ());
                   }
                   else
-                    LOGGER.warn (sDetails);
+                    LOGGER.warn (LogEscapeHelper.getEscaped (sDetails));
                 }
 
                 // Was previously a thrown exception - that's why we break here

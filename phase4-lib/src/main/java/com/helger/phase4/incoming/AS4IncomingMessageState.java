@@ -35,6 +35,7 @@ import com.helger.annotation.WillNotClose;
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.CommonsHashSet;
 import com.helger.collection.commons.ICommonsList;
@@ -429,7 +430,11 @@ public final class AS4IncomingMessageState extends AttributeContainerAny <String
   {
     final String sOldMessageID = getMessageID ();
     if (sOldMessageID != null && !sOldMessageID.equals (sMessageID))
-      LOGGER.warn ("Overwriting the AS4 message ID from '" + sOldMessageID + "' to '" + sMessageID + "'");
+      LOGGER.warn ("Overwriting the AS4 message ID from '" +
+                   LogEscapeHelper.getEscaped (sOldMessageID) +
+                   "' to '" +
+                   LogEscapeHelper.getEscaped (sMessageID) +
+                   "'");
     putIn (KEY_AS4_MESSAGE_ID, sMessageID);
   }
 

@@ -46,6 +46,7 @@ import com.helger.base.io.nonblocking.NonBlockingByteArrayOutputStream;
 import com.helger.base.io.stream.CountingInputStream;
 import com.helger.base.io.stream.HasInputStream;
 import com.helger.base.io.stream.StreamHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.ISuccessIndicator;
 import com.helger.base.string.StringHelper;
 import com.helger.base.timing.StopWatch;
@@ -935,7 +936,7 @@ public class AS4RequestHandler implements AutoCloseable
       LOGGER.debug ("Trying to invoke the following " +
                     aAllProcessors.size () +
                     " SPIs on message ID '" +
-                    sMessageID +
+                    LogEscapeHelper.getEscaped (sMessageID) +
                     "': " +
                     aAllProcessors);
 
@@ -1007,7 +1008,7 @@ public class AS4RequestHandler implements AutoCloseable
               LOGGER.debug ("AS4 message processor " +
                             aProcessor +
                             " had processing errors - breaking. Details: " +
-                            aProcessingErrorMessages);
+                            LogEscapeHelper.getEscaped (aProcessingErrorMessages.toString ()));
 
             if (aResult.isSuccess ())
               LOGGER.warn ("Processing errors are present but success was returned by a previous AS4 message processor " +
@@ -1035,7 +1036,7 @@ public class AS4RequestHandler implements AutoCloseable
                                         " on '" +
                                         sMessageID +
                                         "' failed: the previous processor already returned an async response URL; it is not possible to handle two URLs. Please check your SPI implementations.";
-                LOGGER.error (sDetails);
+                LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
                 aEbmsErrorMessagesTarget.add (EEbmsError.EBMS_VALUE_INCONSISTENT.errorBuilder (m_aLocale)
                                                                                 .refToMessageInError (sMessageID)
                                                                                 .errorDetail (sDetails)
@@ -1045,9 +1046,9 @@ public class AS4RequestHandler implements AutoCloseable
               }
               aSPIResult.setAsyncResponseURL (sAsyncResultURL);
               LOGGER.info ("Using asynchronous response URL '" +
-                           sAsyncResultURL +
+                           LogEscapeHelper.getEscaped (sAsyncResultURL) +
                            "' for message ID '" +
-                           sMessageID +
+                           LogEscapeHelper.getEscaped (sMessageID) +
                            "'");
             }
           }
@@ -1079,7 +1080,7 @@ public class AS4RequestHandler implements AutoCloseable
                                           " on '" +
                                           sMessageID +
                                           "' failed: the previous processor already returned a usermessage; it is not possible to return two usermessage. Please check your SPI implementations.";
-                  LOGGER.warn (sDetails);
+                  LOGGER.warn (LogEscapeHelper.getEscaped (sDetails));
                   aEbmsErrorMessagesTarget.add (EEbmsError.EBMS_VALUE_INCONSISTENT.errorBuilder (m_aLocale)
                                                                                   .refToMessageInError (sMessageID)
                                                                                   .errorDetail (sDetails)
@@ -1099,7 +1100,7 @@ public class AS4RequestHandler implements AutoCloseable
                                           " on '" +
                                           sMessageID +
                                           "' returned a failure: no UserMessage contained in the MPC";
-                  LOGGER.error (sDetails);
+                  LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
                   aEbmsErrorMessagesTarget.add (EEbmsError.EBMS_EMPTY_MESSAGE_PARTITION_CHANNEL.errorBuilder (m_aLocale)
                                                                                                .refToMessageInError (sMessageID)
                                                                                                .errorDetail (sDetails)
@@ -1194,7 +1195,7 @@ public class AS4RequestHandler implements AutoCloseable
       LOGGER.debug ("Trying to invoke the following " +
                     aAllProcessors.size () +
                     " SPIs on AS4 message ID '" +
-                    aIncomingState.getMessageID () +
+                    LogEscapeHelper.getEscaped (aIncomingState.getMessageID ()) +
                     "' and AS4 response message ID '" +
                     sResponseMessageID +
                     "': " +
@@ -1866,18 +1867,18 @@ public class AS4RequestHandler implements AutoCloseable
       {
         if (LOGGER.isDebugEnabled ())
           LOGGER.debug ("Not checking for duplicate message with message ID '" +
-                        sMessageID +
+                        LogEscapeHelper.getEscaped (sMessageID) +
                         "', because PMode '" +
-                        aPMode.getID () +
+                        LogEscapeHelper.getEscaped (aPMode.getID ()) +
                         "' disables duplicate detection");
       }
       else
       {
         if (LOGGER.isDebugEnabled ())
           LOGGER.debug ("Now checking for duplicate message with message ID '" +
-                        sMessageID +
+                        LogEscapeHelper.getEscaped (sMessageID) +
                         "' and profile ID '" +
-                        sProfileID +
+                        LogEscapeHelper.getEscaped (sProfileID) +
                         "'");
 
         // Run duplicate message check
@@ -1906,7 +1907,7 @@ public class AS4RequestHandler implements AutoCloseable
               final String sDetails = "Not invoking SPIs, because message with Message ID '" +
                                       sMessageID +
                                       "' was already handled (this is a duplicate)";
-              LOGGER.error (sDetails);
+              LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
               aEbmsErrorMessages.add (EEbmsError.EBMS_PHASE4_DUPLICATE.errorBuilder (m_aLocale)
                                                                       .refToMessageInError (sMessageID)
                                                                       .errorDetail (sDetails)
@@ -1917,7 +1918,7 @@ public class AS4RequestHandler implements AutoCloseable
             {
               // Silently dismiss - no error, but no SPI invocation either
               LOGGER.warn ("Not invoking SPIs, because message with Message ID '" +
-                           sMessageID +
+                           LogEscapeHelper.getEscaped (sMessageID) +
                            "' was already handled (this is a duplicate) - silently dismissing it");
               bDismissedDuplicate = true;
               break;
@@ -1926,7 +1927,7 @@ public class AS4RequestHandler implements AutoCloseable
             {
               // Process like a new message
               LOGGER.warn ("Message with Message ID '" +
-                           sMessageID +
+                           LogEscapeHelper.getEscaped (sMessageID) +
                            "' was already handled (this is a duplicate) - processing it again");
               break;
             }
@@ -1937,7 +1938,7 @@ public class AS4RequestHandler implements AutoCloseable
         else
         {
           if (LOGGER.isDebugEnabled ())
-            LOGGER.debug ("Message with ID '" + sMessageID + "' is not a duplicate");
+            LOGGER.debug ("Message with ID '" + LogEscapeHelper.getEscaped (sMessageID) + "' is not a duplicate");
         }
       }
     }
@@ -2119,7 +2120,7 @@ public class AS4RequestHandler implements AutoCloseable
             throw new IllegalStateException ("No asynchronous response URL present - please check your SPI implementation");
 
           if (LOGGER.isDebugEnabled ())
-            LOGGER.debug ("Responding asynchronous to: " + sAsyncResponseURL);
+            LOGGER.debug ("Responding asynchronous to: " + LogEscapeHelper.getEscaped (sAsyncResponseURL));
 
           // Ensure HttpEntity is repeatable
           HttpEntity aHttpEntity = aAsyncResponseFactory.getHttpEntityForSending (eSoapVersion.getMimeType ());
@@ -2193,11 +2194,11 @@ public class AS4RequestHandler implements AutoCloseable
           LOGGER.debug ("Creating AS4 error message with these " +
                         aEbmsErrorMessages.size () +
                         " errors: " +
-                        aEbmsErrorMessages.getAllMapped (x -> StringHelper.getConcatenatedOnDemand (x.getEbmsError ()
-                                                                                                     .getDescriptionValue (),
-                                                                                                    " / ",
-                                                                                                    x.getEbmsError ()
-                                                                                                     .getErrorDetail ())));
+                        aEbmsErrorMessages.getAllMapped (x -> LogEscapeHelper.getEscaped (StringHelper.getConcatenatedOnDemand (x.getEbmsError ()
+                                                                                                                                 .getDescriptionValue (),
+                                                                                                                                " / ",
+                                                                                                                                x.getEbmsError ()
+                                                                                                                                 .getErrorDetail ()))));
         }
 
         // Generate ErrorMessage if errors in the process are present and the

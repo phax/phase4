@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.phase4.client.AS4ClientSentMessage;
 import com.helger.phase4.logging.Phase4LoggerFactory;
 import com.helger.phase4.model.soapfault.AS4SoapFault;
@@ -44,9 +45,13 @@ public class LoggingAS4SoapFaultConsumer implements IAS4SoapFaultConsumer
                   " Fault as the response to AS4 message '" +
                   sSentMessageID +
                   "' with code " +
-                  (aSoapFault.hasFaultCode () ? "'" + aSoapFault.getFaultCode () + "'" : "<none>") +
+                  (aSoapFault.hasFaultCode () ? "'" +
+                                                LogEscapeHelper.getEscaped (aSoapFault.getFaultCode ().toString ()) +
+                                                "'" : "<none>") +
                   " and reason " +
-                  (aSoapFault.getFaultReason () != null ? "'" + aSoapFault.getFaultReason () + "'" : "<none>") +
+                  (aSoapFault.getFaultReason () != null ? "'" +
+                                                          LogEscapeHelper.getEscaped (aSoapFault.getFaultReason ()) +
+                                                          "'" : "<none>") +
                   " (disposition " +
                   aSoapFault.getDisposition () +
                   ")");

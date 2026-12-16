@@ -49,6 +49,7 @@ import org.w3c.dom.Element;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.HasInputStream;
 import com.helger.base.io.stream.StreamHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.ESuccess;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsArrayList;
@@ -259,7 +260,7 @@ public class SoapHeaderElementProcessorWSS4J implements ISoapHeaderElementProces
       for (final WSSecurityEngineResult aResult : aResults)
       {
         if (LOGGER.isDebugEnabled ())
-          LOGGER.debug ("WSSecurityEngineResult: " + aResult);
+          LOGGER.debug ("WSSecurityEngineResult: " + LogEscapeHelper.getEscaped (aResult.toString ()));
 
         final Integer aAction = (Integer) aResult.get (WSSecurityEngineResult.TAG_ACTION);
         final int nAction = aAction != null ? aAction.intValue () : 0;
@@ -300,9 +301,9 @@ public class SoapHeaderElementProcessorWSS4J implements ISoapHeaderElementProces
             {
               aSigningCert = aCert;
               LOGGER.info ("Message was signed with X509 certificate of subject '" +
-                           aCert.getSubjectX500Principal ().toString () +
+                           LogEscapeHelper.getEscaped (aCert.getSubjectX500Principal ().toString ()) +
                            "' issued by '" +
-                           aCert.getIssuerX500Principal ().toString () +
+                           LogEscapeHelper.getEscaped (aCert.getIssuerX500Principal ().toString ()) +
                            "'");
             }
             else
@@ -316,9 +317,9 @@ public class SoapHeaderElementProcessorWSS4J implements ISoapHeaderElementProces
               {
                 aDecryptingCert = aCert;
                 LOGGER.info ("Message was decrypted with X509 certificate of subject '" +
-                             aCert.getSubjectX500Principal ().toString () +
+                             LogEscapeHelper.getEscaped (aCert.getSubjectX500Principal ().toString ()) +
                              "' issued by '" +
-                             aCert.getIssuerX500Principal ().toString () +
+                             LogEscapeHelper.getEscaped (aCert.getIssuerX500Principal ().toString ()) +
                              "'");
               }
               else
@@ -375,7 +376,7 @@ public class SoapHeaderElementProcessorWSS4J implements ISoapHeaderElementProces
         LOGGER.debug ("The signature of the incoming message covers " +
                       aSignedElements.size () +
                       " element(s) and the attachment(s) " +
-                      aSignedAttachmentIDs);
+                      LogEscapeHelper.getEscaped (aSignedAttachmentIDs.toString ()));
 
       // Remember in State
       aIncomingState.setSigningCertificate (aSigningCert);
@@ -409,7 +410,7 @@ public class SoapHeaderElementProcessorWSS4J implements ISoapHeaderElementProces
                                   "' to temporary file '" +
                                   aTempFile.getAbsolutePath () +
                                   "'";
-          LOGGER.error (sDetails);
+          LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
           aProcessingErrorMessagesTarget.add (EEbmsError.EBMS_FAILED_DECRYPTION.errorBuilder (aLocale)
                                                                                .errorDetail (sDetails)
                                                                                .build ());
@@ -574,7 +575,7 @@ public class SoapHeaderElementProcessorWSS4J implements ISoapHeaderElementProces
                                   "' is incorrect. Expected one of the following '" +
                                   Arrays.toString (ECryptoAlgorithmSign.values ()) +
                                   "' algorithms";
-          LOGGER.error (sDetails);
+          LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
           aProcessingErrorMessagesTarget.add (EEbmsError.EBMS_FAILED_AUTHENTICATION.errorBuilder (aLocale)
                                                                                    .errorDetail (sDetails)
                                                                                    .build ());
@@ -663,7 +664,7 @@ public class SoapHeaderElementProcessorWSS4J implements ISoapHeaderElementProces
                                     "' in the 'Content-ID' header does not start with the required prefix '" +
                                     WSS4JAttachment.CONTENT_ID_PREFIX +
                                     "'";
-            LOGGER.error (sDetails);
+            LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
             aProcessingErrorMessagesTarget.add (EEbmsError.EBMS_VALUE_INCONSISTENT.errorBuilder (aLocale)
                                                                                   .errorDetail (sDetails)
                                                                                   .build ());
@@ -678,7 +679,7 @@ public class SoapHeaderElementProcessorWSS4J implements ISoapHeaderElementProces
                                     "' in the 'Content-ID' header does not end with the required suffix '" +
                                     WSS4JAttachment.CONTENT_ID_SUFFIX +
                                     "'";
-            LOGGER.error (sDetails);
+            LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
             aProcessingErrorMessagesTarget.add (EEbmsError.EBMS_VALUE_INCONSISTENT.errorBuilder (aLocale)
                                                                                   .errorDetail (sDetails)
                                                                                   .build ());
@@ -699,7 +700,7 @@ public class SoapHeaderElementProcessorWSS4J implements ISoapHeaderElementProces
                                     "' does not reference the respective attachment ID '" +
                                     sAttachmentID +
                                     "'";
-            LOGGER.error (sDetails);
+            LOGGER.error (LogEscapeHelper.getEscaped (sDetails));
             aProcessingErrorMessagesTarget.add (EEbmsError.EBMS_VALUE_INCONSISTENT.errorBuilder (aLocale)
                                                                                   .errorDetail (sDetails)
                                                                                   .build ());

@@ -39,6 +39,7 @@ import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.spi.ServiceLoaderHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.cache.regex.RegExHelper;
@@ -229,13 +230,13 @@ public class Phase4PeppolServletMessageProcessorSPI implements IAS4IncomingMessa
       {
         LOGGER.debug (sLogPrefix +
                       "Looking up the endpoint of recipient " +
-                      aRecipientID.getURIEncoded () +
+                      LogEscapeHelper.getEscaped (aRecipientID.getURIEncoded ()) +
                       " for " +
-                      aRecipientID.getURIEncoded () +
+                      LogEscapeHelper.getEscaped (aRecipientID.getURIEncoded ()) +
                       " and " +
-                      aDocTypeID.getURIEncoded () +
+                      LogEscapeHelper.getEscaped (aDocTypeID.getURIEncoded ()) +
                       " and " +
-                      aProcessID.getURIEncoded () +
+                      LogEscapeHelper.getEscaped (aProcessID.getURIEncoded ()) +
                       " and " +
                       m_aTransportProfile.getID ());
       }
@@ -475,7 +476,7 @@ public class Phase4PeppolServletMessageProcessorSPI implements IAS4IncomingMessa
     final String sAction = aUserMessage.getCollaborationInfo ().getAction ();
     final String sConversationID = aUserMessage.getCollaborationInfo ().getConversationId ();
     final Locale aDisplayLocale = aIncomingState.getLocale ();
-    final String sLogPrefix = "[" + sMessageID + "] ";
+    final String sLogPrefix = "[" + LogEscapeHelper.getEscaped (sMessageID) + "] ";
     final IIdentifierFactory aIdentifierFactory = Phase4PeppolDefaultReceiverConfiguration.getIdentifierFactory ();
 
     // Start consistency checks if the receiver is supported or not
@@ -488,19 +489,24 @@ public class Phase4PeppolServletMessageProcessorSPI implements IAS4IncomingMessa
       if (aSrcPMode == null)
         LOGGER.debug (sLogPrefix + "  No Source PMode present");
       else
-        LOGGER.debug (sLogPrefix + "  Source PMode = " + aSrcPMode.getID ());
-      LOGGER.debug (sLogPrefix + "  AS4 Message ID = '" + sMessageID + "'");
-      LOGGER.debug (sLogPrefix + "  AS4 Service Type = '" + sServiceType + "'");
-      LOGGER.debug (sLogPrefix + "  AS4 Service = '" + sService + "'");
-      LOGGER.debug (sLogPrefix + "  AS4 Action = '" + sAction + "'");
-      LOGGER.debug (sLogPrefix + "  AS4 ConversationId = '" + sConversationID + "'");
+        LOGGER.debug (sLogPrefix + "  Source PMode = " + LogEscapeHelper.getEscaped (aSrcPMode.getID ()));
+      LOGGER.debug (sLogPrefix + "  AS4 Message ID = '" + LogEscapeHelper.getEscaped (sMessageID) + "'");
+      LOGGER.debug (sLogPrefix + "  AS4 Service Type = '" + LogEscapeHelper.getEscaped (sServiceType) + "'");
+      LOGGER.debug (sLogPrefix + "  AS4 Service = '" + LogEscapeHelper.getEscaped (sService) + "'");
+      LOGGER.debug (sLogPrefix + "  AS4 Action = '" + LogEscapeHelper.getEscaped (sAction) + "'");
+      LOGGER.debug (sLogPrefix + "  AS4 ConversationId = '" + LogEscapeHelper.getEscaped (sConversationID) + "'");
 
       // Log User Message Message Properties
       if (aUserMessage.getMessageProperties () != null && aUserMessage.getMessageProperties ().hasPropertyEntries ())
       {
         LOGGER.debug (sLogPrefix + "  AS4 MessageProperties:");
         for (final Ebms3Property p : aUserMessage.getMessageProperties ().getProperty ())
-          LOGGER.debug (sLogPrefix + "    [" + p.getName () + "] = [" + p.getValue () + "]");
+          LOGGER.debug (sLogPrefix +
+                        "    [" +
+                        LogEscapeHelper.getEscaped (p.getName ()) +
+                        "] = [" +
+                        LogEscapeHelper.getEscaped (p.getValue ()) +
+                        "]");
       }
       else
         LOGGER.debug (sLogPrefix + "  No AS4 Mesage Properties present");
@@ -628,12 +634,12 @@ public class Phase4PeppolServletMessageProcessorSPI implements IAS4IncomingMessa
     if (LOGGER.isDebugEnabled ())
       LOGGER.debug (sLogPrefix +
                     "AS4 Attachment with ID [" +
-                    aIncomingAttachment.getId () +
+                    LogEscapeHelper.getEscaped (aIncomingAttachment.getId ()) +
                     "] uses [" +
-                    aIncomingAttachment.getMimeType () +
+                    LogEscapeHelper.getEscaped (aIncomingAttachment.getMimeType ()) +
                     (aIncomingAttachment.getUncompressedMimeType () == null ? ""
                                                                              : " - uncompressed " +
-                                                                               aIncomingAttachment.getUncompressedMimeType ()) +
+                                                                               LogEscapeHelper.getEscaped (aIncomingAttachment.getUncompressedMimeType ())) +
                     "] and [" +
                     StringHelper.getToString (aIncomingAttachment.getCharset (), "no charset") +
                     "]" +
@@ -699,7 +705,7 @@ public class Phase4PeppolServletMessageProcessorSPI implements IAS4IncomingMessa
             for (final IError aError : aSBDHErrors)
             {
               final String sDetails = "Peppol SBDH Issue: " + aError.getAsString (aDisplayLocale);
-              LOGGER.error (sLogPrefix + sDetails);
+              LOGGER.error (sLogPrefix + LogEscapeHelper.getEscaped (sDetails));
               aProcessingErrorMessages.add (EEbmsError.EBMS_OTHER.errorBuilder (aDisplayLocale)
                                                                  .refToMessageInError (sMessageID)
                                                                  .errorDetail (sDetails)
@@ -780,7 +786,7 @@ public class Phase4PeppolServletMessageProcessorSPI implements IAS4IncomingMessa
                             ") is different from the SBDH Sender Identifier (" +
                             aPeppolSBDH.getSenderURIEncoded () +
                             ")";
-        LOGGER.error (sLogPrefix + sMsg);
+        LOGGER.error (sLogPrefix + LogEscapeHelper.getEscaped (sMsg));
         if (bRejectOnNonCompliance)
         {
           aProcessingErrorMessages.add (EEbmsError.EBMS_OTHER.errorBuilder (aDisplayLocale)
@@ -844,7 +850,7 @@ public class Phase4PeppolServletMessageProcessorSPI implements IAS4IncomingMessa
                             ") is different from the SBDH Sender Identifier (" +
                             aPeppolSBDH.getReceiverURIEncoded () +
                             ")";
-        LOGGER.error (sLogPrefix + sMsg);
+        LOGGER.error (sLogPrefix + LogEscapeHelper.getEscaped (sMsg));
         if (bRejectOnNonCompliance)
         {
           aProcessingErrorMessages.add (EEbmsError.EBMS_OTHER.errorBuilder (aDisplayLocale)
@@ -986,7 +992,7 @@ public class Phase4PeppolServletMessageProcessorSPI implements IAS4IncomingMessa
                             ") is different from the SBDH Process Identifier (" +
                             aPeppolSBDH.getProcessURIEncoded () +
                             ")";
-        LOGGER.error (sLogPrefix + sMsg);
+        LOGGER.error (sLogPrefix + LogEscapeHelper.getEscaped (sMsg));
         if (bRejectOnNonCompliance)
         {
           aProcessingErrorMessages.add (EEbmsError.EBMS_OTHER.errorBuilder (aDisplayLocale)
@@ -1018,7 +1024,7 @@ public class Phase4PeppolServletMessageProcessorSPI implements IAS4IncomingMessa
                             ") is different from the SBDH Document Type Identifier (" +
                             aPeppolSBDH.getDocumentTypeURIEncoded () +
                             ")";
-        LOGGER.error (sLogPrefix + sMsg);
+        LOGGER.error (sLogPrefix + LogEscapeHelper.getEscaped (sMsg));
         if (bRejectOnNonCompliance)
         {
           aProcessingErrorMessages.add (EEbmsError.EBMS_OTHER.errorBuilder (aDisplayLocale)
@@ -1061,7 +1067,7 @@ public class Phase4PeppolServletMessageProcessorSPI implements IAS4IncomingMessa
                               ")/transport profile (" +
                               m_aTransportProfile.getID () +
                               ") - not handling incoming AS4 document";
-          LOGGER.error (sLogPrefix + sMsg);
+          LOGGER.error (sLogPrefix + LogEscapeHelper.getEscaped (sMsg));
           // the errorDetail MUST be set according to Peppol AS4 profile 2.2
           aProcessingErrorMessages.add (EEbmsError.EBMS_OTHER.errorBuilder (aDisplayLocale)
                                                              .refToMessageInError (aIncomingState.getMessageID ())

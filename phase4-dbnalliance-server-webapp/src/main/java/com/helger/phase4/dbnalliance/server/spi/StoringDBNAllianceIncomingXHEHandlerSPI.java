@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.base.io.stream.StreamHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.collection.CollectionFind;
 import com.helger.dbnalliance.xhe.DBNAllianceXHEData;
 import com.helger.http.header.HttpHeaderMap;
@@ -68,19 +69,22 @@ public class StoringDBNAllianceIncomingXHEHandlerSPI implements IPhase4DBNAllian
 
     // Example code snippets how to get data
     LOGGER.info ("Received a new DBNAlliance Message");
-    LOGGER.info ("  C1 = " + aDBNAllianceXHE.getFromPartyAsIdentifier ().getURIEncoded ());
-    LOGGER.info ("  C2 = " + CertificateHelper.getSubjectCN (aIncomingState.getSigningCertificate ()));
+    LOGGER.info ("  C1 = " + LogEscapeHelper.getEscaped (aDBNAllianceXHE.getFromPartyAsIdentifier ().getURIEncoded ()));
+    LOGGER.info ("  C2 = " +
+                 LogEscapeHelper.getEscaped (CertificateHelper.getSubjectCN (aIncomingState.getSigningCertificate ())));
     LOGGER.info ("  C3 = " + sMyPeppolSeatID);
-    LOGGER.info ("  C4 = " + aDBNAllianceXHE.getToPartyAsIdentifier ().getURIEncoded ());
+    LOGGER.info ("  C4 = " + LogEscapeHelper.getEscaped (aDBNAllianceXHE.getToPartyAsIdentifier ().getURIEncoded ()));
     LOGGER.info ("  DocType = " +
-                 aIdentifierFactory.parseDocumentTypeIdentifier (aUserMessage.getCollaborationInfo ().getAction ()));
+                 LogEscapeHelper.getEscaped (String.valueOf (aIdentifierFactory.parseDocumentTypeIdentifier (aUserMessage.getCollaborationInfo ()
+                                                                                                                         .getAction ()))));
     LOGGER.info ("  Process = " +
-                 aIdentifierFactory.createProcessIdentifier (aUserMessage.getCollaborationInfo ()
-                                                                         .getService ()
-                                                                         .getType (),
-                                                             aUserMessage.getCollaborationInfo ()
-                                                                         .getService ()
-                                                                         .getValue ()).getURIEncoded ());
+                 LogEscapeHelper.getEscaped (aIdentifierFactory.createProcessIdentifier (aUserMessage.getCollaborationInfo ()
+                                                                                                     .getService ()
+                                                                                                     .getType (),
+                                                                                         aUserMessage.getCollaborationInfo ()
+                                                                                                     .getService ()
+                                                                                                     .getValue ())
+                                                               .getURIEncoded ()));
 
     // Example got that stores the data to disk
     final File aFile = StorageHelper.getStorageFile (aMessageMetadata, ".xhe");
@@ -106,7 +110,9 @@ public class StoringDBNAllianceIncomingXHEHandlerSPI implements IPhase4DBNAllian
     if (aMockAction != null)
     {
       // Explicitly return an Error - for testing errors
-      LOGGER.info ("Found MockAction to return error with value '" + aMockAction.getValue () + "'");
+      LOGGER.info ("Found MockAction to return error with value '" +
+                   LogEscapeHelper.getEscaped (aMockAction.getValue ()) +
+                   "'");
       aProcessingErrorMessages.add (EEbmsError.EBMS_OTHER.errorBuilder (Locale.US)
                                                          .errorDetail ("Mock error: " + aMockAction.getValue ())
                                                          .build ());

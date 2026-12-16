@@ -26,6 +26,7 @@ import com.helger.annotation.Nonempty;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
 import com.helger.base.io.stream.StreamHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.mime.CMimeType;
 import com.helger.peppol.sbdh.PeppolSBDHData;
 import com.helger.peppol.sbdh.PeppolSBDHDataReadException;
@@ -107,15 +108,15 @@ public final class APIPostSendSBDH extends AbstractVerifyingAPIExecutor
     final String sCountryCodeC1 = aData.getCountryC1 ();
 
     LOGGER.info ("Trying to send Peppol Test SBDH message from '" +
-                 sSenderID +
+                 LogEscapeHelper.getEscaped (sSenderID) +
                  "' to '" +
-                 sReceiverID +
+                 LogEscapeHelper.getEscaped (sReceiverID) +
                  "' using '" +
-                 sDocTypeID +
+                 LogEscapeHelper.getEscaped (sDocTypeID) +
                  "' and '" +
-                 sProcessID +
+                 LogEscapeHelper.getEscaped (sProcessID) +
                  "' for '" +
-                 sCountryCodeC1 +
+                 LogEscapeHelper.getEscaped (sCountryCodeC1) +
                  "'");
 
     PeppolSender.sendPeppolMessagePredefinedSbdh (aData, eSML, aAPCA, aSendingReport);

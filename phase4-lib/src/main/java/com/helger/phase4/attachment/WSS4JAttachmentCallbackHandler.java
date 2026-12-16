@@ -34,6 +34,7 @@ import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.HasInputStream;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.CommonsLinkedHashMap;
@@ -71,7 +72,7 @@ public class WSS4JAttachmentCallbackHandler implements CallbackHandler
         if (m_aAttachmentMap.containsKey (sID))
         {
           LOGGER.error ("Another attachment with ID '" +
-                        sID +
+                        LogEscapeHelper.getEscaped (sID) +
                         "' is already contained in the Map. The latter one will override the previous object");
         }
         m_aAttachmentMap.put (sID, aAttachment);
@@ -123,7 +124,7 @@ public class WSS4JAttachmentCallbackHandler implements CallbackHandler
         // Get attachment ID
         final String sAttachmentID = aAttachmentRequestCallback.getAttachmentId ();
         if (LOGGER.isDebugEnabled ())
-          LOGGER.debug ("Requesting attachment ID '" + sAttachmentID + "'");
+          LOGGER.debug ("Requesting attachment ID '" + LogEscapeHelper.getEscaped (sAttachmentID) + "'");
 
         // Get attachments
         final ICommonsList <Attachment> aAttachments = _getAttachmentsToAdd (sAttachmentID);
@@ -142,7 +143,7 @@ public class WSS4JAttachmentCallbackHandler implements CallbackHandler
           // Attachment ID
           final String sAttachmentID = aAttachmentResultCallback.getAttachmentId ();
           if (LOGGER.isDebugEnabled ())
-            LOGGER.debug ("Resulting attachment ID '" + sAttachmentID + "'");
+            LOGGER.debug ("Resulting attachment ID '" + LogEscapeHelper.getEscaped (sAttachmentID) + "'");
 
           // Source attachment
           final WSS4JAttachment aSrcAttachment = m_aAttachmentMap.get (sAttachmentID);

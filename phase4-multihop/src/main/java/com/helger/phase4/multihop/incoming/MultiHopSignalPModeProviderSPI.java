@@ -22,6 +22,7 @@ import org.slf4j.Logger;
 
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.annotation.style.UsedViaReflection;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.phase4.ebms3header.Ebms3SignalMessage;
 import com.helger.phase4.incoming.spi.IAS4IncomingSignalMessagePModeProviderSPI;
@@ -62,7 +63,7 @@ public final class MultiHopSignalPModeProviderSPI implements IAS4IncomingSignalM
     {
       if (LOGGER.isDebugEnabled ())
         LOGGER.debug ("The multi-hop sent message store does not know the message ID '" +
-                      sRefToMessageID +
+                      LogEscapeHelper.getEscaped (sRefToMessageID) +
                       "' - no PMode can be provided");
       return null;
     }
@@ -70,7 +71,7 @@ public final class MultiHopSignalPModeProviderSPI implements IAS4IncomingSignalM
     final IPMode aPMode = MetaAS4Manager.getPModeMgr ().getPModeOfID (sPModeID);
     if (aPMode == null)
       LOGGER.warn ("The multi-hop sent message store resolved the message ID '" +
-                   sRefToMessageID +
+                   LogEscapeHelper.getEscaped (sRefToMessageID) +
                    "' to the PMode ID '" +
                    sPModeID +
                    "', but no such PMode is registered");

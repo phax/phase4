@@ -21,6 +21,7 @@ import org.slf4j.Logger;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.ESuccess;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.ICommonsList;
@@ -58,7 +59,7 @@ public class SoapHeaderElementProcessorWsaTo implements ISoapHeaderElementProces
 
     if (!CAS4MultiHop.ICLOUD_URI.equals (sValue))
       LOGGER.warn ("The wsa:To header of the incoming message is '" +
-                   sValue +
+                   LogEscapeHelper.getEscaped (sValue) +
                    "' instead of the expected I-Cloud URI '" +
                    CAS4MultiHop.ICLOUD_URI +
                    "'");

@@ -27,6 +27,7 @@ import org.w3c.dom.Element;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.json.IJsonObject;
@@ -480,7 +481,7 @@ public class AS4SoapFault
     }
     catch (final IllegalArgumentException ex)
     {
-      LOGGER.warn ("Failed to parse '" + sRealValue + "' as a QName in Clark notation");
+      LOGGER.warn ("Failed to parse '" + LogEscapeHelper.getEscaped (sRealValue) + "' as a QName in Clark notation");
       return null;
     }
   }

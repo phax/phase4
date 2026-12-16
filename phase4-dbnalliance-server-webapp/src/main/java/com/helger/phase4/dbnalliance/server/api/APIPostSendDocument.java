@@ -26,6 +26,7 @@ import org.w3c.dom.Document;
 import com.helger.annotation.Nonempty;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.io.stream.StreamHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.timing.StopWatch;
 import com.helger.base.wrapper.Wrapper;
@@ -100,13 +101,13 @@ public final class APIPostSendDocument extends AbstractVerifyingAPIExecutor
     LOGGER.info ("Trying to send DBNAlliance " +
                  m_eStage +
                  " message from '" +
-                 sSenderID +
+                 LogEscapeHelper.getEscaped (sSenderID) +
                  "' to '" +
-                 sReceiverID +
+                 LogEscapeHelper.getEscaped (sReceiverID) +
                  "' using '" +
-                 sDocTypeID +
+                 LogEscapeHelper.getEscaped (sDocTypeID) +
                  "' and '" +
-                 sProcessID +
+                 LogEscapeHelper.getEscaped (sProcessID) +
                  "'");
 
     final IIdentifierFactory aIF = PeppolIdentifierFactory.INSTANCE;
