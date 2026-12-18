@@ -425,4 +425,39 @@
     <module>phase4-peppol-servlet</module>
     <module>phase4-peppol-server-webapp</module>
   </modules>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>de.thetaphi</groupId>
+        <artifactId>forbiddenapis</artifactId>
+        <configuration>
+          <signaturesArtifacts>
+            <signaturesArtifact>
+              <groupId>com.helger</groupId>
+              <artifactId>ph-forbidden-apis</artifactId>
+              <version>1.1.1</version>
+              <type>jar</type>
+              <path>forbidden-apis-java9.txt</path>
+            </signaturesArtifact>
+          </signaturesArtifacts>
+          <excludes>
+            <!-- java.security.Provider extends java.util.Properties -->
+            <exclude>**/AS4CryptParams.class</exclude>
+            <exclude>**/AS4KeyStoreDescriptor.class</exclude>
+            <exclude>**/AS4SigningParams.class</exclude>
+            <exclude>**/AS4TrustStoreDescriptor.class</exclude>
+            <exclude>**/SoapHeaderElementProcessorWSS4J.class</exclude>
+            <!-- Tests using the JDK HTTP server (com.sun.net.httpserver) -->
+            <exclude>**/AbstractAS4ClientTest.class</exclude>
+            <exclude>**/BasicHttpPosterTest.class</exclude>
+            <exclude>**/Phase4TelemetryTest.class</exclude>
+            <!-- Manual tests: BouncyCastle PEMParser extends java.io.BufferedReader -->
+            <exclude>**/BrainpoolFuncTest.class</exclude>
+            <exclude>**/SecP256R1FuncTest.class</exclude>
+          </excludes>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>
