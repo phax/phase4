@@ -30,8 +30,8 @@ import com.helger.xsds.xml.CXML_XSD;
 /**
  * Provides the XML Schemas needed to validate an <code>ebint:RoutingInput</code> element.<br>
  * No {@code LSResourceResolver} is needed: when the complete set of schemas is handed to the
- * validator, every {@code xs:import} is resolved by namespace and the remote
- * {@code schemaLocation} hints are never dereferenced. Validation is therefore fully offline.<br>
+ * validator, every {@code xs:import} is resolved by namespace and the remote {@code schemaLocation}
+ * hints are never dereferenced. Validation is therefore fully offline.<br>
  * Only the two OASIS ebMS3 Part 2 schemas are shipped with this module - WS-Addressing comes from
  * {@code ph-xsds-wsaddr}, {@code xml.xsd} from {@code ph-xsds-xml} and the two SOAP envelope
  * schemas from {@code phase4-lib}.

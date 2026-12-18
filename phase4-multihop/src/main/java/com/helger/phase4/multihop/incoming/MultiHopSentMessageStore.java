@@ -34,12 +34,12 @@ import com.helger.phase4.multihop.AS4MultiHopConfig;
 
 /**
  * Remembers which PMode was used to send a message, so that an asynchronously arriving Receipt or
- * Error can be related back to it. This feeds
- * {@link MultiHopSignalPModeProviderSPI} and therefore the core C3 extension point.
+ * Error can be related back to it. This feeds {@link MultiHopSignalPModeProviderSPI} and therefore
+ * the core C3 extension point.
  * <p>
  * <b>Limitation (D12):</b> this store is in-memory only. A restart loses all entries, and in a
- * clustered setup a routed signal that arrives on a different node cannot be resolved. A
- * persistent implementation is out of scope.
+ * clustered setup a routed signal that arrives on a different node cannot be resolved. A persistent
+ * implementation is out of scope.
  * </p>
  *
  * @author Philip Helger
@@ -48,15 +48,11 @@ import com.helger.phase4.multihop.AS4MultiHopConfig;
 @ThreadSafe
 public class MultiHopSentMessageStore
 {
-  private static final class Entry
+  private static final record Entry (String pModeID, Instant creationDT)
   {
-    private final String m_sPModeID;
-    private final Instant m_aCreationDT;
-
     Entry (@NonNull final String sPModeID)
     {
-      m_sPModeID = sPModeID;
-      m_aCreationDT = Instant.now ();
+      this (sPModeID, Instant.now ());
     }
   }
 
@@ -106,13 +102,12 @@ public class MultiHopSentMessageStore
     while (it.hasNext ())
     {
       final Entry aEntry = it.next ().getValue ();
-      if (aEntry.m_aCreationDT.isBefore (aThreshold))
-        it.remove ();
-      else
+      if (!aEntry.creationDT.isBefore (aThreshold))
       {
         // LinkedHashMap keeps the insertion order, so everything after this is newer
         break;
       }
+      it.remove ();
     }
   }
 
@@ -124,13 +119,12 @@ public class MultiHopSentMessageStore
    * @param sPModeID
    *        The ID of the PMode used. May neither be <code>null</code> nor empty.
    */
-  public void rememberSentMessage (@NonNull @Nonempty final String sMessageID,
-                                   @NonNull @Nonempty final String sPModeID)
+  public void rememberSentMessage (@NonNull @Nonempty final String sMessageID, @NonNull @Nonempty final String sPModeID)
   {
     ValueEnforcer.notEmpty (sMessageID, "MessageID");
     ValueEnforcer.notEmpty (sPModeID, "PModeID");
 
-    m_aRWLock.writeLocked ( () -> {
+    m_aRWLock.writeLocked (() -> {
       _expireOldEntries ();
 
       // Re-insert to keep the insertion order correct
@@ -160,16 +154,16 @@ public class MultiHopSentMessageStore
     if (sMessageID == null)
       return null;
 
-    return m_aRWLock.readLockedGet ( () -> {
+    return m_aRWLock.readLockedGet (() -> {
       final Entry aEntry = m_aMap.get (sMessageID);
       if (aEntry == null)
         return null;
 
       // Do not hand out entries that are already too old
-      if (aEntry.m_aCreationDT.isBefore (Instant.now ().minus (m_aConfig.getSentMessageStoreMaxAge ())))
+      if (aEntry.creationDT.isBefore (Instant.now ().minus (m_aConfig.getSentMessageStoreMaxAge ())))
         return null;
 
-      return aEntry.m_sPModeID;
+      return aEntry.pModeID;
     });
   }
 

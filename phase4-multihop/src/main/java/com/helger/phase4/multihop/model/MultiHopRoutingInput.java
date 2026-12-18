@@ -37,8 +37,8 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlType;
 
 /**
- * The <code>ebint:RoutingInput</code> SOAP header element. See ebMS3 Part 2 section 2.5.5,
- * appendix C and the multi-hop XSD.
+ * The <code>ebint:RoutingInput</code> SOAP header element. See ebMS3 Part 2 section 2.5.5, appendix
+ * C and the multi-hop XSD.
  *
  * @author Philip Helger
  * @since 5.0.0
@@ -52,7 +52,7 @@ public class MultiHopRoutingInput
   private MultiHopRoutingUserMessage userMessage;
 
   @XmlAnyAttribute
-  private Map <QName, String> otherAttributes = new HashMap <> ();
+  private final Map <QName, String> otherAttributes = new HashMap <> ();
 
   @Nullable
   public MultiHopRoutingUserMessage getUserMessage ()
@@ -96,18 +96,19 @@ public class MultiHopRoutingInput
 
     switch (eSoapVersion)
     {
-      case SOAP_11:
+      case SOAP_11 ->
+      {
         otherAttributes.put (new QName (eSoapVersion.getNamespaceURI (), "actor"), CAS4MultiHop.NEXT_MSH_ROLE);
         otherAttributes.put (new QName (eSoapVersion.getNamespaceURI (), "mustUnderstand"),
                              eSoapVersion.getMustUnderstandValue (true));
-        break;
-      case SOAP_12:
+      }
+      case SOAP_12 ->
+      {
         otherAttributes.put (new QName (eSoapVersion.getNamespaceURI (), "role"), CAS4MultiHop.NEXT_MSH_ROLE);
         otherAttributes.put (new QName (eSoapVersion.getNamespaceURI (), "mustUnderstand"),
                              eSoapVersion.getMustUnderstandValue (true));
-        break;
-      default:
-        throw new IllegalStateException ("Unsupported SOAP version " + eSoapVersion);
+      }
+      default -> throw new IllegalStateException ("Unsupported SOAP version " + eSoapVersion);
     }
 
     if (StringHelper.isNotEmpty (sWsuID))

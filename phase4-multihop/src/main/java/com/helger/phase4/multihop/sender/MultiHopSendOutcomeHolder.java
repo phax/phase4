@@ -22,6 +22,7 @@ import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.tostring.ToStringGenerator;
+import com.helger.http.CHttp;
 import com.helger.phase4.CAS4;
 
 /**
@@ -51,7 +52,7 @@ public class MultiHopSendOutcomeHolder
    */
   public void setResponse (final int nHttpStatusCode, final boolean bHasResponseContent)
   {
-    m_aRWLock.writeLocked ( () -> {
+    m_aRWLock.writeLocked (() -> {
       m_nHttpStatusCode = nHttpStatusCode;
       m_bHasResponseContent = bHasResponseContent;
     });
@@ -63,7 +64,7 @@ public class MultiHopSendOutcomeHolder
    */
   public int getHttpStatusCode ()
   {
-    return m_aRWLock.readLockedInt ( () -> m_nHttpStatusCode);
+    return m_aRWLock.readLockedInt (() -> m_nHttpStatusCode);
   }
 
   /**
@@ -71,7 +72,7 @@ public class MultiHopSendOutcomeHolder
    */
   public boolean hasResponseContent ()
   {
-    return m_aRWLock.readLockedBoolean ( () -> m_bHasResponseContent);
+    return m_aRWLock.readLockedBoolean (() -> m_bHasResponseContent);
   }
 
   /**
@@ -80,18 +81,17 @@ public class MultiHopSendOutcomeHolder
    */
   public boolean isEmpty2xxResponse ()
   {
-    return m_aRWLock.readLockedBoolean ( () -> m_nHttpStatusCode >= 200 &&
-                                                m_nHttpStatusCode <= 299 &&
-                                                !m_bHasResponseContent);
+    return m_aRWLock.readLockedBoolean (() -> m_nHttpStatusCode >= CHttp.HTTP_OK &&
+                                              m_nHttpStatusCode < CHttp.HTTP_MULTIPLE_CHOICES &&
+                                              !m_bHasResponseContent);
   }
 
   @Override
   @NonNull
   public String toString ()
   {
-    return m_aRWLock.readLockedGet ( () -> new ToStringGenerator (null).append ("HttpStatusCode", m_nHttpStatusCode)
-                                                                       .append ("HasResponseContent",
-                                                                                m_bHasResponseContent)
-                                                                       .getToString ());
+    return new ToStringGenerator (null).append ("HttpStatusCode", m_nHttpStatusCode)
+                                       .append ("HasResponseContent", m_bHasResponseContent)
+                                       .getToString ();
   }
 }

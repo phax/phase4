@@ -70,8 +70,7 @@ public final class AS4MultiHopReceiptSender
    *        The SOAP document of the received User Message, needed for the non-repudiation
    *        information. May be <code>null</code>.
    * @param sMessageID
-   *        The message ID of the Receipt to be created. May neither be <code>null</code> nor
-   *        empty.
+   *        The message ID of the Receipt to be created. May neither be <code>null</code> nor empty.
    * @param eSoapVersion
    *        The SOAP version to be used. May not be <code>null</code>.
    * @param aCryptoFactory
@@ -87,12 +86,12 @@ public final class AS4MultiHopReceiptSender
    */
   @NonNull
   public static AS4ClientBuiltMessage createCallbackReceipt (@NonNull final Ebms3UserMessage aUserMsg,
-                                                @Nullable final Document aSourceSoapDoc,
-                                                @NonNull @Nonempty final String sMessageID,
-                                                @NonNull final ESoapVersion eSoapVersion,
-                                                @NonNull final IAS4CryptoFactory aCryptoFactory,
-                                                @NonNull final AS4ResourceHelper aResHelper,
-                                                @NonNull final AS4MultiHopConfig aCfg) throws Exception
+                                                             @Nullable final Document aSourceSoapDoc,
+                                                             @NonNull @Nonempty final String sMessageID,
+                                                             @NonNull final ESoapVersion eSoapVersion,
+                                                             @NonNull final IAS4CryptoFactory aCryptoFactory,
+                                                             @NonNull final AS4ResourceHelper aResHelper,
+                                                             @NonNull final AS4MultiHopConfig aCfg) throws Exception
   {
     ValueEnforcer.notNull (aUserMsg, "UserMessage");
     ValueEnforcer.notEmpty (sMessageID, "MessageID");
@@ -132,14 +131,14 @@ public final class AS4MultiHopReceiptSender
       public void onSoapDocument (@NonNull final Document aDoc)
       {
         final ICommonsList <String> aIDsToSign = MultiHopSoapHelper.addResponseAddressingHeaders (aDoc,
-                                                                                                   eSoapVersion,
-                                                                                                   CAS4MultiHop.WSA_ACTION_ONEWAY_RECEIPT,
-                                                                                                   aRoutingInput);
+                                                                                                  eSoapVersion,
+                                                                                                  CAS4MultiHop.WSA_ACTION_ONEWAY_RECEIPT,
+                                                                                                  aRoutingInput);
         if (aCfg.isSignAddressingHeaders ())
           aClient.signingParams ()
                  .setWSSecSignatureCustomizer (new MultiHopSignatureCustomizer (aClient.signingParams ()
                                                                                        .getWSSecSignatureCustomizer (),
-                                                                                 aIDsToSign));
+                                                                                aIDsToSign));
       }
     };
 

@@ -111,8 +111,8 @@ public final class CAS4MultiHop
 
   /**
    * Strip the <code>.init</code> or <code>.resp</code> suffix from a PMode ID. ebMS3 Part 2 section
-   * 2.7.2 requires that <code>eb:AgreementRef/@pmode</code> carries the PMode ID without the
-   * suffix of the PMode unit.
+   * 2.7.2 requires that <code>eb:AgreementRef/@pmode</code> carries the PMode ID without the suffix
+   * of the PMode unit.
    *
    * @param sPModeID
    *        The PMode ID to handle. May be <code>null</code>.

@@ -36,15 +36,15 @@ import com.helger.phase4.multihop.AS4MultiHopConfig;
 import com.helger.phase4.multihop.CAS4MultiHop;
 
 /**
- * Creates the "inferred RoutingInput for the reverse path" of a Receipt or Error, based on the
- * User Message it relates to. See AS4 Profile section 4.4 and ebMS3 Part 2 section 2.6.2 case 4.
+ * Creates the "inferred RoutingInput for the reverse path" of a Receipt or Error, based on the User
+ * Message it relates to. See AS4 Profile section 4.4 and ebMS3 Part 2 section 2.6.2 case 4.
  * <p>
  * Implementation notes:
  * </p>
  * <ul>
  * <li>From and To are swapped including their <code>Role</code></li>
- * <li>The Action gets a configurable suffix appended, the MPC the normative
- * <code>.receipt</code> / <code>.error</code> suffix</li>
+ * <li>The Action gets a configurable suffix appended, the MPC the normative <code>.receipt</code> /
+ * <code>.error</code> suffix</li>
  * <li><code>MessageInfo</code>, <code>MessageProperties</code> and <code>PayloadInfo</code> are
  * deliberately omitted</li>
  * <li>The source object is never modified - everything is deep copied</li>
@@ -152,21 +152,20 @@ public final class RoutingInputInferrer
     ValueEnforcer.notNull (aCfg, "Config");
 
     final String sActionSuffix;
-    final String sMPCSuffix;
-    switch (eSignalType)
+    final String sMPCSuffix = switch (eSignalType)
     {
-      case RECEIPT:
+      case RECEIPT ->
+      {
         sActionSuffix = aCfg.getReverseActionSuffixReceipt ();
-        sMPCSuffix = CAS4MultiHop.MPC_SUFFIX_RECEIPT;
-        break;
-      case ERROR_MESSAGE:
+        yield CAS4MultiHop.MPC_SUFFIX_RECEIPT;
+      }
+      case ERROR_MESSAGE ->
+      {
         sActionSuffix = aCfg.getReverseActionSuffixError ();
-        sMPCSuffix = CAS4MultiHop.MPC_SUFFIX_ERROR;
-        break;
-      default:
-        throw new IllegalArgumentException ("Only Receipt and Error are supported, but got " + eSignalType);
-    }
-
+        yield CAS4MultiHop.MPC_SUFFIX_ERROR;
+      }
+      default -> throw new IllegalArgumentException ("Only Receipt and Error are supported, but got " + eSignalType);
+    };
     final MultiHopRoutingUserMessage aUM = new MultiHopRoutingUserMessage ();
     // D4 - MessageInfo, MessageProperties and PayloadInfo are omitted on purpose
     aUM.setPartyInfo (_createSwappedPartyInfo (aUserMsg.getPartyInfo ()));

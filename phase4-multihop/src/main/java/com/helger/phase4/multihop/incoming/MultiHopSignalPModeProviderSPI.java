@@ -57,8 +57,7 @@ public final class MultiHopSignalPModeProviderSPI implements IAS4IncomingSignalM
     if (StringHelper.isEmpty (sRefToMessageID))
       return null;
 
-    final String sPModeID = MultiHopSentMessageStore.getDefaultInstance ()
-                                                    .getPModeIDOfSentMessage (sRefToMessageID);
+    final String sPModeID = MultiHopSentMessageStore.getDefaultInstance ().getPModeIDOfSentMessage (sRefToMessageID);
     if (sPModeID == null)
     {
       if (LOGGER.isDebugEnabled ())

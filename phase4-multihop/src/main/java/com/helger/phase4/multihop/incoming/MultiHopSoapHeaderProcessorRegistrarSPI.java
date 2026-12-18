@@ -26,8 +26,8 @@ import com.helger.phase4.multihop.CAS4MultiHop;
 
 /**
  * Registers the three multi-hop SOAP header element processors, so that an incoming routed signal
- * message carrying <code>wsa:To</code>, <code>wsa:Action</code> and
- * <code>ebint:RoutingInput</code> with <code>mustUnderstand</code> is accepted (R10).<br>
+ * message carrying <code>wsa:To</code>, <code>wsa:Action</code> and <code>ebint:RoutingInput</code>
+ * with <code>mustUnderstand</code> is accepted (R10).<br>
  * Simply having this module on the classpath is enough.
  *
  * @author Philip Helger
@@ -42,13 +42,16 @@ public final class MultiHopSoapHeaderProcessorRegistrarSPI implements IAS4SoapHe
 
   public void registerSoapHeaderElementProcessors (@NonNull final SoapHeaderElementProcessorRegistry aRegistry)
   {
+    // wsa:To
     if (!aRegistry.containsHeaderElementProcessor (CAS4MultiHop.QNAME_WSA_TO))
       aRegistry.registerHeaderElementProcessor (CAS4MultiHop.QNAME_WSA_TO, new SoapHeaderElementProcessorWsaTo ());
 
+    // wsa:Action
     if (!aRegistry.containsHeaderElementProcessor (CAS4MultiHop.QNAME_WSA_ACTION))
       aRegistry.registerHeaderElementProcessor (CAS4MultiHop.QNAME_WSA_ACTION,
                                                 new SoapHeaderElementProcessorWsaAction ());
 
+    // ebint:RoutingInput
     if (!aRegistry.containsHeaderElementProcessor (CAS4MultiHop.QNAME_ROUTING_INPUT))
       aRegistry.registerHeaderElementProcessor (CAS4MultiHop.QNAME_ROUTING_INPUT,
                                                 new SoapHeaderElementProcessorMultiHopRoutingInput ());

@@ -33,10 +33,9 @@ import com.helger.phase4.multihop.CAS4MultiHop;
  * An {@link IAS4PModeResolver} decorator that also tries the <code>.resp</code> and
  * <code>.init</code> PMode unit suffixes.
  * <p>
- * ebMS3 Part 2 section 2.7.2 splits a PMode into units, and
- * <code>eb:AgreementRef/@pmode</code> carries the ID <b>without</b> the suffix (R11). A receiving
- * endpoint that stores its PModes per unit therefore has to add the suffix back when resolving
- * (D7).
+ * ebMS3 Part 2 section 2.7.2 splits a PMode into units, and <code>eb:AgreementRef/@pmode</code>
+ * carries the ID <b>without</b> the suffix (R11). A receiving endpoint that stores its PModes per
+ * unit therefore has to add the suffix back when resolving (D7).
  * </p>
  *
  * @author Philip Helger
@@ -80,7 +79,13 @@ public class MultiHopPModeResolver implements IAS4PModeResolver
   {
     // First try the ID as provided - this also covers the "no PMode ID at all" case,
     // where the delegate falls back to Service and Action
-    IPMode ret = m_aDelegate.findPMode (sPModeID, sService, sAction, sInitiatorID, sResponderID, sAgreementRef, sAddress);
+    IPMode ret = m_aDelegate.findPMode (sPModeID,
+                                        sService,
+                                        sAction,
+                                        sInitiatorID,
+                                        sResponderID,
+                                        sAgreementRef,
+                                        sAddress);
     if (ret != null || StringHelper.isEmpty (sPModeID))
       return ret;
 

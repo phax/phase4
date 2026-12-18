@@ -42,9 +42,8 @@ import com.helger.phase4.multihop.soap.MultiHopSoapHelper;
  * Error, if - and only if - the User Message it answers arrived through an I-Cloud (R4).
  * <p>
  * Detection is purely based on the role/actor attribute of the incoming message, as AS4 Profile
- * section 4.2 requires - there is no configuration involved (D5, D6). A message that did not
- * arrive through an I-Cloud is therefore answered byte-identically to a phase4 without this
- * module (R5).
+ * section 4.2 requires - there is no configuration involved (D5, D6). A message that did not arrive
+ * through an I-Cloud is therefore answered byte-identically to a phase4 without this module (R5).
  * </p>
  *
  * @author Philip Helger
@@ -122,13 +121,13 @@ public class MultiHopResponseSignalCustomizer implements IAS4ResponseSignalCusto
 
     // R4, R7, R8
     final ICommonsList <String> aIDsToSign = MultiHopSoapHelper.addResponseAddressingHeaders (aUnsignedResponseDoc,
-                                                                                               eResponseSoapVersion,
-                                                                                               sWsaAction,
-                                                                                               aRoutingInput);
+                                                                                              eResponseSoapVersion,
+                                                                                              sWsaAction,
+                                                                                              aRoutingInput);
 
     // R9 / D2 - have the added headers covered by the signature
     if (aResponseSigningParams != null && m_aConfig.isSignAddressingHeaders ())
       aResponseSigningParams.setWSSecSignatureCustomizer (new MultiHopSignatureCustomizer (aResponseSigningParams.getWSSecSignatureCustomizer (),
-                                                                                            aIDsToSign));
+                                                                                           aIDsToSign));
   }
 }

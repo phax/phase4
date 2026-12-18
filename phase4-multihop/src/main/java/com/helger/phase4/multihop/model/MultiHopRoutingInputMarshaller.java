@@ -27,8 +27,8 @@ import com.helger.xsds.wsaddr.CWSAddr;
 /**
  * Marshaller for {@link MultiHopRoutingInput} objects.<br>
  * By default no XML Schema validation is performed, because that costs time on every single
- * message. Use {@link #createWithValidation()} to get an instance that validates against the
- * OASIS multi-hop schema - that is what the unit tests do.
+ * message. Use {@link #createWithValidation()} to get an instance that validates against the OASIS
+ * multi-hop schema - that is what the unit tests do.
  *
  * @author Philip Helger
  * @since 5.0.0
@@ -51,8 +51,9 @@ public class MultiHopRoutingInputMarshaller extends GenericJAXBMarshaller <Multi
    */
   protected MultiHopRoutingInputMarshaller (final ICommonsList <ClassPathResource> aXSDs)
   {
-    super (MultiHopRoutingInput.class, aXSDs, createSimpleJAXBElement (CAS4MultiHop.QNAME_ROUTING_INPUT,
-                                                                       MultiHopRoutingInput.class));
+    super (MultiHopRoutingInput.class,
+           aXSDs,
+           createSimpleJAXBElement (CAS4MultiHop.QNAME_ROUTING_INPUT, MultiHopRoutingInput.class));
 
     final MapBasedNamespaceContext aNSCtx = new MapBasedNamespaceContext ();
     aNSCtx.addMapping (CAS4MultiHop.EBINT_PREFIX, CAS4MultiHop.EBINT_NS);

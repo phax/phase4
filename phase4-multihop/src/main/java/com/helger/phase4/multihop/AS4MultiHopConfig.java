@@ -96,7 +96,7 @@ public class AS4MultiHopConfig
   public final AS4MultiHopConfig addAddActorOrRoleAttributePModeID (@NonNull @Nonempty final String sPModeID)
   {
     ValueEnforcer.notEmpty (sPModeID, "PModeID");
-    m_aRWLock.writeLocked ( () -> m_aPModeIDs.add (sPModeID));
+    m_aRWLock.writeLocked (() -> m_aPModeIDs.add (sPModeID));
     return this;
   }
 
@@ -111,7 +111,7 @@ public class AS4MultiHopConfig
   public final AS4MultiHopConfig removeAddActorOrRoleAttributePModeID (@Nullable final String sPModeID)
   {
     if (sPModeID != null)
-      m_aRWLock.writeLocked ( () -> m_aPModeIDs.remove (sPModeID));
+      m_aRWLock.writeLocked (() -> m_aPModeIDs.remove (sPModeID));
     return this;
   }
 
@@ -135,7 +135,7 @@ public class AS4MultiHopConfig
   {
     if (sPModeID == null)
       return false;
-    return m_aRWLock.readLockedBoolean ( () -> m_aPModeIDs.contains (sPModeID));
+    return m_aRWLock.readLockedBoolean (() -> m_aPModeIDs.contains (sPModeID));
   }
 
   /**
@@ -145,7 +145,7 @@ public class AS4MultiHopConfig
   @NonNull
   public final String getReverseActionSuffixReceipt ()
   {
-    return m_aRWLock.readLockedGet ( () -> m_sReverseActionSuffixReceipt);
+    return m_aRWLock.readLockedGet (() -> m_sReverseActionSuffixReceipt);
   }
 
   /**
@@ -157,7 +157,7 @@ public class AS4MultiHopConfig
   public final AS4MultiHopConfig setReverseActionSuffixReceipt (@NonNull @Nonempty final String s)
   {
     ValueEnforcer.notEmpty (s, "Suffix");
-    m_aRWLock.writeLocked ( () -> m_sReverseActionSuffixReceipt = s);
+    m_aRWLock.writeLocked (() -> m_sReverseActionSuffixReceipt = s);
     return this;
   }
 
@@ -168,7 +168,7 @@ public class AS4MultiHopConfig
   @NonNull
   public final String getReverseActionSuffixError ()
   {
-    return m_aRWLock.readLockedGet ( () -> m_sReverseActionSuffixError);
+    return m_aRWLock.readLockedGet (() -> m_sReverseActionSuffixError);
   }
 
   /**
@@ -180,7 +180,7 @@ public class AS4MultiHopConfig
   public final AS4MultiHopConfig setReverseActionSuffixError (@NonNull @Nonempty final String s)
   {
     ValueEnforcer.notEmpty (s, "Suffix");
-    m_aRWLock.writeLocked ( () -> m_sReverseActionSuffixError = s);
+    m_aRWLock.writeLocked (() -> m_sReverseActionSuffixError = s);
     return this;
   }
 
@@ -190,7 +190,7 @@ public class AS4MultiHopConfig
    */
   public final boolean isSignAddressingHeaders ()
   {
-    return m_aRWLock.readLockedBoolean ( () -> m_bSignAddressingHeaders);
+    return m_aRWLock.readLockedBoolean (() -> m_bSignAddressingHeaders);
   }
 
   /**
@@ -201,7 +201,7 @@ public class AS4MultiHopConfig
   @NonNull
   public final AS4MultiHopConfig setSignAddressingHeaders (final boolean b)
   {
-    m_aRWLock.writeLocked ( () -> m_bSignAddressingHeaders = b);
+    m_aRWLock.writeLocked (() -> m_bSignAddressingHeaders = b);
     return this;
   }
 
@@ -210,7 +210,7 @@ public class AS4MultiHopConfig
    */
   public final int getSentMessageStoreMaxSize ()
   {
-    return m_aRWLock.readLockedInt ( () -> m_nSentMessageStoreMaxSize);
+    return m_aRWLock.readLockedInt (() -> m_nSentMessageStoreMaxSize);
   }
 
   /**
@@ -222,7 +222,7 @@ public class AS4MultiHopConfig
   public final AS4MultiHopConfig setSentMessageStoreMaxSize (final int n)
   {
     ValueEnforcer.isGT0 (n, "MaxSize");
-    m_aRWLock.writeLocked ( () -> m_nSentMessageStoreMaxSize = n);
+    m_aRWLock.writeLocked (() -> m_nSentMessageStoreMaxSize = n);
     return this;
   }
 
@@ -232,7 +232,7 @@ public class AS4MultiHopConfig
   @NonNull
   public final Duration getSentMessageStoreMaxAge ()
   {
-    return m_aRWLock.readLockedGet ( () -> m_aSentMessageStoreMaxAge);
+    return m_aRWLock.readLockedGet (() -> m_aSentMessageStoreMaxAge);
   }
 
   /**
@@ -244,7 +244,7 @@ public class AS4MultiHopConfig
   public final AS4MultiHopConfig setSentMessageStoreMaxAge (@NonNull final Duration a)
   {
     ValueEnforcer.notNull (a, "MaxAge");
-    m_aRWLock.writeLocked ( () -> m_aSentMessageStoreMaxAge = a);
+    m_aRWLock.writeLocked (() -> m_aSentMessageStoreMaxAge = a);
     return this;
   }
 }

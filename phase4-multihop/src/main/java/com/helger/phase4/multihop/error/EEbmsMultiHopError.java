@@ -22,10 +22,10 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.Nonempty;
 import com.helger.base.lang.EnumHelper;
 import com.helger.diagnostics.error.IError;
-import com.helger.text.display.IHasDisplayText;
 import com.helger.phase4.model.error.EEbmsErrorCategory;
 import com.helger.phase4.model.error.EEbmsErrorSeverity;
 import com.helger.phase4.model.error.IEbmsError;
+import com.helger.text.display.IHasDisplayText;
 
 /**
  * The additional ebMS error types introduced by ebMS3 Part 2 for multi-hop - see section 2.5.6 and
@@ -68,8 +68,7 @@ public enum EEbmsMultiHopError implements IEbmsError
                                     EEbmsErrorCategory.COMMUNICATION),
 
   /**
-   * EBMS:0023 - the message expired before it could be delivered. This is a warning, not a
-   * failure.
+   * EBMS:0023 - the message expired before it could be delivered. This is a warning, not a failure.
    */
   EBMS_MESSAGE_EXPIRED ("EBMS:0023",
                         EEbmsErrorSeverity.WARNING,

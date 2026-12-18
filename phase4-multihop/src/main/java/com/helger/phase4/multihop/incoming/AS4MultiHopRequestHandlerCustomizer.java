@@ -28,8 +28,8 @@ import com.helger.phase4.servlet.IAS4ServletRequestHandlerCustomizer;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
 
 /**
- * The {@link IAS4ServletRequestHandlerCustomizer} that activates the multi-hop endpoint support
- * for an {@code AS4Servlet}.
+ * The {@link IAS4ServletRequestHandlerCustomizer} that activates the multi-hop endpoint support for
+ * an {@code AS4Servlet}.
  * <p>
  * Install it once per servlet:
  * </p>
