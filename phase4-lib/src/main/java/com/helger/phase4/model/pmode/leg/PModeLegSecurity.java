@@ -190,11 +190,11 @@ public class PModeLegSecurity implements Serializable
                            @Nullable final ICommonsList <String> aX509SignAttachment,
                            @Nullable final String sX509SignatureCertificate,
                            @Nullable final ECryptoAlgorithmSignDigest eX509SignatureHashFunction,
-                           @Nullable final ECryptoAlgorithmSign sX509SignatureAlgorithm,
+                           @Nullable final ECryptoAlgorithmSign eX509SignatureAlgorithm,
                            @Nullable final ICommonsList <String> aX509EncryptionEncryptElement,
                            @Nullable final ICommonsList <String> aX509EncryptionEncryptAttachment,
                            @Nullable final String sX509EncryptionCertificate,
-                           @Nullable final ECryptoAlgorithmCrypt sX509EncryptionAlgorithm,
+                           @Nullable final ECryptoAlgorithmCrypt eX509EncryptionAlgorithm,
                            @Nullable final Integer aX509EncryptionMinimumStrength,
                            @Nullable final String sUsernameTokenUsername,
                            @Nullable final String sUsernameTokenPassword,
@@ -211,11 +211,11 @@ public class PModeLegSecurity implements Serializable
     setX509SignAttachments (aX509SignAttachment);
     setX509SignatureCertificate (sX509SignatureCertificate);
     setX509SignatureHashFunction (eX509SignatureHashFunction);
-    setX509SignatureAlgorithm (sX509SignatureAlgorithm);
+    setX509SignatureAlgorithm (eX509SignatureAlgorithm);
     setX509EncryptionEncryptElements (aX509EncryptionEncryptElement);
     setX509EncryptionEncryptAttachments (aX509EncryptionEncryptAttachment);
     setX509EncryptionCertificate (sX509EncryptionCertificate);
-    setX509EncryptionAlgorithm (sX509EncryptionAlgorithm);
+    setX509EncryptionAlgorithm (eX509EncryptionAlgorithm);
     setX509EncryptionMinimumStrength (aX509EncryptionMinimumStrength);
     setUsernameTokenUsername (sUsernameTokenUsername);
     setUsernameTokenPassword (sUsernameTokenPassword);

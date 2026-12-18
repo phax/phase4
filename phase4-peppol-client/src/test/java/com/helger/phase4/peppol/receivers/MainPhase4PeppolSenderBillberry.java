@@ -18,10 +18,13 @@ package com.helger.phase4.peppol.receivers;
 
 import java.io.File;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 import org.slf4j.Logger;
 import org.w3c.dom.Element;
 
+import com.helger.base.string.StringHelper;
+import com.helger.base.string.StringReplace;
 import com.helger.io.file.SimpleFileIO;
 import com.helger.peppol.security.PeppolTrustedCA;
 import com.helger.peppol.sml.ESML;
@@ -61,12 +64,13 @@ public final class MainPhase4PeppolSenderBillberry
     try
     {
       final IParticipantIdentifier aReceiverID = Phase4PeppolSender.IF.createParticipantIdentifierWithDefaultScheme ("0191:16122596");
-      final String [] aParts = aReceiverID.getValue ().split (":", 2);
+      final List <String> aParts = StringHelper.getExploded (':', aReceiverID.getValue (), 2);
 
       String sContent = SimpleFileIO.getFileAsString (new File ("src/test/resources/external/examples/base-example.xml"),
                                                       StandardCharsets.UTF_8);
-      sContent = sContent.replace ("<cbc:EndpointID schemeID=\"9915\">helger</cbc:EndpointID>",
-                                   "<cbc:EndpointID schemeID=\"" + aParts[0] + "\">" + aParts[1] + "</cbc:EndpointID>");
+      sContent = StringReplace.replaceAll (sContent,
+                                            "<cbc:EndpointID schemeID=\"9915\">helger</cbc:EndpointID>",
+                                            "<cbc:EndpointID schemeID=\"" + aParts.get (0) + "\">" + aParts.get (1) + "</cbc:EndpointID>");
 
       final Element aPayloadElement = DOMReader.readXMLDOM (sContent).getDocumentElement ();
       if (aPayloadElement == null)

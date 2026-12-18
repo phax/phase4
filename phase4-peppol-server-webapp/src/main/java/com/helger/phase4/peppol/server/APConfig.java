@@ -16,14 +16,14 @@
  */
 package com.helger.phase4.peppol.server;
 
-import java.util.concurrent.atomic.AtomicBoolean;
-
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 import com.helger.annotation.CheckForSigned;
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.config.fallback.IConfigWithFallback;
 import com.helger.httpclient.HttpClientSettings;
 import com.helger.httpclient.HttpClientSettingsConfig;
@@ -31,10 +31,16 @@ import com.helger.peppol.servicedomain.EPeppolNetwork;
 import com.helger.phase4.config.AS4Configuration;
 import com.helger.phase4.logging.Phase4LoggerFactory;
 
-@Immutable
+@ThreadSafe
 public final class APConfig
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (APConfig.class);
+
+  private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
+  @GuardedBy ("RW_LOCK")
+  private static boolean s_bHttpClientConfigInited = false;
+  @GuardedBy ("RW_LOCK")
+  private static HttpClientSettingsConfig.HttpClientConfig s_aHCC = null;
 
   private APConfig ()
   {}
@@ -108,8 +114,22 @@ public final class APConfig
     return getConfig ().getAsInt ("peppol.reporting.schedule.minute", 0);
   }
 
-  private static final AtomicBoolean PROXY_INITED = new AtomicBoolean (false);
-  private static HttpClientSettingsConfig.HttpClientConfig s_aHCC = null;
+  private static HttpClientSettingsConfig.@Nullable HttpClientConfig _getHttpClientConfig ()
+  {
+    // Read and initialise under the same lock, so that no caller sees the configuration before it
+    // is fully initialised
+    return RW_LOCK.writeLockedGet ( () -> {
+      if (!s_bHttpClientConfigInited)
+      {
+        // No special configuration prefix needed
+        s_aHCC = HttpClientSettingsConfig.HttpClientConfig.create (getConfig (), "");
+        s_bHttpClientConfigInited = true;
+        if (s_aHCC != null && s_aHCC.getHttpProxyEnabled (false).isTrue ())
+          LOGGER.info ("Using HTTP outbound proxy " + s_aHCC.getHttpProxyObject ());
+      }
+      return s_aHCC;
+    });
+  }
 
   /**
    * Apply the configured outbound HTTP proxy settings to the provided {@link HttpClientSettings}.
@@ -121,14 +141,7 @@ public final class APConfig
    */
   public static void applyHttpProxySettings (@NonNull final HttpClientSettings aHCS)
   {
-    HttpClientSettingsConfig.HttpClientConfig aHCC = s_aHCC;
-    if (PROXY_INITED.compareAndSet (false, true))
-    {
-      // No special configuration prefix needed
-      s_aHCC = aHCC = HttpClientSettingsConfig.HttpClientConfig.create (getConfig (), "");
-      if (aHCC != null && aHCC.getHttpProxyEnabled (false).isTrue ())
-        LOGGER.info ("Using HTTP outbound proxy " + aHCC.getHttpProxyObject ());
-    }
+    final HttpClientSettingsConfig.HttpClientConfig aHCC = _getHttpClientConfig ();
     if (aHCC != null)
       HttpClientSettingsConfig.assignConfigValuesForProxy (aHCS.getGeneralProxy (), aHCC);
   }

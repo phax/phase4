@@ -18,7 +18,10 @@ package com.helger.phase4.multihop.sender;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.base.concurrent.SimpleReadWriteLock;
+import com.helger.base.tostring.ToStringGenerator;
 import com.helger.phase4.CAS4;
 
 /**
@@ -31,8 +34,10 @@ import com.helger.phase4.CAS4;
 @ThreadSafe
 public class MultiHopSendOutcomeHolder
 {
-  private final Object m_aLock = new Object ();
+  private final SimpleReadWriteLock m_aRWLock = new SimpleReadWriteLock ();
+  @GuardedBy ("m_aRWLock")
   private int m_nHttpStatusCode = CAS4.HTTP_STATUS_UNDEFINED;
+  @GuardedBy ("m_aRWLock")
   private boolean m_bHasResponseContent = false;
 
   public MultiHopSendOutcomeHolder ()
@@ -46,11 +51,10 @@ public class MultiHopSendOutcomeHolder
    */
   public void setResponse (final int nHttpStatusCode, final boolean bHasResponseContent)
   {
-    synchronized (m_aLock)
-    {
+    m_aRWLock.writeLocked ( () -> {
       m_nHttpStatusCode = nHttpStatusCode;
       m_bHasResponseContent = bHasResponseContent;
-    }
+    });
   }
 
   /**
@@ -59,10 +63,7 @@ public class MultiHopSendOutcomeHolder
    */
   public int getHttpStatusCode ()
   {
-    synchronized (m_aLock)
-    {
-      return m_nHttpStatusCode;
-    }
+    return m_aRWLock.readLockedInt ( () -> m_nHttpStatusCode);
   }
 
   /**
@@ -70,10 +71,7 @@ public class MultiHopSendOutcomeHolder
    */
   public boolean hasResponseContent ()
   {
-    synchronized (m_aLock)
-    {
-      return m_bHasResponseContent;
-    }
+    return m_aRWLock.readLockedBoolean ( () -> m_bHasResponseContent);
   }
 
   /**
@@ -82,23 +80,18 @@ public class MultiHopSendOutcomeHolder
    */
   public boolean isEmpty2xxResponse ()
   {
-    synchronized (m_aLock)
-    {
-      return m_nHttpStatusCode >= 200 && m_nHttpStatusCode <= 299 && !m_bHasResponseContent;
-    }
+    return m_aRWLock.readLockedBoolean ( () -> m_nHttpStatusCode >= 200 &&
+                                                m_nHttpStatusCode <= 299 &&
+                                                !m_bHasResponseContent);
   }
 
   @Override
   @NonNull
   public String toString ()
   {
-    synchronized (m_aLock)
-    {
-      return "MultiHopSendOutcomeHolder[httpStatusCode=" +
-             m_nHttpStatusCode +
-             "; hasResponseContent=" +
-             m_bHasResponseContent +
-             "]";
-    }
+    return m_aRWLock.readLockedGet ( () -> new ToStringGenerator (null).append ("HttpStatusCode", m_nHttpStatusCode)
+                                                                       .append ("HasResponseContent",
+                                                                                m_bHasResponseContent)
+                                                                       .getToString ());
   }
 }

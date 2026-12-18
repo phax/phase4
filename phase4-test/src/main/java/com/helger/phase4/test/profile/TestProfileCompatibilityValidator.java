@@ -203,13 +203,13 @@ public class TestProfileCompatibilityValidator implements IAS4ProfileValidator
           String sOriginalSenderC1 = null;
           String sFinalRecipientC4 = null;
 
-          for (final Ebms3Property sProperty : aProps)
+          for (final Ebms3Property aProperty : aProps)
           {
-            if (sProperty.getName ().equals (CAS4.MESSAGE_PROPERTY_ORIGINAL_SENDER))
-              sOriginalSenderC1 = sProperty.getValue ();
+            if (aProperty.getName ().equals (CAS4.MESSAGE_PROPERTY_ORIGINAL_SENDER))
+              sOriginalSenderC1 = aProperty.getValue ();
             else
-              if (sProperty.getName ().equals (CAS4.MESSAGE_PROPERTY_FINAL_RECIPIENT))
-                sFinalRecipientC4 = sProperty.getValue ();
+              if (aProperty.getName ().equals (CAS4.MESSAGE_PROPERTY_FINAL_RECIPIENT))
+                sFinalRecipientC4 = aProperty.getValue ();
           }
 
           if (StringHelper.isEmpty (sOriginalSenderC1))

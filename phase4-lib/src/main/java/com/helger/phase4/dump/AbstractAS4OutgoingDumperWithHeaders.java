@@ -127,8 +127,7 @@ public abstract class AbstractAS4OutgoingDumperWithHeaders <IMPLTYPE extends Abs
         for (final String sValue : aEntry.getValue ())
         {
           // By default quoting is disabled
-          final boolean bQuoteIfNecessary = false;
-          final String sUnifiedValue = HttpHeaderMap.getUnifiedValue (sValue, bQuoteIfNecessary);
+          final String sUnifiedValue = HttpHeaderMap.getUnifiedValue (sValue);
           final String sLine = sHeader + HttpHeaderMap.SEPARATOR_KEY_VALUE + sUnifiedValue + CHttp.EOL;
           ret.write (sLine.getBytes (CHttp.HTTP_CHARSET));
         }

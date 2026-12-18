@@ -21,7 +21,6 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.nio.charset.StandardCharsets;
-import java.time.OffsetDateTime;
 
 import org.jspecify.annotations.NonNull;
 import org.junit.Test;
@@ -30,6 +29,7 @@ import org.w3c.dom.Document;
 import com.helger.annotation.Nonempty;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
+import com.helger.datetime.helper.PDTFactory;
 import com.helger.http.header.HttpHeaderMap;
 import com.helger.mime.CMimeType;
 import com.helger.phase4.client.AS4ClientBuiltMessage;
@@ -101,7 +101,12 @@ public final class ValidatingAS4SignalMsgConsumerTest
                                                                        new HttpXMLEntity (aDoc,
                                                                                           CMimeType.APPLICATION_XML),
                                                                        aSentRefs);
-    return new AS4ClientSentMessage <> (aBuiltMsg, null, null, new HttpHeaderMap (), null, OffsetDateTime.now ())
+    return new AS4ClientSentMessage <> (aBuiltMsg,
+                                        null,
+                                        null,
+                                        new HttpHeaderMap (),
+                                        null,
+                                        PDTFactory.getCurrentOffsetDateTime ())
     {};
   }
 
@@ -137,9 +142,10 @@ public final class ValidatingAS4SignalMsgConsumerTest
   public void testMatchingInAnyOrder () throws Phase4Exception
   {
     final ICommonsList <ReferenceType> aSentRefs = new CommonsArrayList <> (_createRef ("#a", "1"),
-                                                                           _createRef ("cid:b", "2"));
+                                                                            _createRef ("cid:b", "2"));
 
-    CollectingResultHandler aHdl = _validate (aSentRefs, _createReceipt (_createRef ("#a", "1"), _createRef ("cid:b", "2")));
+    CollectingResultHandler aHdl = _validate (aSentRefs,
+                                              _createReceipt (_createRef ("#a", "1"), _createRef ("cid:b", "2")));
     assertEquals (1, aHdl.m_nSuccess);
     assertTrue (aHdl.m_aErrors.isEmpty ());
     assertEquals (0, aHdl.m_nNotApplicable);
@@ -153,7 +159,7 @@ public final class ValidatingAS4SignalMsgConsumerTest
   public void testDuplicateReceivedReferenceDoesNotCoverMissingOne () throws Phase4Exception
   {
     final ICommonsList <ReferenceType> aSentRefs = new CommonsArrayList <> (_createRef ("#a", "1"),
-                                                                           _createRef ("cid:b", "2"));
+                                                                            _createRef ("cid:b", "2"));
 
     final CollectingResultHandler aHdl = _validate (aSentRefs,
                                                     _createReceipt (_createRef ("#a", "1"), _createRef ("#a", "1")));
@@ -166,7 +172,7 @@ public final class ValidatingAS4SignalMsgConsumerTest
   public void testMissingChangedAndAdditionalReferences () throws Phase4Exception
   {
     final ICommonsList <ReferenceType> aSentRefs = new CommonsArrayList <> (_createRef ("#a", "1"),
-                                                                           _createRef ("cid:b", "2"));
+                                                                            _createRef ("cid:b", "2"));
 
     // Missing
     CollectingResultHandler aHdl = _validate (aSentRefs, _createReceipt (_createRef ("#a", "1")));

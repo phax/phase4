@@ -22,9 +22,10 @@ import static org.junit.Assert.assertThrows;
 import java.io.File;
 import java.net.URL;
 import java.net.URLClassLoader;
-import java.util.regex.Pattern;
 
 import org.junit.Test;
+
+import com.helger.base.string.StringHelper;
 
 /** Verifies a complete AS4 sign/verify cycle without BC, ph-bc, or Cryptacular. */
 public final class AS4SignatureWithoutBCTest
@@ -38,7 +39,7 @@ public final class AS4SignatureWithoutBCTest
     if (sTestClasspath != null)
     {
       // Only when run via Maven, but not when run in the IDE
-      final String [] aClasspathEntries = sTestClasspath.split (Pattern.quote (File.pathSeparator));
+      final String [] aClasspathEntries = StringHelper.getExplodedArray (File.pathSeparatorChar, sTestClasspath);
       final URL [] aURLs = new URL [aClasspathEntries.length];
       for (int i = 0; i < aClasspathEntries.length; ++i)
         aURLs[i] = new File (aClasspathEntries[i]).toURI ().toURL ();

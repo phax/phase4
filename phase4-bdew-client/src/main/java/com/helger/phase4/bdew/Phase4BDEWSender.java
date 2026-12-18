@@ -296,14 +296,14 @@ public final class Phase4BDEWSender
     /**
      * BDEW payload document date
      *
-     * @param sDocumentDate
+     * @param aDocumentDate
      *        Document date to use. May be <code>null</code>.
      * @return this for chaining
      */
     @NonNull
-    public BDEWPayloadParams setDocumentDate (@Nullable final LocalDate sDocumentDate)
+    public BDEWPayloadParams setDocumentDate (@Nullable final LocalDate aDocumentDate)
     {
-      m_aDocumentDate = sDocumentDate;
+      m_aDocumentDate = aDocumentDate;
       return this;
     }
 
@@ -322,7 +322,7 @@ public final class Phase4BDEWSender
      * BDEW payload document number
      *
      * @param nDocumentNumber
-     *        Document number to use. May be <code>null</code>.
+     *        Document number to use.
      * @return this for chaining
      * @since 2.1.2
      */
@@ -359,14 +359,14 @@ public final class Phase4BDEWSender
     /**
      * BDEW payload fulfillment date
      *
-     * @param sFulfillmenttDate
+     * @param aFulfillmentDate
      *        Fulfillment date to use. May be <code>null</code>.
      * @return this for chaining
      */
     @NonNull
-    public BDEWPayloadParams setFulfillmentDate (@Nullable final LocalDate sFulfillmenttDate)
+    public BDEWPayloadParams setFulfillmentDate (@Nullable final LocalDate aFulfillmentDate)
     {
-      m_aFulfillmentDate = sFulfillmenttDate;
+      m_aFulfillmentDate = aFulfillmentDate;
       return this;
     }
 

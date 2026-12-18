@@ -98,8 +98,7 @@ public abstract class AbstractAS4IncomingDumperWithHeaders <IMPLTYPE extends Abs
         final String sKey = aEntry.getKey ();
         for (final String sValue : aEntry.getValue ())
         {
-          final boolean bQuoteIfNecessary = false;
-          final String sUnifiedValue = HttpHeaderMap.getUnifiedValue (sValue, bQuoteIfNecessary);
+          final String sUnifiedValue = HttpHeaderMap.getUnifiedValue (sValue);
           final String sLine = sKey + HttpHeaderMap.SEPARATOR_KEY_VALUE + sUnifiedValue + CHttp.EOL;
           ret.write (sLine.getBytes (CHttp.HTTP_CHARSET));
         }

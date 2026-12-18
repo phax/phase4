@@ -16,14 +16,12 @@
  */
 package com.helger.phase4.wss;
 
-import java.util.concurrent.locks.Lock;
-import java.util.concurrent.locks.ReentrantLock;
-
 import org.apache.wss4j.dom.engine.WSSConfig;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.base.concurrent.SimpleLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.functional.IThrowingSupplier;
 import com.helger.phase4.config.AS4Configuration;
@@ -40,7 +38,7 @@ import com.helger.phase4.config.AS4Configuration;
 @ThreadSafe
 public final class WSSSynchronizer
 {
-  private static final Lock LOCK = new ReentrantLock ();
+  private static final SimpleLock LOCK = new SimpleLock ();
 
   private WSSSynchronizer ()
   {}

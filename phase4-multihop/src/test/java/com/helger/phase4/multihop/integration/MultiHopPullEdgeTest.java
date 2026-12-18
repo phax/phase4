@@ -21,7 +21,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
-import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyStore;
 
@@ -35,6 +34,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
+import com.helger.base.io.nonblocking.NonBlockingByteArrayOutputStream;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.phase4.CAS4;
 import com.helger.phase4.client.AS4ClientBuiltMessage;
@@ -132,7 +132,7 @@ public final class MultiHopPullEdgeTest
 
   private static byte @NonNull [] _toBytes (@NonNull final AS4ClientBuiltMessage aMsg) throws Exception
   {
-    try (final ByteArrayOutputStream aBAOS = new ByteArrayOutputStream ())
+    try (final NonBlockingByteArrayOutputStream aBAOS = new NonBlockingByteArrayOutputStream ())
     {
       aMsg.getHttpEntity ().writeTo (aBAOS);
       return aBAOS.toByteArray ();

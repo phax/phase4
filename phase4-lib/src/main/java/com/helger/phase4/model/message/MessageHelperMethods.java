@@ -31,8 +31,10 @@ import org.w3c.dom.Node;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.RegEx;
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
@@ -74,7 +76,7 @@ import com.helger.xsds.xmldsig.ReferenceType;
  * @author bayerlma
  * @author Philip Helger
  */
-@Immutable
+@ThreadSafe
 public final class MessageHelperMethods
 {
   public static final String PART_PROPERTY_MIME_TYPE = "MimeType";
@@ -126,6 +128,8 @@ public final class MessageHelperMethods
 
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (MessageHelperMethods.class);
 
+  private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
+  @GuardedBy ("RW_LOCK")
   private static String s_sCustomMessageIDSuffix = null;
 
   private MessageHelperMethods ()
@@ -145,7 +149,7 @@ public final class MessageHelperMethods
   @Nullable
   public static String getCustomMessageIDSuffix ()
   {
-    return s_sCustomMessageIDSuffix;
+    return RW_LOCK.readLockedGet ( () -> s_sCustomMessageIDSuffix);
   }
 
   /**
@@ -174,7 +178,7 @@ public final class MessageHelperMethods
       throw new IllegalArgumentException ("The provided message ID suffix '" +
                                           sSuffix +
                                           "' would create message IDs that are not valid RFC 2822 msg-id values");
-    s_sCustomMessageIDSuffix = sRealSuffix;
+    RW_LOCK.writeLocked ( () -> s_sCustomMessageIDSuffix = sRealSuffix);
   }
 
   /**
@@ -192,7 +196,7 @@ public final class MessageHelperMethods
   {
     return UUID.randomUUID ().toString () +
            "@" +
-           StringHelper.getConcatenatedOnDemand (CAS4.LIB_NAME, '.', s_sCustomMessageIDSuffix);
+           StringHelper.getConcatenatedOnDemand (CAS4.LIB_NAME, '.', getCustomMessageIDSuffix ());
   }
 
   /**

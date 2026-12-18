@@ -135,15 +135,4 @@ public final class AbstractAS4ClientTest
       assertEquals (List.of ("application/xml"), _sendAndGetAcceptHeaders (aClient));
     }
   }
-
-  @Test
-  @SuppressWarnings ("removal")
-  public void testAcceptHeaderNotQuoted () throws Exception
-  {
-    try (final AS4ResourceHelper aResHelper = new AS4ResourceHelper ())
-    {
-      final TestClient aClient = new TestClient (aResHelper).setHttpPoster (new BasicHttpPoster ().setQuoteHttpHeaders (true));
-      assertEquals (List.of ("application/soap+xml, multipart/related, */*;q=0.1"), _sendAndGetAcceptHeaders (aClient));
-    }
-  }
 }

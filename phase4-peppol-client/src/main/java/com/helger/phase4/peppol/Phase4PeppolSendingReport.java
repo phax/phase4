@@ -1099,7 +1099,7 @@ public class Phase4PeppolSendingReport
     if (hasC3CertCheckDT ())
       aJson.add ("c3CertCheckDT", PDTWebDateHelper.getAsStringXSD (m_aC3CertCheckDT));
     if (hasC3CertCheckResult ())
-      aJson.add ("c3CertCheckResult", m_eC3CertCheckResult.name ());
+      aJson.add ("c3CertCheckResult", m_eC3CertCheckResult.getID ());
     if (hasC3TechnicalContact ())
       aJson.add ("c3TechnicalContact", m_sC3TechnicalContact);
     if (hasLookupError ())
@@ -1198,7 +1198,7 @@ public class Phase4PeppolSendingReport
 
     // AS4 summary
     if (hasAS4SendingResult ())
-      aJson.add ("sendingResult", m_eAS4SendingResult.name ());
+      aJson.add ("sendingResult", m_eAS4SendingResult.getID ());
     if (hasAS4SendingError ())
       aJson.add ("sendingError", m_sAS4SendingError);
     if (hasAS4SendingException ())
@@ -1311,7 +1311,7 @@ public class Phase4PeppolSendingReport
     if (hasC3CertCheckDT ())
       ret.addElementNS (sNamespaceURI, "C3CertCheckDT").addText (PDTWebDateHelper.getAsStringXSD (m_aC3CertCheckDT));
     if (hasC3CertCheckResult ())
-      ret.addElementNS (sNamespaceURI, "C3CertCheckResult").addText (m_eC3CertCheckResult.name ());
+      ret.addElementNS (sNamespaceURI, "C3CertCheckResult").addText (m_eC3CertCheckResult.getID ());
     if (hasC3TechnicalContact ())
       ret.addElementNS (sNamespaceURI, "C3TechnicalContact").addText (m_sC3TechnicalContact);
     if (hasLookupError ())
@@ -1401,7 +1401,7 @@ public class Phase4PeppolSendingReport
 
     // AS4 summary
     if (hasAS4SendingResult ())
-      ret.addElementNS (sNamespaceURI, "AS4SendingResult").addText (m_eAS4SendingResult.name ());
+      ret.addElementNS (sNamespaceURI, "AS4SendingResult").addText (m_eAS4SendingResult.getID ());
     if (hasAS4SendingError ())
       ret.addElementNS (sNamespaceURI, "AS4SendingError").addText (m_sAS4SendingError);
     if (hasAS4SendingException ())

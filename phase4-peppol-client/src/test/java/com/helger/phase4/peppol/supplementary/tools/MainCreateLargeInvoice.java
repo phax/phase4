@@ -21,13 +21,19 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
+import org.slf4j.Logger;
+
 import com.helger.base.CGlobal;
+import com.helger.base.string.StringReplace;
 import com.helger.io.file.FileHelper;
 import com.helger.io.file.SimpleFileIO;
 import com.helger.io.misc.SizeHelper;
+import com.helger.phase4.logging.Phase4LoggerFactory;
 
 public class MainCreateLargeInvoice
 {
+  private static final Logger LOGGER = Phase4LoggerFactory.getLogger (MainCreateLargeInvoice.class);
+
   public static void main (final String [] args) throws Exception
   {
     final String sSourceInvoice = SimpleFileIO.getFileAsString (new File ("src/test/resources/external/examples/base-example.xml"),
@@ -51,7 +57,7 @@ public class MainCreateLargeInvoice
     final File fTarget = new File ("src/test/resources/external/examples/large-files/base-example-large-" +
                                    aSH.getAsMatching (nTargetChars).toLowerCase (Locale.ROOT) +
                                    ".xml");
-    System.out.println ("Creating file " +
+    LOGGER.info ("Creating file " +
                         fTarget.getName () +
                         " with ~" +
                         (nTargetChars / sRepeatablePart.length ()) +
@@ -64,19 +70,19 @@ public class MainCreateLargeInvoice
       while (nChars < nTargetChars)
       {
         // Write the repeatable part
-        final String sNewLine = sRepeatablePart.replace ("<cbc:ID>2</cbc:ID>", "<cbc:ID>" + nLineID + "</cbc:ID>");
+        final String sNewLine = StringReplace.replaceAll (sRepeatablePart, "<cbc:ID>2</cbc:ID>", "<cbc:ID>" + nLineID + "</cbc:ID>");
         nChars += sNewLine.length ();
 
         aOS.write (sNewLine.getBytes (StandardCharsets.UTF_8));
         nLineID++;
 
         if (nLineID % 10_000 == 0)
-          System.out.println ("Written " + nLineID + " lines");
+          LOGGER.info ("Written " + nLineID + " lines");
       }
 
       // Write the last part
       aOS.write (sLastPart.getBytes (StandardCharsets.UTF_8));
     }
-    System.out.println ("Done with " + nChars + " characters");
+    LOGGER.info ("Done with " + nChars + " characters");
   }
 }

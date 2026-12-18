@@ -30,6 +30,7 @@ import org.junit.Test;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsHashSet;
 import com.helger.collection.commons.ICommonsSet;
+import com.helger.datetime.helper.PDTFactory;
 import com.helger.phase4.CAS4;
 import com.helger.phase4.ebms3header.Ebms3MessageInfo;
 
@@ -223,7 +224,7 @@ public final class MessageHelperMethodsTest
   @Test
   public void testCreateEbms3MessageInfo ()
   {
-    final OffsetDateTime aNow = OffsetDateTime.now ();
+    final OffsetDateTime aNow = PDTFactory.getCurrentOffsetDateTime ();
     Ebms3MessageInfo aMI = MessageHelperMethods.createEbms3MessageInfo ("a@b", "c@d", aNow);
     assertEquals ("a@b", aMI.getMessageId ());
     assertEquals ("c@d", aMI.getRefToMessageId ());

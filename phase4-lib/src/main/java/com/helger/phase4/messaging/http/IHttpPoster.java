@@ -75,31 +75,6 @@ public interface IHttpPoster
   IHttpPoster setHttpCustomizer (@Nullable Consumer <? super HttpPost> aHttpCustomizer);
 
   /**
-   * @return <code>true</code> if HTTP header values should be quoted if they contain forbidden
-   *         characters, <code>false</code> if not.
-   * @deprecated Quoting breaks the multipart <code>Content-Type</code> header of MIME messages and
-   *             is not supported by all receivers. Header values are never quoted in the next major
-   *             version.
-   */
-  @Deprecated (forRemoval = true, since = "5.0.0")
-  boolean isQuoteHttpHeaders ();
-
-  /**
-   * Enable or disable, if HTTP header values should be quoted or not. For compatibility it is
-   * recommended, to not quote the values.
-   *
-   * @param bQuoteHttpHeaders
-   *        <code>true</code> to quote them, <code>false</code> to not quote them.
-   * @return this for chaining
-   * @deprecated Quoting breaks the multipart <code>Content-Type</code> header of MIME messages and
-   *             is not supported by all receivers. Header values are never quoted in the next major
-   *             version.
-   */
-  @Deprecated (forRemoval = true, since = "5.0.0")
-  @NonNull
-  IHttpPoster setQuoteHttpHeaders (boolean bQuoteHttpHeaders);
-
-  /**
    * Send an arbitrary HTTP POST message to the provided URL, using the contained HttpClientFactory
    * as well as the customizer. Additionally the AS4 HTTP debugging is invoked in here. This method
    * does NOT retry. Additionally the details of the underlying connection are surfaced.

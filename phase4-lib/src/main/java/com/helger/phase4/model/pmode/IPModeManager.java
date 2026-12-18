@@ -121,7 +121,7 @@ public interface IPModeManager
    * Get a predicate that matches a PMode by ID or initiator and responder together.
    *
    * @param sID
-   *        PMode ID to search. May be <code>null</code>.
+   *        PMode ID to search. May not be <code>null</code>.
    * @param aInitiator
    *        Initiator to search. May be <code>null</code>.
    * @param aResponder

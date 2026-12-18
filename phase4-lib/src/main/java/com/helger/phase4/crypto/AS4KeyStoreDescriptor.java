@@ -95,7 +95,7 @@ public final class AS4KeyStoreDescriptor
 
     // Key Store
     final String sType = aConfig.getAsString (sConfigPrefix + "keystore.type");
-    final EKeyStoreType aType = EKeyStoreType.getFromIDCaseInsensitiveOrDefault (sType,
+    final EKeyStoreType eType = EKeyStoreType.getFromIDCaseInsensitiveOrDefault (sType,
                                                                                  CAS4Crypto.DEFAULT_KEY_STORE_TYPE);
     final String sPath = aConfig.getAsString (sConfigPrefix + "keystore.file");
     if (StringHelper.isEmpty (sPath))
@@ -112,6 +112,6 @@ public final class AS4KeyStoreDescriptor
     if (aKeyPassword == null)
       return null;
 
-    return new KeyStoreAndKeyDescriptor (aType, sPath, aPassword, aProvider, sKeyAlias, aKeyPassword);
+    return new KeyStoreAndKeyDescriptor (eType, sPath, aPassword, aProvider, sKeyAlias, aKeyPassword);
   }
 }

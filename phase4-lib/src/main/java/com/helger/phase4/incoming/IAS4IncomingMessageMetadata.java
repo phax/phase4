@@ -65,7 +65,7 @@ public interface IAS4IncomingMessageMetadata
   OffsetDateTime getIncomingDT ();
 
   /**
-   * @return The message mode. May be <code>null</code>.
+   * @return The message mode. Never <code>null</code>.
    */
   @NonNull
   EAS4MessageMode getMode ();

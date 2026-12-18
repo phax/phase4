@@ -33,6 +33,8 @@ mvn generate-sources -pl phase4-lib
 
 Tests use JUnit 4. Some integration tests require an embedded Jetty server (ph-oton-jetty).
 
+The forbidden-apis plugin (`check` and `testCheck`, signatures from `com.helger:parent-pom` plus `ph-forbidden-apis`) is activated in the root `pom.xml` and fails the build on a violation, also in test code. Use the ph-commons replacements (`PDTFactory.getCurrent...` instead of `X.now ()`, `NonBlockingByteArrayOutputStream`, `StringHelper.getExploded...` / `StringReplace.replaceAll`, a `LOGGER` instead of `System.out`). Class `<excludes>` there are only for unavoidable cases (`java.security.Provider` extends `java.util.Properties`, tests using `com.sun.net.httpserver`, BouncyCastle `PEMParser`) and each group carries a comment with the reason.
+
 ## Module Architecture
 
 ### Core

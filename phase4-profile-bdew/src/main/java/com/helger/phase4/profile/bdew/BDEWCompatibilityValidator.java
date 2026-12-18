@@ -450,9 +450,9 @@ public class BDEWCompatibilityValidator implements IAS4ProfileValidator
 
       final X500Name aTlsName = new X500Name (aTlsClientEndCert.getSubjectX500Principal ().getName ());
       final RDN aTlsCnRDN = aTlsName.getRDNs (BCStyle.CN)[0];
-      final String cn = IETFUtils.valueToString (aTlsCnRDN.getFirst ().getValue ());
+      final String sCN = IETFUtils.valueToString (aTlsCnRDN.getFirst ().getValue ());
 
-      if (!cn.contains (EMT_MAK))
+      if (!sCN.contains (EMT_MAK))
       {
         aErrorList.add (_createError ("TLS certificate '" +
                                       aTlsClientEndCert.getSubjectX500Principal () +
@@ -464,9 +464,9 @@ public class BDEWCompatibilityValidator implements IAS4ProfileValidator
     {
       final X500Name aTlsName = new X500Name (aSignatureCert.getSubjectX500Principal ().getName ());
       final RDN aSigCnRDN = aTlsName.getRDNs (BCStyle.CN)[0];
-      final String cn = IETFUtils.valueToString (aSigCnRDN.getFirst ().getValue ());
+      final String sCN = IETFUtils.valueToString (aSigCnRDN.getFirst ().getValue ());
 
-      if (!cn.contains (EMT_MAK))
+      if (!sCN.contains (EMT_MAK))
       {
         aErrorList.add (_createError ("Signature certificate '" +
                                       aSignatureCert.getSubjectX500Principal () +

@@ -22,7 +22,6 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
-import java.io.ByteArrayOutputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
@@ -36,8 +35,10 @@ import org.junit.Test;
 import org.slf4j.Logger;
 
 import com.helger.base.concurrent.ThreadHelper;
+import com.helger.base.io.nonblocking.NonBlockingByteArrayOutputStream;
 import com.helger.base.state.EContinue;
 import com.helger.base.string.StringHelper;
+import com.helger.base.string.StringReplace;
 import com.helger.base.url.URLHelper;
 import com.helger.base.wrapper.Wrapper;
 import com.helger.http.header.HttpHeaderMap;
@@ -109,8 +110,9 @@ public final class AS4ClientUserMessageSoapFaultTest
                                                       " </env:Body>\n" +
                                                       "</env:Envelope>";
 
-  private static final String SOAP12_FAULT_DATA_ENCODING_UNKNOWN = SOAP12_FAULT_SENDER.replace ("env:Sender",
-                                                                                                 "env:DataEncodingUnknown");
+  private static final String SOAP12_FAULT_DATA_ENCODING_UNKNOWN = StringReplace.replaceAll (SOAP12_FAULT_SENDER,
+                                                                                              "env:Sender",
+                                                                                              "env:DataEncodingUnknown");
 
   private static final String SOAP11_FAULT_CLIENT = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" +
                                                     "<S11:Envelope xmlns:S11=\"http://schemas.xmlsoap.org/soap/envelope/\">\n" +
@@ -413,7 +415,7 @@ public final class AS4ClientUserMessageSoapFaultTest
     // The fault is not interpreted as ebMS message but routed to the SOAP Fault consumer and the
     // incoming dumper
     final Wrapper <AS4SoapFault> aFaultKeeper = new Wrapper <> ();
-    final ByteArrayOutputStream aDumped = new ByteArrayOutputStream ();
+    final NonBlockingByteArrayOutputStream aDumped = new NonBlockingByteArrayOutputStream ();
     final AtomicInteger aDumpCount = new AtomicInteger (0);
     final IAS4IncomingDumper aDumper = new IAS4IncomingDumper ()
     {

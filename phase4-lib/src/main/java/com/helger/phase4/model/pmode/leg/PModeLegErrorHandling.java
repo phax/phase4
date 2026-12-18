@@ -160,9 +160,9 @@ public class PModeLegErrorHandling implements Serializable
   }
 
   @NonNull
-  public final EChange setReportAsResponse (final boolean eReportAsResponse)
+  public final EChange setReportAsResponse (final boolean bReportAsResponse)
   {
-    return setReportAsResponse (ETriState.valueOf (eReportAsResponse));
+    return setReportAsResponse (ETriState.valueOf (bReportAsResponse));
   }
 
   @NonNull
@@ -186,9 +186,9 @@ public class PModeLegErrorHandling implements Serializable
   }
 
   @NonNull
-  public final EChange setReportProcessErrorNotifyConsumer (final boolean eReportProcessErrorNotifyConsumer)
+  public final EChange setReportProcessErrorNotifyConsumer (final boolean bReportProcessErrorNotifyConsumer)
   {
-    return setReportProcessErrorNotifyConsumer (ETriState.valueOf (eReportProcessErrorNotifyConsumer));
+    return setReportProcessErrorNotifyConsumer (ETriState.valueOf (bReportProcessErrorNotifyConsumer));
   }
 
   @NonNull
@@ -212,9 +212,9 @@ public class PModeLegErrorHandling implements Serializable
   }
 
   @NonNull
-  public final EChange setReportProcessErrorNotifyProducer (final boolean eReportProcessErrorNotifyProducer)
+  public final EChange setReportProcessErrorNotifyProducer (final boolean bReportProcessErrorNotifyProducer)
   {
-    return setReportProcessErrorNotifyProducer (ETriState.valueOf (eReportProcessErrorNotifyProducer));
+    return setReportProcessErrorNotifyProducer (ETriState.valueOf (bReportProcessErrorNotifyProducer));
   }
 
   @NonNull
@@ -238,9 +238,9 @@ public class PModeLegErrorHandling implements Serializable
   }
 
   @NonNull
-  public final EChange setReportDeliveryFailuresNotifyProducer (final boolean eReportDeliveryFailuresNotifyProducer)
+  public final EChange setReportDeliveryFailuresNotifyProducer (final boolean bReportDeliveryFailuresNotifyProducer)
   {
-    return setReportDeliveryFailuresNotifyProducer (ETriState.valueOf (eReportDeliveryFailuresNotifyProducer));
+    return setReportDeliveryFailuresNotifyProducer (ETriState.valueOf (bReportDeliveryFailuresNotifyProducer));
   }
 
   @NonNull

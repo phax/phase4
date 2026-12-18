@@ -143,7 +143,7 @@ public class AS4RawResponseConsumerWriteToFile extends
    * @since 1.4.1
    */
   @NonNull
-  public final AS4RawResponseConsumerWriteToFile setFileOpenCallback (@NonNull final Consumer <? super File> aFileOpenCallback)
+  public final AS4RawResponseConsumerWriteToFile setFileOpenCallback (@Nullable final Consumer <? super File> aFileOpenCallback)
   {
     m_aFileOpenCallback = aFileOpenCallback;
     return this;
@@ -186,8 +186,7 @@ public class AS4RawResponseConsumerWriteToFile extends
               for (final String sValue : aEntry.getValue ())
               {
                 // By default quoting is disabled
-                final boolean bQuoteIfNecessary = false;
-                final String sUnifiedValue = HttpHeaderMap.getUnifiedValue (sValue, bQuoteIfNecessary);
+                final String sUnifiedValue = HttpHeaderMap.getUnifiedValue (sValue);
                 aOS.write ((sHeader + HttpHeaderMap.SEPARATOR_KEY_VALUE + sUnifiedValue + CHttp.EOL).getBytes (
                                                                                                                CHttp.HTTP_CHARSET));
               }

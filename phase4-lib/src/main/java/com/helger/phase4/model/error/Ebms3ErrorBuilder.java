@@ -95,20 +95,20 @@ public class Ebms3ErrorBuilder implements IBuilder <Ebms3Error>
   @NonNull
   public Ebms3ErrorBuilder errorDetail (@Nullable final String s, @Nullable final Throwable t)
   {
-    final StringBuilder sErrorDetail = new StringBuilder ().append (s);
+    final StringBuilder aErrorDetail = new StringBuilder ().append (s);
     if (t != null)
     {
       // Add the exception header
-      sErrorDetail.append (": Technical details: ")
+      aErrorDetail.append (": Technical details: ")
                   .append (StringHelper.getConcatenatedOnDemand (t.getClass ().getName (), " - ", t.getMessage ()));
 
       // Be able to allow disabling sending stack traces (see #225)
       if (AS4Configuration.isIncludeStackTraceInErrorMessages ())
       {
-        sErrorDetail.append ("\n").append (StackTraceHelper.getStackAsString (t));
+        aErrorDetail.append ("\n").append (StackTraceHelper.getStackAsString (t));
       }
     }
-    return errorDetail (sErrorDetail.toString ());
+    return errorDetail (aErrorDetail.toString ());
   }
 
   @NonNull

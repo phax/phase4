@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 
 import com.helger.base.lang.clazz.ClassHelper;
 import com.helger.base.string.StringHelper;
+import com.helger.datetime.helper.PDTFactory;
 import com.helger.phase4.logging.Phase4LoggerFactory;
 import com.helger.phase4.peppol.server.APConfig;
 import com.helger.quartz.CronScheduleBuilder;
@@ -53,7 +54,7 @@ public final class DoPeppolReportingJob extends AbstractScopeAwareJob
     {
       LOGGER.info ("Running scheduled creation and sending of Peppol Reporting messages");
       // Use the previous month
-      final YearMonth aYearMonth = YearMonth.now ().minusMonths (1);
+      final YearMonth aYearMonth = PDTFactory.getCurrentYearMonth ().minusMonths (1);
       AppReportingHelper.createAndSendPeppolReports (aYearMonth);
     }
     else

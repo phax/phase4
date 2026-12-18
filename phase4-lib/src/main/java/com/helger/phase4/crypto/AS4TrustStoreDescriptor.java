@@ -91,7 +91,7 @@ public final class AS4TrustStoreDescriptor
 
     // Trust Store
     final String sType = aConfig.getAsString (sConfigPrefix + "truststore.type");
-    final EKeyStoreType aType = EKeyStoreType.getFromIDCaseInsensitiveOrDefault (sType,
+    final EKeyStoreType eType = EKeyStoreType.getFromIDCaseInsensitiveOrDefault (sType,
                                                                                  CAS4Crypto.DEFAULT_TRUST_STORE_TYPE);
     final String sPath = aConfig.getAsString (sConfigPrefix + "truststore.file");
     if (StringHelper.isEmpty (sPath))
@@ -101,6 +101,6 @@ public final class AS4TrustStoreDescriptor
     if (aPassword == null)
       return null;
 
-    return new TrustStoreDescriptor (aType, sPath, aPassword, aProvider);
+    return new TrustStoreDescriptor (eType, sPath, aPassword, aProvider);
   }
 }

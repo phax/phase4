@@ -917,7 +917,7 @@ public class Phase4HREdeliverySendingReport
     if (hasC3CertCheckDT ())
       aJson.add ("c3CertCheckDT", PDTWebDateHelper.getAsStringXSD (m_aC3CertCheckDT));
     if (hasC3CertCheckResult ())
-      aJson.add ("c3CertCheckResult", m_eC3CertCheckResult.name ());
+      aJson.add ("c3CertCheckResult", m_eC3CertCheckResult.getID ());
     if (hasC3TechnicalContact ())
       aJson.add ("c3TechnicalContact", m_sC3TechnicalContact);
 
@@ -975,7 +975,7 @@ public class Phase4HREdeliverySendingReport
     }
 
     if (hasAS4SendingResult ())
-      aJson.add ("sendingResult", m_eAS4SendingResult.name ());
+      aJson.add ("sendingResult", m_eAS4SendingResult.getID ());
     if (hasAS4SendingException ())
       aJson.add ("sendingException", fEx.apply (m_aAS4SendingException));
     if (hasAS4ReceivedSignalMsg ())
@@ -1095,7 +1095,7 @@ public class Phase4HREdeliverySendingReport
     if (hasC3CertCheckDT ())
       ret.addElementNS (sNamespaceURI, "C3CertCheckDT").addText (PDTWebDateHelper.getAsStringXSD (m_aC3CertCheckDT));
     if (hasC3CertCheckResult ())
-      ret.addElementNS (sNamespaceURI, "C3CertCheckResult").addText (m_eC3CertCheckResult.name ());
+      ret.addElementNS (sNamespaceURI, "C3CertCheckResult").addText (m_eC3CertCheckResult.getID ());
     if (hasC3TechnicalContact ())
       ret.addElementNS (sNamespaceURI, "C3TechnicalContact").addText (m_sC3TechnicalContact);
 
@@ -1144,7 +1144,7 @@ public class Phase4HREdeliverySendingReport
     }
 
     if (hasAS4SendingResult ())
-      ret.addElementNS (sNamespaceURI, "AS4SendingResult").addText (m_eAS4SendingResult.name ());
+      ret.addElementNS (sNamespaceURI, "AS4SendingResult").addText (m_eAS4SendingResult.getID ());
     if (hasAS4SendingException ())
       ret.addChild (fEx.apply (m_aAS4SendingException, "AS4SendingException"));
     if (hasAS4ReceivedSignalMsg ())
