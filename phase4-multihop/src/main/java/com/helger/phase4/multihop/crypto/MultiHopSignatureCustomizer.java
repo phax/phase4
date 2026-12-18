@@ -24,7 +24,7 @@ import org.apache.wss4j.dom.message.WSSecSignature;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.CommonsArrayList;
@@ -40,7 +40,7 @@ import com.helger.phase4.crypto.IWSSecSignatureCustomizer;
  * @author Philip Helger
  * @since 5.0.0
  */
-@Immutable
+@ThreadSafe
 public class MultiHopSignatureCustomizer implements IWSSecSignatureCustomizer
 {
   /**

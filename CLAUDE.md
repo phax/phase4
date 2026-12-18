@@ -69,6 +69,9 @@ Profiles: `peppol`, `bdew`, `cef`, `edelivery2`, `dbnalliance`, `entsog`, `euctp
 | `profile/IAS4ProfileRegistrarSPI.java` | SPI interface for profile auto-discovery |
 | `crypto/` | WSS4J integration, signing/encryption params, key management |
 
+## Architecture Decision Records
+Project-local ADRs are in `docs/adr/` (index in `docs/adr/README.md`): logger creation, payload streaming, size-limited response reading, strict defaults for new security settings, profile module layout, configuration via `AS4Configuration`, exception hierarchy, HTTP retries on the phase4 level only. The ecosystem-wide ADRs in `../meta/docs/adr/` always apply; a local ADR may add or tighten rules but never deactivate a global one (meta ADR-0041).
+
 ## Key Architectural Patterns
 
 ### Profile SPI System
@@ -99,7 +102,7 @@ SMP lookups (`AS4EndpointDetailProvider*` in phase4-dynamic-discovery) happen on
 Every value controlled by the remote party (received ebMS header values, PMode IDs, HTTP/MIME headers, Content-IDs, SBDH/XHE values, texts of received Receipts, Errors and SOAP Faults, exception messages that carry them) is escaped with `LogEscapeHelper.getEscaped (...)` from ph-commons (since 12.9.3) before it is logged (CWE-117, #425). Escape only the log output: values that go on the wire (e.g. `errorDetail`), are stored or are passed to SPIs stay unchanged. The servlet SPIs build their `sLogPrefix` from the escaped message ID. Debug dumps of complete multi-line XML documents are not escaped.
 
 ### Logger Creation
-phase4-lib obtains every logger via `Phase4LoggerFactory.getLogger (...)` (declared type `org.slf4j.Logger`), never via SLF4J's `LoggerFactory` - only `Phase4LoggerFactory` itself wraps it. Otherwise the thread-local log prefix/suffix of `Phase4LogCustomizer` is silently missing. Recorded in the project-local ADR `docs/adr/0001-phase4-lib-uses-phase4loggerfactory.md`; ecosystem-wide ADRs are in the `meta` project.
+phase4-lib obtains every logger via `Phase4LoggerFactory.getLogger (...)` (declared type `org.slf4j.Logger`), never via SLF4J's `LoggerFactory` - only `Phase4LoggerFactory` itself wraps it. Otherwise the thread-local log prefix/suffix of `Phase4LogCustomizer` is silently missing. Recorded in the project-local ADR `docs/adr/0001-phase4-lib-uses-phase4loggerfactory.md`.
 
 ### Telemetry
 Spans and metrics go through ph-telemetry (#397); phase4 never registers a backend, so everything is a no-op unless the application registers one. All names are in `CPhase4Telemetry`, all instruments in `Phase4Metrics` (package `com.helger.phase4.telemetry` in phase4-lib, also used by phase4-dynamic-discovery via `SMPLookupTelemetry`). Instrumented: `AS4RequestHandler.handleRequest`, `AbstractAS4UserMessageBuilder.sendMessageAndCheckForReceipt`, `BasicHttpPoster.sendGenericMessage` (per attempt) plus the retry loop, and the SMP lookups of `AS4EndpointDetailProviderPeppol` / `BDXR` / `BDXR2`. Rules: never record participant identifiers (C1/C4); high-cardinality values (message ID, signal message ID, conversation ID, RefToMessageId, PMode ID, service, action, doc type, process, host) go on spans only, never on metric attributes. Tests use `CapturingTelemetry` and must skip metric assertions when `Phase4Metrics` was already loaded with no-op instruments (all tests share one JVM). Documented on the wiki page `Telemetry`.

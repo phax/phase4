@@ -19,7 +19,7 @@ package com.helger.phase4.incoming.spi;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.state.ESuccess;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.ICommonsList;
@@ -32,7 +32,7 @@ import com.helger.phase4.ebms3header.Ebms3UserMessage;
  *
  * @author Philip Helger
  */
-@Immutable
+@NotThreadSafe
 public class AS4SignalMessageProcessorResult extends AS4MessageProcessorResult
 {
   private final Ebms3UserMessage m_aPullReturnUserMessage;

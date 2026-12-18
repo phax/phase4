@@ -63,5 +63,5 @@ The rule for the `src/main/java` and `src/test/java` code of phase4-lib:
   `Phase4LoggerFactory.java`.
 * The other phase4 modules follow the same pattern today, but this ADR only makes it mandatory
   for phase4-lib.
-* Ecosystem-wide logging style (inline string concatenation, `LOGGER` naming): ADR-0007 in the
-  `meta` project (`docs/adr/0007-*.md`).
+* Ecosystem-wide logging style (inline string concatenation, `LOGGER` naming, debug guard):
+  meta ADR-0007 (`meta/docs/adr/0007-slf4j-inline-string-concatenation.md`).

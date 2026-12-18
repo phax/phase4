@@ -29,7 +29,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonempty;
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.ICommonsList;
@@ -51,7 +51,7 @@ import com.helger.xml.microdom.MicroElement;
  * @author Philip Helger
  * @since 4.8.0
  */
-@Immutable
+@NotThreadSafe
 public class AS4ConnectionDetails
 {
   public static final String JSON_HTTP_VERSION = "httpVersion";

@@ -46,7 +46,7 @@ import org.slf4j.Logger;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.HasInputStream;
 import com.helger.base.io.stream.StreamHelper;
@@ -87,7 +87,7 @@ import com.helger.xml.XMLHelper;
  * @author Philip Helger
  * @author bayerlma
  */
-@Immutable
+@NotThreadSafe
 public class SoapHeaderElementProcessorWSS4J implements ISoapHeaderElementProcessor
 {
   /** The QName for which this processor should be invoked */

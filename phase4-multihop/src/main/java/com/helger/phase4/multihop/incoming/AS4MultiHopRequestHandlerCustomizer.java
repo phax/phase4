@@ -19,7 +19,7 @@ package com.helger.phase4.multihop.incoming;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.phase4.incoming.AS4RequestHandler;
 import com.helger.phase4.model.pmode.resolve.IAS4PModeResolver;
@@ -47,7 +47,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  * @author Philip Helger
  * @since 5.0.0
  */
-@Immutable
+@ThreadSafe
 public class AS4MultiHopRequestHandlerCustomizer implements IAS4ServletRequestHandlerCustomizer
 {
   private final IAS4ServletRequestHandlerCustomizer m_aDelegate;

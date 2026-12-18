@@ -33,7 +33,7 @@ import org.slf4j.Logger;
 
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonempty;
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.log.LogEscapeHelper;
@@ -72,7 +72,7 @@ import com.helger.xml.microdom.MicroElement;
  * @author Philip Helger
  * @since 4.8.0
  */
-@Immutable
+@NotThreadSafe
 public class AS4TlsConnectionDetails
 {
   public static final String JSON_PROTOCOL = "protocol";

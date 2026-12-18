@@ -23,7 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.array.bytes.ByteArrayWrapper;
@@ -43,7 +43,7 @@ import com.helger.phase4.model.message.MessageHelperMethods;
  * @author Philip Helger
  * @since 0.9.16
  */
-@Immutable
+@NotThreadSafe
 public class AS4OutgoingAttachment
 {
   private final ByteArrayWrapper m_aDataBytes;

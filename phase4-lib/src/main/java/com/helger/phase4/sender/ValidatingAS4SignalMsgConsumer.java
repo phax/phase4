@@ -22,7 +22,7 @@ import java.util.List;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.collection.CollectionFind;
@@ -45,7 +45,7 @@ import com.helger.xsds.xmldsig.TransformType;
  * @author Philip Helger
  * @since 3.0.0
  */
-@Immutable
+@NotThreadSafe
 public final class ValidatingAS4SignalMsgConsumer implements IAS4IncomingSignalMessageConsumer
 {
   // The default instance doing some logging only

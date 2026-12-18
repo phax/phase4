@@ -24,7 +24,9 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.security.keystore.IKeyStoreAndKeyDescriptor;
@@ -38,15 +40,26 @@ import com.helger.security.keystore.ITrustStoreDescriptor;
  * @author Philip Helger
  * @since 0.9.7
  */
-@Immutable
+@ThreadSafe
 public class AS4CryptoFactoryInMemoryKeyStore extends AbstractAS4CryptoFactory
 {
+  /**
+   * The default password of the Java runtime trust store (cacerts).
+   *
+   * @since 5.0.0
+   */
+  public static final String DEFAULT_CACERTS_PASSWORD = "changeit";
+
   private final KeyStore m_aKeyStore;
   private final String m_sKeyAlias;
   private final char [] m_aKeyPassword;
   private final KeyStore m_aTrustStore;
 
+  private final SimpleReadWriteLock m_aRWLock = new SimpleReadWriteLock ();
+  @GuardedBy ("m_aRWLock")
+  private String m_sCACertsPassword = DEFAULT_CACERTS_PASSWORD;
   // Lazy initialized
+  @GuardedBy ("m_aRWLock")
   private Merlin m_aCrypto;
 
   /**
@@ -103,16 +116,59 @@ public class AS4CryptoFactoryInMemoryKeyStore extends AbstractAS4CryptoFactory
   @NonNull
   public Crypto getCrypto (@NonNull final ECryptoMode eCryptoMode)
   {
-    Merlin ret = m_aCrypto;
-    if (ret == null)
-    {
-      // This constructor does not load anything from a file
-      // Load cacerts only if no trust store is configured
-      ret = m_aCrypto = new Merlin (m_aTrustStore == null, "changeit");
-      ret.setKeyStore (m_aKeyStore);
-      ret.setTrustStore (m_aTrustStore);
-    }
-    return ret;
+    final Merlin ret = m_aRWLock.readLockedGet ( () -> m_aCrypto);
+    if (ret != null)
+      return ret;
+
+    return m_aRWLock.writeLockedGet ( () -> {
+      // Another thread may have created it in the meantime
+      Merlin aCrypto = m_aCrypto;
+      if (aCrypto == null)
+      {
+        // This constructor does not load anything from a file
+        // Load cacerts only if no trust store is configured
+        aCrypto = new Merlin (m_aTrustStore == null, m_sCACertsPassword);
+        aCrypto.setKeyStore (m_aKeyStore);
+        aCrypto.setTrustStore (m_aTrustStore);
+        // Publish only the completely configured instance
+        m_aCrypto = aCrypto;
+      }
+      return aCrypto;
+    });
+  }
+
+  /**
+   * @return The password of the Java runtime trust store (cacerts). It is only used if no trust
+   *         store was provided in the constructor. Defaults to {@value #DEFAULT_CACERTS_PASSWORD}.
+   * @since 5.0.0
+   */
+  @NonNull
+  public final String getCACertsPassword ()
+  {
+    return m_aRWLock.readLockedGet ( () -> m_sCACertsPassword);
+  }
+
+  /**
+   * Set the password of the Java runtime trust store (cacerts), if it differs from the default
+   * {@value #DEFAULT_CACERTS_PASSWORD}. It is only used if no trust store was provided in the
+   * constructor. A {@link Crypto} instance that was already created is discarded, so that the next
+   * call to {@link #getCrypto(ECryptoMode)} uses the new password.
+   *
+   * @param sCACertsPassword
+   *        The cacerts password to use. May not be <code>null</code>.
+   * @return this for chaining
+   * @since 5.0.0
+   */
+  @NonNull
+  public final AS4CryptoFactoryInMemoryKeyStore setCACertsPassword (@NonNull final String sCACertsPassword)
+  {
+    ValueEnforcer.notNull (sCACertsPassword, "CACertsPassword");
+    m_aRWLock.writeLocked ( () -> {
+      m_sCACertsPassword = sCACertsPassword;
+      // Force re-creation with the new password
+      m_aCrypto = null;
+    });
+    return this;
   }
 
   @NonNull
@@ -149,6 +205,7 @@ public class AS4CryptoFactoryInMemoryKeyStore extends AbstractAS4CryptoFactory
                                        .append ("KeyAlias", m_sKeyAlias)
                                        .appendPassword ("KeyPassword")
                                        .append ("TrustStore?", m_aTrustStore != null)
+                                       .appendPassword ("CACertsPassword")
                                        .getToString ();
   }
 }

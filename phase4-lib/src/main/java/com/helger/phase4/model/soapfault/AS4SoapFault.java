@@ -25,7 +25,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
 import com.helger.annotation.Nonempty;
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
@@ -48,7 +48,7 @@ import com.helger.xml.serialize.write.XMLWriter;
  * @author Philip Helger
  * @since 4.6.0
  */
-@Immutable
+@NotThreadSafe
 public class AS4SoapFault
 {
   public static final String JSON_SOAP_VERSION = "soapVersion";

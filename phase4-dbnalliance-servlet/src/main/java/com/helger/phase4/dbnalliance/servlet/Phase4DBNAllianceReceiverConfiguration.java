@@ -21,7 +21,7 @@ import java.security.cert.X509Certificate;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.builder.IBuilder;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
@@ -39,7 +39,7 @@ import com.helger.smpclient.bdxr2.IBDXR2ServiceMetadataProvider;
  *
  * @author Philip Helger
  */
-@Immutable
+@NotThreadSafe
 public final class Phase4DBNAllianceReceiverConfiguration
 {
   private final boolean m_bReceiverCheckEnabled;

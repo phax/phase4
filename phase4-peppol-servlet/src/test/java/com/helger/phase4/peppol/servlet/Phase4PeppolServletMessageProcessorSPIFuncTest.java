@@ -44,6 +44,7 @@ import com.helger.phase4.ebms3header.Ebms3UserMessage;
 import com.helger.phase4.error.AS4ErrorList;
 import com.helger.phase4.incoming.IAS4IncomingMessageState;
 import com.helger.phase4.incoming.spi.AS4MessageProcessorResult;
+import com.helger.phase4.profile.peppol.AS4PeppolConfiguration;
 import com.helger.phase4.util.AS4ResourceHelper;
 import com.helger.security.certificate.CertificateDecodeHelper;
 import com.helger.security.certificate.TrustedCAChecker;
@@ -56,7 +57,6 @@ import com.helger.security.revocation.ERevocationCheckMode;
  */
 public final class Phase4PeppolServletMessageProcessorSPIFuncTest
 {
-  private static final String PROPERTY_REJECT = "phase4.peppol.inbound.reject-on-non-compliance";
   private static final String MESSAGE_ID = "test@phase4";
   private static final String COUNT_DETAIL = "exactly one payload attachment";
   private static final String READ_DETAIL = "Failed to decompress the payload";
@@ -170,7 +170,7 @@ public final class Phase4PeppolServletMessageProcessorSPIFuncTest
   @Test
   public void testTwoAttachmentsAreNotRejectedIfDisabled () throws Exception
   {
-    SystemProperties.setPropertyValue (PROPERTY_REJECT, "false");
+    SystemProperties.setPropertyValue (AS4PeppolConfiguration.PROPERTY_PHASE4_PEPPOL_INBOUND_REJECT_ON_NON_COMPLIANCE, "false");
     try
     {
       final String sErrors = _process (2).toString ();
@@ -179,7 +179,7 @@ public final class Phase4PeppolServletMessageProcessorSPIFuncTest
     }
     finally
     {
-      SystemProperties.removePropertyValue (PROPERTY_REJECT);
+      SystemProperties.removePropertyValue (AS4PeppolConfiguration.PROPERTY_PHASE4_PEPPOL_INBOUND_REJECT_ON_NON_COMPLIANCE);
     }
   }
 }

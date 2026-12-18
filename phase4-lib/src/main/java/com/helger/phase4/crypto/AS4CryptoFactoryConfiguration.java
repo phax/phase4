@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 import com.helger.annotation.Nonempty;
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.config.IConfig;
 import com.helger.config.fallback.IConfigWithFallback;
@@ -46,7 +46,7 @@ import com.helger.security.keystore.LoadedKeyStore;
  * @author Philip Helger
  * @since 3.0.0
  */
-@Immutable
+@ThreadSafe
 public class AS4CryptoFactoryConfiguration extends AS4CryptoFactoryInMemoryKeyStore
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (AS4CryptoFactoryConfiguration.class);

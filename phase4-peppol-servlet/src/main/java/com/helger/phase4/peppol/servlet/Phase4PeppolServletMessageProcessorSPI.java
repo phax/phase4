@@ -67,7 +67,6 @@ import com.helger.peppolid.peppol.PeppolIdentifierHelper;
 import com.helger.phase4.CAS4;
 import com.helger.phase4.attachment.AS4ReadErrorRecordingInputStream;
 import com.helger.phase4.attachment.WSS4JAttachment;
-import com.helger.phase4.config.AS4Configuration;
 import com.helger.phase4.ebms3header.Ebms3From;
 import com.helger.phase4.ebms3header.Ebms3PartyId;
 import com.helger.phase4.ebms3header.Ebms3Property;
@@ -85,6 +84,7 @@ import com.helger.phase4.logging.Phase4LoggerFactory;
 import com.helger.phase4.mgr.MetaAS4Manager;
 import com.helger.phase4.model.error.EEbmsError;
 import com.helger.phase4.model.pmode.IPMode;
+import com.helger.phase4.profile.peppol.AS4PeppolConfiguration;
 import com.helger.phase4.profile.peppol.PeppolPMode;
 import com.helger.phase4.util.Phase4Exception;
 import com.helger.phase4.util.Phase4IncomingException;
@@ -534,10 +534,7 @@ public class Phase4PeppolServletMessageProcessorSPI implements IAS4IncomingMessa
       return AS4MessageProcessorResult.createFailure ();
     }
 
-    // Undocumented, temporary property to disable rejecting on non-compliance
-    final boolean bRejectOnNonCompliance = AS4Configuration.getConfig ()
-                                                           .getAsBoolean ("phase4.peppol.inbound.reject-on-non-compliance",
-                                                                          true);
+    final boolean bRejectOnNonCompliance = AS4PeppolConfiguration.isInboundRejectOnNonCompliance ();
 
     // Since 4.2.6
     if (aIncomingState.getDecryptingCertificateReferenceType () != STRParser.REFERENCE_TYPE.DIRECT_REF)
@@ -733,8 +730,7 @@ public class Phase4PeppolServletMessageProcessorSPI implements IAS4IncomingMessa
     }
 
     // Peppol seat ID check of the AS4 PartyIDs - may be disabled e.g. for Nemhandel
-    final boolean bCheckSeatID = AS4Configuration.getConfig ()
-                                                 .getAsBoolean ("phase4.peppol.inbound.check-seat-id", true);
+    final boolean bCheckSeatID = AS4PeppolConfiguration.isInboundCheckSeatID ();
 
     // Compare C1 ID from SBDH with the one of AS4
     {
