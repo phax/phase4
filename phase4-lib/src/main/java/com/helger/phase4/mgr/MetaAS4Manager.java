@@ -19,7 +19,10 @@ package com.helger.phase4.mgr;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.UsedViaReflection;
+import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.exception.InitializationException;
 import com.helger.base.lang.clazz.ClassHelper;
@@ -37,11 +40,15 @@ import com.helger.scope.singleton.AbstractGlobalSingleton;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public final class MetaAS4Manager extends AbstractGlobalSingleton
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (MetaAS4Manager.class);
 
+  private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
+  @GuardedBy ("RW_LOCK")
   private static IAS4ManagerFactory s_aFactory;
+  @GuardedBy ("RW_LOCK")
   private static IAS4TimestampManager s_aTimestampMgr;
   static
   {
@@ -65,7 +72,7 @@ public final class MetaAS4Manager extends AbstractGlobalSingleton
   @NonNull
   public static IAS4ManagerFactory getFactory ()
   {
-    return s_aFactory;
+    return RW_LOCK.readLockedGet ( () -> s_aFactory);
   }
 
   /**
@@ -79,8 +86,11 @@ public final class MetaAS4Manager extends AbstractGlobalSingleton
   public static void setFactory (@NonNull final IAS4ManagerFactory aFactory)
   {
     ValueEnforcer.notNull (aFactory, "Factory");
-    s_aFactory = aFactory;
-    s_aTimestampMgr = s_aFactory.createTimestampManager ();
+    final IAS4TimestampManager aTimestampMgr = aFactory.createTimestampManager ();
+    RW_LOCK.writeLocked ( () -> {
+      s_aFactory = aFactory;
+      s_aTimestampMgr = aTimestampMgr;
+    });
   }
 
   private IMPCManager m_aMPCMgr;
@@ -98,13 +108,14 @@ public final class MetaAS4Manager extends AbstractGlobalSingleton
   {
     try
     {
-      LOGGER.info ("Creating AS4 managers using factory class " + s_aFactory.getClass ().getName ());
+      final IAS4ManagerFactory aFactory = getFactory ();
+      LOGGER.info ("Creating AS4 managers using factory class " + aFactory.getClass ().getName ());
 
       // MPC manager before PMode manager
-      m_aMPCMgr = s_aFactory.createMPCManager ();
-      m_aPModeMgr = s_aFactory.createPModeManager ();
-      m_aIncomingDuplicateMgr = s_aFactory.createDuplicateManager ();
-      m_aProfileMgr = s_aFactory.createProfileManager ();
+      m_aMPCMgr = aFactory.createMPCManager ();
+      m_aPModeMgr = aFactory.createPModeManager ();
+      m_aIncomingDuplicateMgr = aFactory.createDuplicateManager ();
+      m_aProfileMgr = aFactory.createProfileManager ();
 
       // Validate content
       m_aPModeMgr.validateAllPModes ();
@@ -152,6 +163,6 @@ public final class MetaAS4Manager extends AbstractGlobalSingleton
   {
     // The timestamp manager may be needed during initialization of a singleton,
     // as such it must be static
-    return s_aTimestampMgr;
+    return RW_LOCK.readLockedGet ( () -> s_aTimestampMgr);
   }
 }

@@ -28,6 +28,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.diagnostics.error.IError;
@@ -76,6 +77,7 @@ import org.w3c.dom.Node;
  * @author Gregor Scholtysik
  * @since 2.1.0
  */
+@Immutable
 public class BDEWCompatibilityValidator implements IAS4ProfileValidator
 {
 

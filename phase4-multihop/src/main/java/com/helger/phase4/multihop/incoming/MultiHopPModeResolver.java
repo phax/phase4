@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
@@ -41,6 +42,7 @@ import com.helger.phase4.multihop.CAS4MultiHop;
  * @author Philip Helger
  * @since 5.0.0
  */
+@Immutable
 public class MultiHopPModeResolver implements IAS4PModeResolver
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (MultiHopPModeResolver.class);

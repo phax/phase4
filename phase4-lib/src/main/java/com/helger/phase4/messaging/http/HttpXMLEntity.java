@@ -21,6 +21,7 @@ import org.apache.hc.core5.http.io.entity.StringEntity;
 import org.jspecify.annotations.NonNull;
 import org.w3c.dom.Node;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.mime.IMimeType;
 import com.helger.phase4.util.AS4XMLHelper;
 
@@ -30,6 +31,7 @@ import com.helger.phase4.util.AS4XMLHelper;
  *
  * @author Philip Helger
  */
+@Immutable
 public class HttpXMLEntity extends StringEntity
 {
   public HttpXMLEntity (@NonNull final Node aNode, @NonNull final IMimeType aMimeType)

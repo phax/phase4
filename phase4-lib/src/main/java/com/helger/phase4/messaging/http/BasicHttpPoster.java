@@ -40,6 +40,7 @@ import org.slf4j.Logger;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.concurrent.ThreadHelper;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
@@ -75,6 +76,7 @@ import com.helger.telemetry.TelemetryAttributes;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BasicHttpPoster implements IHttpPoster
 {
   /**

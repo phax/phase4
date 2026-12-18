@@ -18,6 +18,7 @@ package com.helger.phase4.marshaller;
 
 import javax.xml.namespace.QName;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.jaxb.GenericJAXBMarshaller;
 import com.helger.phase4.ebms3header.Ebms3SignalMessage;
 import com.helger.phase4.ebms3header.ObjectFactory;
@@ -29,6 +30,7 @@ import com.helger.phase4.ebms3header.ObjectFactory;
  * @author Philip Helger
  * @since 2.7.5
  */
+@NotThreadSafe
 public class Ebms3SignalMessageMarshaller extends GenericJAXBMarshaller <Ebms3SignalMessage>
 {
   public static final QName ROOT_ELEMENT_QNAME = new QName (ObjectFactory._Messaging_QNAME.getNamespaceURI (),

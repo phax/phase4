@@ -19,6 +19,7 @@ package com.helger.phase4.model.mpc;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.type.ObjectType;
 import com.helger.photon.security.object.StubObject;
 import com.helger.tenancy.AbstractBusinessObject;
@@ -28,6 +29,7 @@ import com.helger.tenancy.AbstractBusinessObject;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class MPC extends AbstractBusinessObject implements IMPC
 {
   public static final ObjectType OT = new ObjectType ("as4.mpc");

@@ -24,6 +24,7 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.phase4.CAS4Version;
@@ -45,6 +46,7 @@ import com.helger.xsds.xmldsig.ReferenceType;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class AS4ReceiptMessage extends AbstractAS4Message <AS4ReceiptMessage>
 {
   private static final String PHASE4_RECEIPT_WRAPPER_NS = "urn:fdc:com.helger.phase4:ns:wrapper";

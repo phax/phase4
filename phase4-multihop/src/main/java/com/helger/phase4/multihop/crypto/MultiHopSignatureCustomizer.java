@@ -25,6 +25,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -81,6 +82,7 @@ public class MultiHopSignatureCustomizer implements IWSSecSignatureCustomizer
    * @return A copy of all IDs that are additionally signed. Never <code>null</code>.
    */
   @NonNull
+  @ReturnsMutableCopy
   public final ICommonsList <String> getAllIDsToSign ()
   {
     return m_aIDsToSign.getClone ();

@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.hashcode.HashCodeGenerator;
@@ -35,6 +36,7 @@ import com.helger.phase4.mgr.MetaAS4Manager;
  * @author Martin Bayerl
  * @author Philip Helger
  */
+@Immutable
 public class AS4DuplicateItem implements IAS4DuplicateItem
 {
   private final OffsetDateTime m_aDT;

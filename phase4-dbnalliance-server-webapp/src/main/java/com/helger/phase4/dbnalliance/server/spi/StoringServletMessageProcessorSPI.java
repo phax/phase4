@@ -27,6 +27,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.base.numeric.mutable.MutableLong;
@@ -57,6 +58,7 @@ import com.helger.xml.serialize.write.XMLWriterSettings;
  *
  * @author Philip Helger
  */
+@Immutable
 @IsSPIImplementation
 public class StoringServletMessageProcessorSPI implements IAS4IncomingMessageProcessorSPI
 {

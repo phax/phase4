@@ -30,6 +30,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.unece.cefact.namespaces.sbdh.StandardBusinessDocument;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.base.timing.StopWatch;
 import com.helger.config.IConfig;
@@ -68,6 +69,7 @@ import com.helger.smpclient.url.dns.IBDXLURLProvider;
 import com.helger.smpclient.url.dns.PeppolNaptrURLProvider;
 import com.helger.xsds.peppol.smp1.EndpointType;
 
+@NotThreadSafe
 public final class DropFolderUserMessage
 {
   private static final IIdentifierFactory IF = PeppolIdentifierFactory.INSTANCE;
@@ -75,6 +77,8 @@ public final class DropFolderUserMessage
   private static final String PATH_DONE = "done";
   private static final String PATH_ERROR = "error";
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (DropFolderUserMessage.class);
+  // Not guarded by a lock on purpose: only init and destroy access it, and they are only called
+  // one after the other from the web application lifecycle (AS4WebAppListener)
   private static WatchDir s_aWatch;
 
   private DropFolderUserMessage ()

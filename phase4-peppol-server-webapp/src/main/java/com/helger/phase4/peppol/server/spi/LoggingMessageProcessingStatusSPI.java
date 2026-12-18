@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.phase4.incoming.IAS4IncomingMessageMetadata;
 import com.helger.phase4.incoming.spi.IAS4IncomingMessageProcessingStatusSPI;
@@ -30,6 +31,7 @@ import com.helger.phase4.logging.Phase4LoggerFactory;
  *
  * @author Philip Helger
  */
+@Immutable
 @IsSPIImplementation
 public class LoggingMessageProcessingStatusSPI implements IAS4IncomingMessageProcessingStatusSPI
 {

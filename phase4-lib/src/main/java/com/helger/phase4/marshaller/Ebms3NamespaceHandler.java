@@ -18,6 +18,7 @@ package com.helger.phase4.marshaller;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.phase4.CAS4;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 import com.helger.xsds.xlink.CXLink;
@@ -27,6 +28,7 @@ import com.helger.xsds.xlink.CXLink;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class Ebms3NamespaceHandler extends MapBasedNamespaceContext
 {
   private static final class SingletonHolder

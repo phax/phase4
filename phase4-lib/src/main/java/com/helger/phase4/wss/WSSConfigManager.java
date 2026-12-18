@@ -22,6 +22,7 @@ import org.apache.wss4j.dom.engine.WSSConfig;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.phase4.logging.Phase4LoggerFactory;
@@ -34,6 +35,7 @@ import com.helger.scope.singleton.AbstractGlobalSingleton;
  * @author Philip Helger
  * @since 0.10.4
  */
+@ThreadSafe
 public class WSSConfigManager extends AbstractGlobalSingleton
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (WSSConfigManager.class);

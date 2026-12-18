@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.log.LogEscapeHelper;
@@ -38,6 +39,7 @@ import com.helger.phase4.model.pmode.IPMode;
  * @author Philip Helger
  * @since 5.0.0
  */
+@Immutable
 @IsSPIImplementation
 public final class MultiHopSignalPModeProviderSPI implements IAS4IncomingSignalMessagePModeProviderSPI
 {

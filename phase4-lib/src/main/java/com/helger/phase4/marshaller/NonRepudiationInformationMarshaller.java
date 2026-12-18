@@ -20,6 +20,7 @@ import java.util.List;
 
 import javax.xml.namespace.QName;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.io.resource.ClassPathResource;
@@ -36,6 +37,7 @@ import com.helger.xsds.xmldsig.CXMLDSig;
  * @author Philip Helger
  * @since 2.0.0
  */
+@NotThreadSafe
 public class NonRepudiationInformationMarshaller extends GenericJAXBMarshaller <NonRepudiationInformation>
 {
   @CodingStyleguideUnaware

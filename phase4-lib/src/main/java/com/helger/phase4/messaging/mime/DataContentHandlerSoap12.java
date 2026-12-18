@@ -31,6 +31,7 @@ import org.eclipse.angus.mail.handlers.text_plain;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.CGlobal;
 import com.helger.phase4.model.ESoapVersion;
@@ -45,6 +46,7 @@ import jakarta.activation.DataSource;
  *
  * @author Philip Helger
  */
+@Immutable
 public class DataContentHandlerSoap12 extends text_plain
 {
   private static final ActivationDataFlavor [] FLAVORS = { new ActivationDataFlavor (StreamSource.class,

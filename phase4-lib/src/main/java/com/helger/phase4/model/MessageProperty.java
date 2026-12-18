@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.builder.IBuilder;
 import com.helger.base.enforce.ValueEnforcer;
@@ -36,6 +37,7 @@ import com.helger.phase4.ebms3header.Ebms3Property;
  * @author Philip Helger
  * @since 0.9.18
  */
+@Immutable
 public class MessageProperty
 {
   private final String m_sName;

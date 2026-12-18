@@ -22,6 +22,7 @@ import java.security.KeyStore;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.phase4.crypto.ECryptoAlgorithmC14N;
 import com.helger.phase4.crypto.ECryptoKeyEncryptionAlgorithm;
 import com.helger.phase4.profile.euctp.AS4EuCtpProfileRegistarSPI;
@@ -35,6 +36,7 @@ import com.helger.phase4.sender.AbstractAS4PullRequestBuilder;
  * @author Ulrik Stehling
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractEuCtpPullRequestBuilder <IMPLTYPE extends AbstractEuCtpPullRequestBuilder <IMPLTYPE>>
                                                       extends
                                                       AbstractAS4PullRequestBuilder <IMPLTYPE>

@@ -19,6 +19,7 @@ package com.helger.phase4.model.message;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.ICommonsList;
@@ -36,6 +37,7 @@ import com.helger.phase4.model.ESoapVersion;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class AS4ErrorMessage extends AbstractAS4Message <AS4ErrorMessage>
 {
   private final Ebms3SignalMessage m_aSignalMessage;

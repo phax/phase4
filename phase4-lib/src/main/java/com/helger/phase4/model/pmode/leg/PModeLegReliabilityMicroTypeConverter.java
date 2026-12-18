@@ -19,6 +19,7 @@ package com.helger.phase4.model.pmode.leg;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.state.ETriState;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -33,6 +34,7 @@ import com.helger.xml.microdom.MicroQName;
  *
  * @author Philip Helger
  */
+@Immutable
 public class PModeLegReliabilityMicroTypeConverter extends AbstractPModeMicroTypeConverter <PModeLegReliability>
 {
   private static final IMicroQName ATTR_AT_LEAST_ONCE_CONTRACT = new MicroQName ("AtLeastOnceContract");

@@ -21,6 +21,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.state.EHandled;
 import com.helger.base.string.StringHelper;
@@ -37,6 +38,7 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * @author Philip Helger
  */
+@Immutable
 public class APIExceptionMapper extends AbstractAPIExceptionMapper
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (APIExceptionMapper.class);

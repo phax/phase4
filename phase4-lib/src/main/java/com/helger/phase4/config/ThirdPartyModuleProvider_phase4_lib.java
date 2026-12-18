@@ -18,7 +18,9 @@ package com.helger.phase4.config;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.thirdparty.ELicense;
 import com.helger.base.thirdparty.IThirdPartyModule;
 import com.helger.base.thirdparty.IThirdPartyModuleProviderSPI;
@@ -30,6 +32,7 @@ import com.helger.base.version.Version;
  *
  * @author Philip Helger
  */
+@Immutable
 @IsSPIImplementation
 public final class ThirdPartyModuleProvider_phase4_lib implements IThirdPartyModuleProviderSPI
 {
@@ -42,6 +45,7 @@ public final class ThirdPartyModuleProvider_phase4_lib implements IThirdPartyMod
                                                                  .build ();
 
   @Nullable
+  @ReturnsMutableCopy
   public IThirdPartyModule [] getAllThirdPartyModules ()
   {
     return new IThirdPartyModule [] { WSS4J };

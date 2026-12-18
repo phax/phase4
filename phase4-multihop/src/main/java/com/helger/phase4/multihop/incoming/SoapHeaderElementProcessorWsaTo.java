@@ -21,6 +21,7 @@ import org.slf4j.Logger;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.ESuccess;
 import com.helger.base.string.StringHelper;
@@ -41,6 +42,7 @@ import com.helger.phase4.multihop.CAS4MultiHop;
  * @author Philip Helger
  * @since 5.0.0
  */
+@Immutable
 public class SoapHeaderElementProcessorWsaTo implements ISoapHeaderElementProcessor
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (SoapHeaderElementProcessorWsaTo.class);

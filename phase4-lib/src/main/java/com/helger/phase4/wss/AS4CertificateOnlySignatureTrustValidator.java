@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.array.ArrayHelper;
 import com.helger.phase4.logging.Phase4LoggerFactory;
 
@@ -34,6 +35,7 @@ import com.helger.phase4.logging.Phase4LoggerFactory;
  * @author Philip Helger
  * @since 4.2.6
  */
+@Immutable
 public class AS4CertificateOnlySignatureTrustValidator extends SignatureTrustValidator
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (AS4CertificateOnlySignatureTrustValidator.class);

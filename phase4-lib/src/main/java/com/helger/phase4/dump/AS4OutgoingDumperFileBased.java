@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.http.header.HttpHeaderMap;
 import com.helger.io.file.FileHelper;
@@ -41,6 +42,7 @@ import com.helger.phase4.messaging.EAS4MessageMode;
  * @author Philip Helger
  * @since 0.9.3
  */
+@NotThreadSafe
 public class AS4OutgoingDumperFileBased extends AbstractAS4OutgoingDumperWithHeaders <AS4OutgoingDumperFileBased>
 {
   /**

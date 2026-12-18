@@ -25,6 +25,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.array.ArrayHelper;
@@ -48,6 +49,7 @@ import jakarta.servlet.http.Cookie;
  * @author Philip Helger
  * @since 0.9.8
  */
+@NotThreadSafe
 public class AS4IncomingMessageMetadata implements IAS4IncomingMessageMetadata
 {
   private String m_sIncomingUniqueID;

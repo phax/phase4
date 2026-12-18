@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.log.LogEscapeHelper;
 import com.helger.phase4.client.AS4ClientSentMessage;
 import com.helger.phase4.logging.Phase4LoggerFactory;
@@ -32,6 +33,7 @@ import com.helger.phase4.model.soapfault.AS4SoapFault;
  * @author Philip Helger
  * @since 4.6.0
  */
+@Immutable
 public class LoggingAS4SoapFaultConsumer implements IAS4SoapFaultConsumer
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (LoggingAS4SoapFaultConsumer.class);

@@ -18,6 +18,7 @@ package com.helger.phase4.cef;
 
 import org.apache.hc.core5.util.Timeout;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.CGlobal;
 import com.helger.http.tls.ETLSVersion;
 import com.helger.http.tls.TLSConfigurationMode;
@@ -31,6 +32,7 @@ import com.helger.phase4.CAS4Version;
  * @author Philip Helger
  * @since 0.9.15
  */
+@NotThreadSafe
 public class Phase4CEFHttpClientSettings extends HttpClientSettings
 {
   public static final Timeout DEFAULT_CEF_CONNECTION_REQUEST_TIMEOUT = Timeout.ofSeconds (1);

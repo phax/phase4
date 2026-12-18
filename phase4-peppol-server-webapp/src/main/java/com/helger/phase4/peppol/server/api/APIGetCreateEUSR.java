@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.string.StringParser;
 import com.helger.mime.CMimeType;
 import com.helger.peppol.reporting.api.backend.IPeppolReportingItemReader;
@@ -45,6 +46,7 @@ import com.helger.xml.serialize.write.XMLWriterSettings;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class APIGetCreateEUSR extends AbstractVerifyingAPIExecutor
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (APIGetCreateEUSR.class);

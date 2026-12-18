@@ -24,6 +24,7 @@ import java.security.cert.X509Certificate;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.system.SystemProperties;
@@ -46,6 +47,7 @@ import com.helger.xservlet.handler.simple.IXServletSimpleHandler;
  *
  * @author Philip Helger
  */
+@Immutable
 public class Phase4PeppolStatusXServletHandler implements IXServletSimpleHandler
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (Phase4PeppolStatusXServletHandler.class);

@@ -23,6 +23,7 @@ import java.util.Map;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.string.StringParser;
 import com.helger.mime.CMimeType;
 import com.helger.phase4.peppol.server.reporting.AppReportingHelper;
@@ -36,6 +37,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class APIGetDoPeppolReporting extends AbstractVerifyingAPIExecutor
 {
   @Override

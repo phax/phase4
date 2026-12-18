@@ -19,6 +19,7 @@ package com.helger.phase4.peppol.server.servlet;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.phase4.incoming.AS4IncomingMessageMetadata;
 import com.helger.phase4.incoming.AS4RequestHandler;
 import com.helger.phase4.logging.Phase4LogCustomizer;
@@ -49,6 +50,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class CustomAS4Servlet extends Phase4PeppolAS4Servlet
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (CustomAS4Servlet.class);

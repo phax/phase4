@@ -21,6 +21,7 @@ import org.slf4j.Logger;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.state.ESuccess;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.phase4.attachment.WSS4JAttachment;
@@ -41,6 +42,7 @@ import com.helger.phase4.multihop.model.MultiHopRoutingInputMarshaller;
  * @author Philip Helger
  * @since 5.0.0
  */
+@Immutable
 public class SoapHeaderElementProcessorMultiHopRoutingInput implements ISoapHeaderElementProcessor
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (SoapHeaderElementProcessorMultiHopRoutingInput.class);

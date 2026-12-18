@@ -30,6 +30,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
@@ -51,6 +52,7 @@ import com.helger.phase4.util.AS4ResourceHelper;
  * @author Apache WSS4J
  * @author Philip Helger
  */
+@NotThreadSafe
 public class WSS4JAttachmentCallbackHandler implements CallbackHandler
 {
   public static final String ATTACHMENT_ID_ATTACHMENTS = "Attachments";

@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.rt.StackTraceHelper;
@@ -39,6 +40,7 @@ import jakarta.servlet.http.HttpServletRequest;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class AS4UnifiedResponse extends UnifiedResponse
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (AS4UnifiedResponse.class);

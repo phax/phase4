@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
 import com.helger.base.io.stream.StreamHelper;
@@ -47,6 +48,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class APIPostSendSBDH extends AbstractVerifyingAPIExecutor
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (APIPostSendSBDH.class);

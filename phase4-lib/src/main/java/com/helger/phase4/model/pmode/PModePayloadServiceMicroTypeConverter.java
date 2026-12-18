@@ -19,6 +19,7 @@ package com.helger.phase4.model.pmode;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.phase4.attachment.EAS4CompressionMode;
 import com.helger.xml.microdom.IMicroElement;
 import com.helger.xml.microdom.IMicroQName;
@@ -31,6 +32,7 @@ import com.helger.xml.microdom.convert.IMicroTypeConverter;
  * 
  * @author Philip Helger
  */
+@Immutable
 public final class PModePayloadServiceMicroTypeConverter implements IMicroTypeConverter <PModePayloadService>
 {
   private static final IMicroQName ATTR_COMPRESSION_MODE = new MicroQName ("CompressionMode");

@@ -21,6 +21,7 @@ import java.security.cert.X509Certificate;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.security.keystore.KeyStoreHelper;
 
 /**
@@ -29,6 +30,7 @@ import com.helger.security.keystore.KeyStoreHelper;
  * @author Philip Helger
  * @since 2.6.0
  */
+@Immutable
 public abstract class AbstractAS4CryptoFactory implements IAS4CryptoFactory
 {
   protected AbstractAS4CryptoFactory ()

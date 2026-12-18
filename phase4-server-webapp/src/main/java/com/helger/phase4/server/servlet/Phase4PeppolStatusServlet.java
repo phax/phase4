@@ -16,6 +16,7 @@
  */
 package com.helger.phase4.server.servlet;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.EHttpMethod;
 import com.helger.xservlet.AbstractXServlet;
 
@@ -26,6 +27,7 @@ import jakarta.servlet.annotation.WebServlet;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 @WebServlet (name = "peppol-status", urlPatterns = "/peppol-status")
 public class Phase4PeppolStatusServlet extends AbstractXServlet
 {

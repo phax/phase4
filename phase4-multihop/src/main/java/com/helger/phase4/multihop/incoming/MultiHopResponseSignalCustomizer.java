@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.w3c.dom.Document;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.phase4.crypto.AS4SigningParams;
@@ -49,6 +50,7 @@ import com.helger.phase4.multihop.soap.MultiHopSoapHelper;
  * @author Philip Helger
  * @since 5.0.0
  */
+@Immutable
 public class MultiHopResponseSignalCustomizer implements IAS4ResponseSignalCustomizer
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (MultiHopResponseSignalCustomizer.class);

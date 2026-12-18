@@ -18,6 +18,7 @@ package com.helger.phase4.peppol.server.api;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.peppol.servicedomain.EPeppolNetwork;
 import com.helger.phase4.peppol.server.APConfig;
 import com.helger.photon.api.APIDescriptor;
@@ -30,6 +31,7 @@ import com.helger.photon.api.IAPIRegistry;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class Phase4API
 {
   public static final String PARAM_SENDER_ID = "senderId";

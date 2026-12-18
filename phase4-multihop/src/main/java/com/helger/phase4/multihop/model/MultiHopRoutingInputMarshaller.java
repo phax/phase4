@@ -16,6 +16,7 @@
  */
 package com.helger.phase4.multihop.model;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.jaxb.GenericJAXBMarshaller;
@@ -33,6 +34,7 @@ import com.helger.xsds.wsaddr.CWSAddr;
  * @author Philip Helger
  * @since 5.0.0
  */
+@NotThreadSafe
 public class MultiHopRoutingInputMarshaller extends GenericJAXBMarshaller <MultiHopRoutingInput>
 {
   /**

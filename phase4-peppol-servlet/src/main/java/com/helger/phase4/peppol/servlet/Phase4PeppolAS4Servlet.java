@@ -21,6 +21,7 @@ import org.apache.wss4j.dom.engine.WSSConfig;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.http.EHttpMethod;
 import com.helger.phase4.crypto.IAS4DecryptParameterModifier;
@@ -55,6 +56,7 @@ import com.helger.xservlet.AbstractXServlet;
  * @author Philip Helger
  * @since 4.2.6
  */
+@NotThreadSafe
 public class Phase4PeppolAS4Servlet extends AbstractXServlet
 {
   /**

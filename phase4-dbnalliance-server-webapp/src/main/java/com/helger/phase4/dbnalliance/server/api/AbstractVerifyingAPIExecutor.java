@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.string.StringHelper;
 import com.helger.phase4.dbnalliance.server.APConfig;
 import com.helger.phase4.logging.Phase4LoggerFactory;
@@ -35,6 +36,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractVerifyingAPIExecutor implements IAPIExecutor
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (AbstractVerifyingAPIExecutor.class);

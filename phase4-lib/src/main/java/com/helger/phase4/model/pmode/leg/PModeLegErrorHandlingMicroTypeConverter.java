@@ -19,6 +19,7 @@ package com.helger.phase4.model.pmode.leg;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.state.ETriState;
 import com.helger.phase4.model.pmode.AbstractPModeMicroTypeConverter;
 import com.helger.xml.microdom.IMicroElement;
@@ -32,6 +33,7 @@ import com.helger.xml.microdom.convert.MicroTypeConverter;
  *
  * @author Philip Helger
  */
+@Immutable
 public class PModeLegErrorHandlingMicroTypeConverter extends AbstractPModeMicroTypeConverter <PModeLegErrorHandling>
 {
   private static final String ELEMENT_REPORT_RECEIVER_ERRORS_TO = "ReportReceiverErrorsTo";

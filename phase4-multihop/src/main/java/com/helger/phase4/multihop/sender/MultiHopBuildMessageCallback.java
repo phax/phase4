@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 import org.w3c.dom.Document;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.phase4.attachment.WSS4JAttachment;
 import com.helger.phase4.client.IAS4ClientBuildMessageCallback;
@@ -44,6 +45,7 @@ import com.helger.phase4.multihop.soap.MultiHopSoapHelper;
  * @author Philip Helger
  * @since 5.0.0
  */
+@Immutable
 public class MultiHopBuildMessageCallback implements IAS4ClientBuildMessageCallback
 {
   private final IAS4ClientBuildMessageCallback m_aDelegate;

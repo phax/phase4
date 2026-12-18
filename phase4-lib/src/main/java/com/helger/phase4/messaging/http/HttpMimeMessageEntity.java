@@ -24,6 +24,7 @@ import org.apache.hc.core5.http.io.entity.AbstractHttpEntity;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.phase4.messaging.mime.AS4MimeMessage;
@@ -37,6 +38,7 @@ import jakarta.mail.internet.MimeMessage;
  * @author Philip Helger
  * @author bayerlma
  */
+@NotThreadSafe
 public class HttpMimeMessageEntity extends AbstractHttpEntity
 {
   private final AS4MimeMessage m_aMsg;

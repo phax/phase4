@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
@@ -37,6 +38,7 @@ import com.helger.phase4.profile.IAS4Profile;
  * @author bayerlma
  * @author Philip Helger
  */
+@Immutable
 public class AS4DefaultPModeResolver implements IAS4PModeResolver
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (AS4DefaultPModeResolver.class);

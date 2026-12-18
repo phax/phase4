@@ -19,6 +19,7 @@ package com.helger.phase4.model.pmode.leg;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.collection.commons.CommonsLinkedHashMap;
 import com.helger.collection.commons.ICommonsOrderedMap;
 import com.helger.phase4.model.pmode.AbstractPModeMicroTypeConverter;
@@ -33,6 +34,7 @@ import com.helger.xml.microdom.convert.MicroTypeConverter;
  *
  * @author Philip Helger
  */
+@Immutable
 public class PModeLegBusinessInformationMicroTypeConverter extends
                                                            AbstractPModeMicroTypeConverter <PModeLegBusinessInformation>
 {

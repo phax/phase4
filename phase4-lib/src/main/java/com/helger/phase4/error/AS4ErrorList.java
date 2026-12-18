@@ -23,6 +23,7 @@ import java.util.function.Function;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -36,6 +37,7 @@ import com.helger.phase4.ebms3header.Ebms3Error;
  * @author Philip Helger
  * @since 4.2.0
  */
+@NotThreadSafe
 public class AS4ErrorList implements Iterable <AS4Error>
 {
   private final ICommonsList <AS4Error> m_aList = new CommonsArrayList <> ();

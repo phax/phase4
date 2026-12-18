@@ -22,6 +22,7 @@ package com.helger.phase4.profile.entsog;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.diagnostics.error.IError;
@@ -59,6 +60,7 @@ import com.helger.phase4.wss.EWSSVersion;
  * @author Philip Helger
  * @since 4.4.2
  */
+@NotThreadSafe
 public class ENTSOG4CompatibilityValidator implements IAS4ProfileValidator
 {
   private boolean m_bAllowECDSA;

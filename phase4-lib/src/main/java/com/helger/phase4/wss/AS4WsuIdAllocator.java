@@ -19,6 +19,7 @@ package com.helger.phase4.wss;
 import org.apache.wss4j.dom.WsuIdAllocator;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.string.StringHelper;
 import com.helger.phase4.model.message.MessageHelperMethods;
 
@@ -28,6 +29,7 @@ import com.helger.phase4.model.message.MessageHelperMethods;
  * @author Philip Helger
  * @since 0.10.4
  */
+@Immutable
 public class AS4WsuIdAllocator implements WsuIdAllocator
 {
   public String createId (@Nullable final String sPrefix, final Object o)

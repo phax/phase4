@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
@@ -53,6 +54,7 @@ import com.helger.xsds.peppol.smp1.SignedServiceMetadataType;
  * @author Philip Helger
  * @since 0.10.6
  */
+@NotThreadSafe
 public class AS4EndpointDetailProviderPeppol implements IAS4EndpointDetailProvider
 {
   public static final ISMPTransportProfile DEFAULT_TRANSPORT_PROFILE = ESMPTransportProfile.TRANSPORT_PROFILE_PEPPOL_AS4_V2;

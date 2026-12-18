@@ -19,6 +19,7 @@ package com.helger.phase4.incoming;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.phase4.incoming.mgr.AS4ProfileSelector;
 
@@ -29,6 +30,7 @@ import com.helger.phase4.incoming.mgr.AS4ProfileSelector;
  * @author Philip Helger
  * @since 0.13.0
  */
+@Immutable
 public class AS4IncomingProfileSelectorFromGlobal implements IAS4IncomingProfileSelector
 {
   public static final AS4IncomingProfileSelectorFromGlobal INSTANCE = new AS4IncomingProfileSelectorFromGlobal ();

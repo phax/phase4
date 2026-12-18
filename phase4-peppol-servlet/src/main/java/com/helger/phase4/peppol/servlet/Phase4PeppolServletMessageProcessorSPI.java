@@ -31,6 +31,7 @@ import org.slf4j.Logger;
 import org.w3c.dom.Node;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.annotation.style.OverrideOnDemand;
@@ -109,6 +110,7 @@ import com.helger.xsds.peppol.smp1.SignedServiceMetadataType;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 @IsSPIImplementation
 public class Phase4PeppolServletMessageProcessorSPI implements IAS4IncomingMessageProcessorSPI
 {

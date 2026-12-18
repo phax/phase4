@@ -19,6 +19,7 @@ package com.helger.phase4.model.pmode.leg;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.state.ETriState;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -38,6 +39,7 @@ import com.helger.xml.microdom.util.MicroHelper;
  *
  * @author Philip Helger
  */
+@Immutable
 public class PModeLegSecurityMicroTypeConverter extends AbstractPModeMicroTypeConverter <PModeLegSecurity>
 {
   private static final IMicroQName ATTR_WSS_VERSION = new MicroQName ("WSSVersion");

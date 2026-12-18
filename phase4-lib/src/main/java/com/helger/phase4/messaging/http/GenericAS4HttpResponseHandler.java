@@ -28,6 +28,8 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.http.CHttp;
 import com.helger.phase4.config.AS4Configuration;
 import com.helger.phase4.messaging.http.GenericAS4HttpResponseHandler.HttpResponseData;
@@ -41,6 +43,7 @@ import com.helger.xml.microdom.serialize.MicroReader;
  * @author Philip Helger
  * @since 4.1.1
  */
+@Immutable
 public class GenericAS4HttpResponseHandler implements HttpClientResponseHandler <HttpResponseData>
 {
   public static record HttpResponseData (@NonNull StatusLine statusLine, @NonNull HttpEntity entity)
@@ -89,6 +92,7 @@ public class GenericAS4HttpResponseHandler implements HttpClientResponseHandler 
    * @since 5.0.0
    */
   @Nullable
+  @ReturnsMutableCopy
   public static byte [] getEntityBytes (@NonNull final HttpEntity aEntity, final int nMaxSizeBytes) throws IOException
   {
     if (nMaxSizeBytes < 0 || nMaxSizeBytes == Integer.MAX_VALUE)
@@ -118,6 +122,7 @@ public class GenericAS4HttpResponseHandler implements HttpClientResponseHandler 
    * @since 5.0.0
    */
   @Nullable
+  @ReturnsMutableCopy
   public static byte [] getEntityBytes (@NonNull final HttpEntity aEntity) throws IOException
   {
     return getEntityBytes (aEntity, AS4Configuration.getOutgoingResponseMaxSizeBytes ());

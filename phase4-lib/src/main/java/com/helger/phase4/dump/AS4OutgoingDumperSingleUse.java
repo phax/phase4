@@ -26,6 +26,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.http.header.HttpHeaderMap;
 import com.helger.phase4.incoming.IAS4IncomingMessageMetadata;
@@ -40,6 +41,7 @@ import com.helger.phase4.messaging.EAS4MessageMode;
  * @author Philip Helger
  * @since 0.9.8
  */
+@NotThreadSafe
 public class AS4OutgoingDumperSingleUse extends AbstractAS4OutgoingDumperWithHeaders <AS4OutgoingDumperSingleUse>
 {
   private final AtomicBoolean m_aUsedOS = new AtomicBoolean (false);

@@ -19,6 +19,7 @@ package com.helger.phase4.model.pmode;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.phase4.model.EMEP;
 import com.helger.phase4.model.EMEPBinding;
 import com.helger.phase4.model.pmode.leg.PModeLeg;
@@ -34,6 +35,7 @@ import com.helger.xml.microdom.convert.MicroTypeConverter;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class PModeMicroTypeConverter extends AbstractBusinessObjectMicroTypeConverter <PMode>
 {
   private static final String ELEMENT_INITIATOR = "Initiator";

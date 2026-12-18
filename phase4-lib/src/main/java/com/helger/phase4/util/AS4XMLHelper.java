@@ -27,6 +27,7 @@ import javax.xml.transform.stream.StreamResult;
 import org.jspecify.annotations.NonNull;
 import org.w3c.dom.Node;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.CGlobal;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingStringWriter;
@@ -43,6 +44,7 @@ import com.helger.xml.transform.XMLTransformerFactory;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class AS4XMLHelper
 {
   public static final XMLWriterSettings XWS = XMLWriterSettings.createForCanonicalization ();

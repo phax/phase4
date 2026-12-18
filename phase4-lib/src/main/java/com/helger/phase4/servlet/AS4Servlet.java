@@ -16,6 +16,7 @@
  */
 package com.helger.phase4.servlet;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.EHttpMethod;
 import com.helger.xservlet.AbstractXServlet;
 
@@ -41,6 +42,7 @@ import com.helger.xservlet.AbstractXServlet;
  * @author Martin Bayerl
  * @author Philip Helger
  */
+@NotThreadSafe
 public class AS4Servlet extends AbstractXServlet
 {
   public AS4Servlet ()

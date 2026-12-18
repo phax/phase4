@@ -21,6 +21,7 @@ import java.util.List;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.diagnostics.error.IError;
@@ -50,6 +51,7 @@ import com.helger.phase4.profile.IAS4ProfileValidator;
  * @author Philip Helger
  * @since 2.3.0
  */
+@Immutable
 public class TestProfileCompatibilityValidator implements IAS4ProfileValidator
 {
   public TestProfileCompatibilityValidator ()

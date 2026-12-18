@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.string.StringHelper;
 
@@ -32,6 +33,7 @@ import com.helger.base.string.StringHelper;
  * @author Philip Helger
  * @since 3.1.0-beta3
  */
+@Immutable
 public final class Phase4LoggerFactory
 {
   @PresentForCodeCoverage

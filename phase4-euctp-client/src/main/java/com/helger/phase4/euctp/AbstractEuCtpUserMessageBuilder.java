@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.phase4.crypto.ECryptoAlgorithmC14N;
 import com.helger.phase4.crypto.ECryptoKeyEncryptionAlgorithm;
@@ -42,6 +43,7 @@ import com.helger.phase4.sender.AbstractAS4UserMessageBuilderMIMEPayload;
  * @author Ulrik Stehling
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractEuCtpUserMessageBuilder <IMPLTYPE extends AbstractEuCtpUserMessageBuilder <IMPLTYPE>>
                                                       extends
                                                       AbstractAS4UserMessageBuilderMIMEPayload <IMPLTYPE>

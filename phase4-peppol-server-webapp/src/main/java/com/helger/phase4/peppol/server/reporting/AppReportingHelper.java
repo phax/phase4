@@ -25,6 +25,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.base.timing.StopWatch;
@@ -62,6 +63,7 @@ import com.helger.security.certificate.TrustedCAChecker;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class AppReportingHelper
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (AppReportingHelper.class);

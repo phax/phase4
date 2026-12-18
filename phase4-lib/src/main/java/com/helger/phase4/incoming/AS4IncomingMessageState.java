@@ -34,6 +34,7 @@ import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.log.LogEscapeHelper;
 import com.helger.collection.commons.CommonsArrayList;
@@ -183,6 +184,7 @@ public final class AS4IncomingMessageState extends AttributeContainerAny <String
   }
 
   @Nullable
+  @ReturnsMutableObject
   public ICommonsList <WSS4JAttachment> getOriginalAttachments ()
   {
     return getCastedValue (KEY_ORIGINAL_ATTACHMENT_LIST);
@@ -205,6 +207,7 @@ public final class AS4IncomingMessageState extends AttributeContainerAny <String
   }
 
   @Nullable
+  @ReturnsMutableObject
   public ICommonsList <WSS4JAttachment> getDecryptedAttachments ()
   {
     return getCastedValue (KEY_DECRYPTED_ATTACHMENT_LIST);
@@ -216,6 +219,7 @@ public final class AS4IncomingMessageState extends AttributeContainerAny <String
   }
 
   @Nullable
+  @ReturnsMutableObject
   public ICommonsMap <String, EAS4CompressionMode> getCompressedAttachmentIDs ()
   {
     return getCastedValue (KEY_COMPRESSED_ATTACHMENT_IDS);

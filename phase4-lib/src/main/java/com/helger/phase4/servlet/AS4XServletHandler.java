@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.io.iface.IHasInputStream;
 import com.helger.base.state.ETriState;
@@ -60,6 +61,7 @@ import jakarta.servlet.http.HttpServletRequest;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class AS4XServletHandler implements IXServletSimpleHandler
 {
   // Servlet request attribute names as defined by the Jakarta Servlet specification. No constants

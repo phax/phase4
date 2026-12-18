@@ -24,6 +24,7 @@ import org.apache.wss4j.dom.handler.RequestData;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.phase4.crypto.IAS4DecryptParameterModifier;
@@ -34,6 +35,7 @@ import com.helger.phase4.crypto.IAS4DecryptParameterModifier;
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractBDEWDecryptParameterModifier implements IAS4DecryptParameterModifier
 {
   @OverrideOnDemand

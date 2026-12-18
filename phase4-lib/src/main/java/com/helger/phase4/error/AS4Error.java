@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.CheckForSigned;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.builder.IBuilder;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
@@ -32,6 +33,7 @@ import com.helger.phase4.model.error.Ebms3ErrorBuilder;
  * @author Philip Helger
  * @since 4.2.0
  */
+@Immutable
 public class AS4Error
 {
   private @NonNull final Ebms3Error m_aEbmsError;

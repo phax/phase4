@@ -19,6 +19,7 @@ package com.helger.phase4.model.mpc;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.photon.security.object.AbstractBusinessObjectMicroTypeConverter;
 import com.helger.xml.microdom.IMicroElement;
 import com.helger.xml.microdom.MicroElement;
@@ -28,6 +29,7 @@ import com.helger.xml.microdom.MicroElement;
  * 
  * @author Philip Helger
  */
+@Immutable
 public final class MPCMicroTypeConverter extends AbstractBusinessObjectMicroTypeConverter <MPC>
 {
   @NonNull

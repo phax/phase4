@@ -18,6 +18,7 @@ package com.helger.phase4.mgr;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.phase4.duplicate.AS4DuplicateManagerInMemory;
 import com.helger.phase4.duplicate.IAS4DuplicateManager;
 import com.helger.phase4.model.mpc.IMPCManager;
@@ -33,6 +34,7 @@ import com.helger.phase4.profile.IAS4ProfileManager;
  * @author Philip Helger
  * @since 0.9.6
  */
+@Immutable
 public class AS4ManagerFactoryInMemory implements IAS4ManagerFactory
 {
   @NonNull

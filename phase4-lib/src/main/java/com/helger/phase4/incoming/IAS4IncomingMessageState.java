@@ -30,6 +30,7 @@ import org.w3c.dom.Node;
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.collection.commons.ICommonsMap;
@@ -181,6 +182,7 @@ public interface IAS4IncomingMessageState
    * @see #getDecryptedAttachments()
    */
   @Nullable
+  @ReturnsMutableObject
   ICommonsList <WSS4JAttachment> getOriginalAttachments ();
 
   /**
@@ -234,6 +236,7 @@ public interface IAS4IncomingMessageState
    * @see #getOriginalAttachments()
    */
   @Nullable
+  @ReturnsMutableObject
   ICommonsList <WSS4JAttachment> getDecryptedAttachments ();
 
   /**
@@ -249,6 +252,7 @@ public interface IAS4IncomingMessageState
    * @return IDs from all compressed attachments and/or payload. May be <code>null</code>.
    */
   @Nullable
+  @ReturnsMutableObject
   ICommonsMap <String, EAS4CompressionMode> getCompressedAttachmentIDs ();
 
   default boolean hasCompressedAttachmentIDs ()

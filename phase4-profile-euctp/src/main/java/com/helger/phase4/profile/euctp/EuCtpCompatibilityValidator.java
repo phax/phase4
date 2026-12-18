@@ -19,6 +19,7 @@ package com.helger.phase4.profile.euctp;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.diagnostics.error.IError;
@@ -54,6 +55,7 @@ import com.helger.phase4.wss.EWSSVersion;
  *
  * @author Philip Helger
  */
+@Immutable
 public class EuCtpCompatibilityValidator implements IAS4ProfileValidator
 {
   public EuCtpCompatibilityValidator ()

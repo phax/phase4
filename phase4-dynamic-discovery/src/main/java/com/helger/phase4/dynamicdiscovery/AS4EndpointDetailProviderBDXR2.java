@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
@@ -47,6 +48,7 @@ import com.helger.xsds.bdxr.smp2.ac.EndpointType;
  * @author Philip Helger
  * @since 0.10.6
  */
+@NotThreadSafe
 public class AS4EndpointDetailProviderBDXR2 implements IAS4EndpointDetailProvider
 {
   public static final ISMPTransportProfile DEFAULT_TRANSPORT_PROFILE = ESMPTransportProfile.TRANSPORT_PROFILE_BDXR_AS4;

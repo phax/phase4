@@ -19,6 +19,7 @@ package com.helger.phase4.profile.dbnalliance;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.httpclient.HttpClientFactory;
 import com.helger.httpclient.HttpClientSettings;
@@ -34,6 +35,7 @@ import com.helger.security.revocation.CertificateRevocationCheckerDefaults;
  * @author Philip Helger
  * @since 3.1.0
  */
+@ThreadSafe
 public class DBNAllianceCRLDownloader extends CRLDownloader
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (DBNAllianceCRLDownloader.class);

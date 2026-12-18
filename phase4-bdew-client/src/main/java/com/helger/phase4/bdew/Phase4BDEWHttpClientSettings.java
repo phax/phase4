@@ -27,6 +27,7 @@ import javax.net.ssl.TrustManager;
 
 import org.apache.hc.core5.util.Timeout;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.security.TrustManagerTrustAll;
 import com.helger.http.tls.ETLSVersion;
 import com.helger.http.tls.TLSConfigurationMode;
@@ -39,6 +40,7 @@ import com.helger.phase4.CAS4Version;
  *
  * @author Gregor Scholtysik
  */
+@NotThreadSafe
 public class Phase4BDEWHttpClientSettings extends HttpClientSettings
 {
   public static final Timeout DEFAULT_BDEW_CONNECTION_REQUEST_TIMEOUT = Timeout.ofSeconds (1);

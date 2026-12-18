@@ -19,6 +19,7 @@ package com.helger.phase4.model.message;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.phase4.ebms3header.Ebms3CollaborationInfo;
 import com.helger.phase4.ebms3header.Ebms3MessageInfo;
@@ -33,6 +34,7 @@ import com.helger.phase4.model.ESoapVersion;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class AS4UserMessage extends AbstractAS4Message <AS4UserMessage>
 {
   private final Ebms3UserMessage m_aUserMessage;

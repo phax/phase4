@@ -21,6 +21,7 @@ import java.io.InputStream;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.iface.IHasInputStream;
 import com.helger.base.tostring.ToStringGenerator;
@@ -32,6 +33,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @author Philip Helger
  * @since 5.0.0
  */
+@Immutable
 public class AS4IncomingDocument implements IAS4IncomingDocument
 {
   private final IHasInputStream m_aISP;

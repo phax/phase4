@@ -23,6 +23,7 @@ import java.util.Map;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.trait.IGenericImplTrait;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.http.CHttp;
@@ -37,6 +38,7 @@ import com.helger.phase4.incoming.IAS4IncomingMessageMetadata;
  *        Implementation type (since v3.0.0)
  * @since 0.9.7
  */
+@NotThreadSafe
 public abstract class AbstractAS4IncomingDumperWithHeaders <IMPLTYPE extends AbstractAS4IncomingDumperWithHeaders <IMPLTYPE>>
                                                            implements
                                                            IAS4IncomingDumper,

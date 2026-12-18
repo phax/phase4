@@ -22,6 +22,7 @@ import java.io.OutputStream;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -29,6 +30,7 @@ import com.helger.base.enforce.ValueEnforcer;
  * 
  * @author Philip Helger
  */
+@NotThreadSafe
 public class MultiOutputStream extends OutputStream
 {
   private final OutputStream [] m_aOSs;

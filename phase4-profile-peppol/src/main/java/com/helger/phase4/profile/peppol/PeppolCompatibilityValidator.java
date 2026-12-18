@@ -24,6 +24,7 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.diagnostics.error.IError;
@@ -66,6 +67,7 @@ import com.helger.xml.XMLHelper;
  *
  * @author Philip Helger
  */
+@Immutable
 public class PeppolCompatibilityValidator implements IAS4ProfileValidator
 {
   public PeppolCompatibilityValidator ()

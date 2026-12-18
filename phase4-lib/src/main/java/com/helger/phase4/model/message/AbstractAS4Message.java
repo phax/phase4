@@ -38,6 +38,7 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -66,6 +67,7 @@ import com.helger.xml.XMLHelper;
  * @param <IMPLTYPE>
  *        Real implementation type.
  */
+@NotThreadSafe
 public abstract class AbstractAS4Message <IMPLTYPE extends AbstractAS4Message <IMPLTYPE>> implements
                                          IAS4Message,
                                          IGenericImplTrait <IMPLTYPE>

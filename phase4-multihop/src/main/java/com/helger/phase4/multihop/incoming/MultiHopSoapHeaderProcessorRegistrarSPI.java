@@ -18,6 +18,7 @@ package com.helger.phase4.multihop.incoming;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.phase4.incoming.soap.IAS4SoapHeaderElementProcessorRegistrarSPI;
@@ -33,6 +34,7 @@ import com.helger.phase4.multihop.CAS4MultiHop;
  * @author Philip Helger
  * @since 5.0.0
  */
+@Immutable
 @IsSPIImplementation
 public final class MultiHopSoapHeaderProcessorRegistrarSPI implements IAS4SoapHeaderElementProcessorRegistrarSPI
 {

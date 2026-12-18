@@ -21,6 +21,7 @@ import java.util.List;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.phase4.ebms3header.Ebms3MessageInfo;
@@ -33,6 +34,7 @@ import com.helger.phase4.model.ESoapVersion;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class AS4PullRequestMessage extends AbstractAS4Message <AS4PullRequestMessage>
 {
   private final Ebms3SignalMessage m_aSignalMessage;

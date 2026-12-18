@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.bridge.SLF4JBridgeHandler;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.httpclient.HttpDebugger;
 import com.helger.phase4.config.AS4Configuration;
 import com.helger.phase4.incoming.AS4ServerInitializer;
@@ -38,6 +39,7 @@ import jakarta.servlet.ServletContext;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class AS4WebAppListener extends WebAppListener
 {
   public AS4WebAppListener ()

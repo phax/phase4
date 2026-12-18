@@ -18,6 +18,7 @@ package com.helger.phase4.marshaller;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.phase4.model.ESoapVersion;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 
@@ -27,6 +28,7 @@ import com.helger.xml.namespace.MapBasedNamespaceContext;
  * @author Philip Helger
  * @since 2.0.0
  */
+@NotThreadSafe
 public class Soap12NamespaceHandler extends MapBasedNamespaceContext
 {
   private static final class SingletonHolder

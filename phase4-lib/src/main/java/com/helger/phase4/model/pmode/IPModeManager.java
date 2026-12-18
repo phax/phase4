@@ -21,6 +21,7 @@ import java.util.function.Predicate;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.state.EChange;
@@ -154,12 +155,14 @@ public interface IPModeManager
    * @return A non-<code>null</code> but maybe empty list of all contained PModes.
    */
   @NonNull
+  @ReturnsMutableCopy
   ICommonsList <IPMode> getAll ();
 
   /**
    * @return A non-<code>null</code> but maybe empty set of the IDs of all contained PModes.
    */
   @NonNull
+  @ReturnsMutableCopy
   ICommonsSet <String> getAllIDs ();
 
   /**

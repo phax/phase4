@@ -29,6 +29,7 @@ import org.slf4j.Logger;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.charset.CharsetHelper;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
@@ -83,6 +84,7 @@ import com.helger.xml.XMLHelper;
  * @author bayerlma
  * @author Gregor Scholtysik
  */
+@Immutable
 public class SoapHeaderElementProcessorExtractEbms3Messaging implements ISoapHeaderElementProcessor
 {
   /** The QName for which this processor should be invoked */

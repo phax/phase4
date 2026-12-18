@@ -19,6 +19,7 @@ package com.helger.phase4.model.pmode;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.state.ETriState;
 import com.helger.base.string.StringParser;
 import com.helger.xml.microdom.convert.IMicroTypeConverter;
@@ -30,6 +31,7 @@ import com.helger.xml.microdom.convert.IMicroTypeConverter;
  * @param <T>
  *        Type to be converted from and to XML
  */
+@Immutable
 public abstract class AbstractPModeMicroTypeConverter <T> implements IMicroTypeConverter <T>
 {
   protected AbstractPModeMicroTypeConverter ()

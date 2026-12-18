@@ -31,6 +31,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.bridge.SLF4JBridgeHandler;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.exception.InitializationException;
 import com.helger.base.state.ETriState;
@@ -77,6 +78,7 @@ import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletRegistration;
 import jakarta.servlet.annotation.WebListener;
 
+@NotThreadSafe
 @WebListener
 public final class Phase4DBNAllianceWebAppListener extends WebAppListener
 {

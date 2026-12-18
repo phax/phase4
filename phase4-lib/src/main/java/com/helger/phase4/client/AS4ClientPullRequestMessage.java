@@ -23,6 +23,7 @@ import org.w3c.dom.Document;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.phase4.crypto.IAS4CryptoFactory;
@@ -40,6 +41,7 @@ import com.helger.xsds.xmldsig.ReferenceType;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class AS4ClientPullRequestMessage extends AbstractAS4ClientSignalMessage <AS4ClientPullRequestMessage>
 {
   private String m_sMPC;

@@ -24,6 +24,7 @@ import org.w3c.dom.Node;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.phase4.crypto.IAS4CryptoFactory;
 import com.helger.phase4.ebms3header.Ebms3UserMessage;
@@ -40,6 +41,7 @@ import com.helger.xsds.xmldsig.ReferenceType;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class AS4ClientReceiptMessage extends AbstractAS4ClientSignalMessage <AS4ClientReceiptMessage>
 {
   private boolean m_bNonRepudiation = false;

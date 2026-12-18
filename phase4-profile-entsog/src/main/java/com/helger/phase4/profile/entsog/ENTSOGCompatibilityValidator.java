@@ -22,6 +22,7 @@ package com.helger.phase4.profile.entsog;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.diagnostics.error.IError;
@@ -57,6 +58,7 @@ import com.helger.phase4.wss.EWSSVersion;
  *
  * @author Pavel Rotek
  */
+@Immutable
 public class ENTSOGCompatibilityValidator implements IAS4ProfileValidator
 {
   public ENTSOGCompatibilityValidator ()

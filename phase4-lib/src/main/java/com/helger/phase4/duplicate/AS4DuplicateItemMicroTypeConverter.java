@@ -23,6 +23,7 @@ import java.time.ZoneOffset;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.misc.ContainsSoftMigration;
 import com.helger.xml.microdom.IMicroElement;
 import com.helger.xml.microdom.MicroElement;
@@ -33,6 +34,7 @@ import com.helger.xml.microdom.convert.IMicroTypeConverter;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class AS4DuplicateItemMicroTypeConverter implements IMicroTypeConverter <AS4DuplicateItem>
 {
   private static final String ATTR_DT = "dt";

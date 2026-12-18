@@ -19,6 +19,7 @@ package com.helger.phase4.model.pmode;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.xml.microdom.IMicroElement;
 import com.helger.xml.microdom.IMicroQName;
 import com.helger.xml.microdom.MicroElement;
@@ -30,6 +31,7 @@ import com.helger.xml.microdom.convert.IMicroTypeConverter;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class PModePartyMicroTypeConverter implements IMicroTypeConverter <PModeParty>
 {
   private static final IMicroQName ATTR_ID_TYPE = new MicroQName ("IDType");

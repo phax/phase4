@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.CGlobal;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.CountingInputStream;
@@ -39,6 +40,7 @@ import com.helger.phase4.logging.Phase4LoggerFactory;
  * @author Philip Helger
  * @since 4.6.0
  */
+@NotThreadSafe
 public class AS4SizeLimitedInputStream extends CountingInputStream
 {
   /** The value to be used to disable the size limit */

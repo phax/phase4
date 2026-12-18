@@ -18,12 +18,15 @@ package com.helger.phase4.profile.peppol;
 
 import org.apache.hc.core5.util.Timeout;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Special {@link Phase4PeppolHttpClientSettings} optimized for CRL downloads.
  *
  * @author Philip Helger
  * @since 4.5.0
  */
+@NotThreadSafe
 public class Phase4PeppolCRLHttpClientSettings extends Phase4PeppolHttpClientSettings
 {
   public static final Timeout DEFAULT_CRL_CONNECT_TIMEOUT = Timeout.ofSeconds (5);

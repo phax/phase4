@@ -25,6 +25,7 @@ import org.slf4j.Marker;
 import org.slf4j.event.Level;
 import org.slf4j.spi.LoggingEventBuilder;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -34,6 +35,7 @@ import com.helger.base.enforce.ValueEnforcer;
  * @author Philip Helger
  * @since 3.1.0-beta3
  */
+@Immutable
 public final class Phase4DelegatedLogger implements Logger
 {
   private final Logger m_aDelegate;

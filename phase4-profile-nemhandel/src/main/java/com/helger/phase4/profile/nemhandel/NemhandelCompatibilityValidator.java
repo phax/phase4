@@ -16,6 +16,7 @@
  */
 package com.helger.phase4.profile.nemhandel;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.phase4.profile.peppol.PeppolCompatibilityValidator;
 
 /**
@@ -24,6 +25,7 @@ import com.helger.phase4.profile.peppol.PeppolCompatibilityValidator;
  *
  * @author Philip Helger
  */
+@Immutable
 public class NemhandelCompatibilityValidator extends PeppolCompatibilityValidator
 {
   public NemhandelCompatibilityValidator ()

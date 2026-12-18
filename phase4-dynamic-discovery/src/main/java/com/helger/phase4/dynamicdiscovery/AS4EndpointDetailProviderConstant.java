@@ -25,6 +25,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.peppolid.IDocumentTypeIdentifier;
@@ -39,6 +40,7 @@ import com.helger.phase4.util.Phase4Exception;
  * @author Philip Helger
  * @since 0.10.6
  */
+@Immutable
 public class AS4EndpointDetailProviderConstant implements IAS4EndpointDetailProvider
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (AS4EndpointDetailProviderConstant.class);

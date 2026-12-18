@@ -24,6 +24,7 @@ import javax.xml.namespace.QName;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.string.StringHelper;
 import com.helger.phase4.model.ESoapVersion;
@@ -43,6 +44,7 @@ import jakarta.xml.bind.annotation.XmlType;
  * @author Philip Helger
  * @since 5.0.0
  */
+@NotThreadSafe
 @XmlAccessorType (XmlAccessType.FIELD)
 @XmlRootElement (name = "RoutingInput", namespace = CAS4MultiHop.EBINT_NS)
 @XmlType (name = "RoutingInput", namespace = CAS4MultiHop.EBINT_NS, propOrder = { "userMessage" })

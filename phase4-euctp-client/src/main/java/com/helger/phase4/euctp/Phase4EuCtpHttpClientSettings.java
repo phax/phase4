@@ -27,6 +27,7 @@ import org.apache.hc.core5.util.Timeout;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.tls.ETLSVersion;
 import com.helger.http.tls.TLSConfigurationMode;
 import com.helger.httpclient.HttpClientSettings;
@@ -38,6 +39,7 @@ import com.helger.phase4.CAS4Version;
  *
  * @author Ulrik Stehling
  */
+@NotThreadSafe
 public class Phase4EuCtpHttpClientSettings extends HttpClientSettings
 {
   public static final Timeout DEFAULT_EUCTP_CONNECTION_REQUEST_TIMEOUT = Timeout.ofSeconds (1);

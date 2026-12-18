@@ -27,6 +27,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.ICommonsList;
@@ -48,6 +49,7 @@ import com.helger.phase4.util.Phase4Exception;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class AS4RawResponseConsumerWriteToFile extends
                                                AbstractAS4RawResponseConsumer <AS4RawResponseConsumerWriteToFile>
 {

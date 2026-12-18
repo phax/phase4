@@ -30,6 +30,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.w3c.dom.Document;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.VisibleForTesting;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
@@ -90,6 +91,7 @@ import jakarta.mail.MessagingException;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class AS4BidirectionalClientHelper
 {
   static final Logger LOGGER = Phase4LoggerFactory.getLogger (AS4BidirectionalClientHelper.class);

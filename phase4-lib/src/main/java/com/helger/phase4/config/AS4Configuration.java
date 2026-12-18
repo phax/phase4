@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.CGlobal;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.debug.GlobalDebug;
@@ -48,6 +49,7 @@ import com.helger.phase4.logging.Phase4LoggerFactory;
  * @author Philip Helger
  * @since 0.11.0
  */
+@ThreadSafe
 public final class AS4Configuration
 {
   /**

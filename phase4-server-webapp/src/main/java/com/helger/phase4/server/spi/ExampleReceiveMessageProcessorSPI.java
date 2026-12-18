@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.collection.commons.ICommonsList;
@@ -55,6 +56,7 @@ import com.helger.xml.serialize.write.XMLWriterSettings;
  *
  * @author Philip Helger
  */
+@Immutable
 @IsSPIImplementation
 public class ExampleReceiveMessageProcessorSPI implements IAS4IncomingMessageProcessorSPI
 {

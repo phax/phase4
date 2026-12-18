@@ -18,6 +18,7 @@ package com.helger.phase4.messaging.mime;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.phase4.model.ESoapVersion;
 
 import jakarta.mail.internet.ContentType;
@@ -31,6 +32,7 @@ import jakarta.mail.internet.ParseException;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class AS4SoapMimeMultipart extends MimeMultipart
 {
   public static final String RELATED = "related";

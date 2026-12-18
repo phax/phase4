@@ -40,6 +40,7 @@ import org.w3c.dom.Node;
 
 import com.helger.annotation.WillClose;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.VisibleForTesting;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.iface.IHasInputStream;
@@ -128,6 +129,7 @@ import jakarta.mail.MessagingException;
  * @author Philip Helger
  * @since v0.9.7
  */
+@Immutable
 public final class AS4IncomingHandler
 {
   /**

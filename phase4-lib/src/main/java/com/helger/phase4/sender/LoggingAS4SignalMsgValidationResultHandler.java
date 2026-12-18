@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.log.LogEscapeHelper;
 import com.helger.phase4.logging.Phase4LoggerFactory;
 
@@ -28,6 +29,7 @@ import com.helger.phase4.logging.Phase4LoggerFactory;
  *
  * @author Philip Helger
  */
+@Immutable
 public class LoggingAS4SignalMsgValidationResultHandler implements IAS4SignalMessageValidationResultHandler
 {
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (LoggingAS4SignalMsgValidationResultHandler.class);

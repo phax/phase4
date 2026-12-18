@@ -21,6 +21,7 @@ import java.time.YearMonth;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.lang.clazz.ClassHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.datetime.helper.PDTFactory;
@@ -41,6 +42,7 @@ import com.helger.web.scope.util.AbstractScopeAwareJob;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 @DisallowConcurrentExecution
 public final class DoPeppolReportingJob extends AbstractScopeAwareJob
 {

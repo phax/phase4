@@ -29,6 +29,7 @@ import org.slf4j.Logger;
 import org.w3c.dom.Node;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -93,6 +94,7 @@ import com.helger.xsds.bdxr.smp1.SignedServiceMetadataType;
  * @author Philip Helger
  * @since 4.0.2
  */
+@NotThreadSafe
 @IsSPIImplementation
 public class Phase4HREDeliveryServletMessageProcessorSPI implements IAS4IncomingMessageProcessorSPI
 {

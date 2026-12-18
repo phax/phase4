@@ -25,6 +25,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.base.log.LogEscapeHelper;
@@ -66,6 +67,7 @@ import com.helger.security.certificate.CertificateHelper;
  *
  * @author Philip Helger
  */
+@Immutable
 @IsSPIImplementation
 public class StoringPeppolIncomingSBDHandlerSPI implements IPhase4PeppolIncomingSBDHandlerSPI
 {

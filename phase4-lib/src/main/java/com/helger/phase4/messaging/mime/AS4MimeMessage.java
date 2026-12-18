@@ -21,6 +21,7 @@ import java.io.InputStream;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.tostring.ToStringGenerator;
 
 import jakarta.mail.MessagingException;
@@ -33,6 +34,7 @@ import jakarta.mail.internet.MimeMessage;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class AS4MimeMessage extends MimeMessage
 {
   private final boolean m_bIsRepeatable;

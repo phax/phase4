@@ -19,6 +19,7 @@ package com.helger.phase4.profile.edelivery2;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.phase4.logging.Phase4LoggerFactory;
 import com.helger.phase4.model.pmode.IPModeIDProvider;
@@ -34,6 +35,7 @@ import com.helger.phase4.profile.IAS4ProfileRegistrarSPI;
  * @author Philip Helger
  * @since 4.4.0
  */
+@Immutable
 @IsSPIImplementation
 public final class AS4EDelivery2ProfileRegistarSPI implements IAS4ProfileRegistrarSPI
 {

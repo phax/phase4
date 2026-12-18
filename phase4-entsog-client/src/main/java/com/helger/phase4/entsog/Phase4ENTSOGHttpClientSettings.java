@@ -21,6 +21,7 @@ package com.helger.phase4.entsog;
 
 import org.apache.hc.core5.util.Timeout;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.CGlobal;
 import com.helger.http.tls.ETLSVersion;
 import com.helger.http.tls.TLSConfigurationMode;
@@ -34,6 +35,7 @@ import com.helger.phase4.CAS4Version;
  * @author Pavel Rotek
  * @since 0.14.0
  */
+@NotThreadSafe
 public class Phase4ENTSOGHttpClientSettings extends HttpClientSettings
 {
   public static final Timeout DEFAULT_ENTSOG_CONNECTION_REQUEST_TIMEOUT = Timeout.ofSeconds (1);

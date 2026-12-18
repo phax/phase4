@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.MustImplementEqualsAndHashcode;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
@@ -38,6 +39,7 @@ import com.helger.tenancy.AbstractBusinessObject;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 @MustImplementEqualsAndHashcode
 public class PMode extends AbstractBusinessObject implements IPMode
 {

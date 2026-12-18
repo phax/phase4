@@ -31,6 +31,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
@@ -50,12 +51,15 @@ import com.helger.phase4.logging.Phase4LoggerFactory;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public class AS4ResourceHelper implements Closeable
 {
   private static final String TEMP_FILE_PREFIX = "phase4-res-";
   private static final String TEMP_FILE_SUFFIX = ".tmp";
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (AS4ResourceHelper.class);
 
+  private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
+  @GuardedBy ("RW_LOCK")
   private static File s_aTempDir;
 
   /**
@@ -64,7 +68,7 @@ public class AS4ResourceHelper implements Closeable
   @Nullable
   public static File getTempDir ()
   {
-    return s_aTempDir;
+    return RW_LOCK.readLockedGet ( () -> s_aTempDir);
   }
 
   /**
@@ -83,7 +87,7 @@ public class AS4ResourceHelper implements Closeable
         throw new IllegalArgumentException ("Temporary directory '" +
                                             aTempDir.getAbsolutePath () +
                                             "' is not a directory");
-    s_aTempDir = aTempDir;
+    RW_LOCK.writeLocked ( () -> s_aTempDir = aTempDir);
   }
 
   private final SimpleReadWriteLock m_aRWLock = new SimpleReadWriteLock ();
@@ -111,10 +115,11 @@ public class AS4ResourceHelper implements Closeable
       throw new IllegalStateException ("AS4ResourceHelper is already closing/closed!");
 
     // Create
-    final File ret = s_aTempDir != null ? Files.createTempFile (s_aTempDir.toPath (),
-                                                                TEMP_FILE_PREFIX,
-                                                                TEMP_FILE_SUFFIX).toFile ()
-                                        : Files.createTempFile (TEMP_FILE_PREFIX, TEMP_FILE_SUFFIX).toFile ();
+    final File aTempDir = getTempDir ();
+    final File ret = aTempDir != null ? Files.createTempFile (aTempDir.toPath (),
+                                                              TEMP_FILE_PREFIX,
+                                                              TEMP_FILE_SUFFIX).toFile ()
+                                      : Files.createTempFile (TEMP_FILE_PREFIX, TEMP_FILE_SUFFIX).toFile ();
     // And remember
     m_aRWLock.writeLocked (() -> m_aTempFiles.add (ret));
 

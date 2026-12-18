@@ -18,6 +18,7 @@ package com.helger.phase4.multihop.model;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.phase4.CAS4;
 import com.helger.phase4.ebms3header.Ebms3CollaborationInfo;
 import com.helger.phase4.ebms3header.Ebms3MessageInfo;
@@ -41,6 +42,7 @@ import jakarta.xml.bind.annotation.XmlType;
  * @author Philip Helger
  * @since 5.0.0
  */
+@NotThreadSafe
 @XmlAccessorType (XmlAccessType.FIELD)
 @XmlType (name = "RoutingInputUserMessage",
           namespace = CAS4MultiHop.EBINT_NS,

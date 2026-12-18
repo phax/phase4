@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.lang.clazz.ClassHelper;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.phase4.logging.Phase4LoggerFactory;
@@ -43,6 +44,7 @@ import com.helger.web.scope.util.AbstractScopeAwareJob;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 @DisallowConcurrentExecution
 public final class AS4DuplicateCleanupJob extends AbstractScopeAwareJob
 {
