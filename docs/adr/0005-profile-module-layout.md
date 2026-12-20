@@ -27,9 +27,12 @@ what they need, and a profile is activated simply by adding its JAR to the class
 
 * `phase4-profile-<name>`: the profile definition (ID, `IAS4ProfileValidator`, PMode template
   factory, PMode ID provider) and its `IAS4ProfileRegistrarSPI` implementation, registered in
-  `META-INF/services/com.helger.phase4.profile.IAS4ProfileRegistrarSPI`.
-* `phase4-<name>-client`: the sender (`Phase4<Name>Sender` with its builders) and
-  `Phase4<Name>HttpClientSettings`.
+  `META-INF/services/com.helger.phase4.profile.IAS4ProfileRegistrarSPI`. It also holds what both
+  the client and the servlet module need, e.g. the network's configuration class
+  (`AS4PeppolConfiguration`), its CRL downloader and the `Phase4<Name>HttpClientSettings` that the
+  CRL downloader uses (Peppol, HR eDelivery, DBNAlliance).
+* `phase4-<name>-client`: the sender (`Phase4<Name>Sender` with its builders) and, unless the
+  profile module already has them, `Phase4<Name>HttpClientSettings`.
 * `phase4-<name>-servlet`: the incoming message processor SPI and, where needed, a dedicated servlet.
 * A network may omit the client or servlet module when it is not needed (e.g. EUDAMED has only a
   client module, Nemhandel only a profile module; only Peppol, HR eDelivery and DBNAlliance have

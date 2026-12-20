@@ -26,8 +26,9 @@ because callers can catch "everything from phase4" with one type, and the HTTP r
 classify transport problems by type.
 
 * Checked phase4 exceptions extend `Phase4Exception` (package `com.helger.phase4.util`).
-* Each network's client has `Phase4<Network>Exception extends Phase4Exception` (e.g.
-  `Phase4PeppolException`, `Phase4BDEWException`); errors during incoming processing use
+* A network client that needs its own checked exception uses
+  `Phase4<Network>Exception extends Phase4Exception` (e.g. `Phase4PeppolException`,
+  `Phase4BDEWException`; the eDelivery2 client has none); errors during incoming processing use
   `Phase4IncomingException` (with an HTTP status code) and its per-network servlet subclasses.
 * Problems on the transport level that the retry logic must classify extend `IOException`
   (`AS4HttpUnauthorizedException`, `AS4HttpResponseTooLargeException`, `AS4SizeLimitException`).

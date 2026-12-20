@@ -28,7 +28,6 @@ import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.phase4.CAS4Version;
-import com.helger.phase4.config.AS4Configuration;
 import com.helger.phase4.ebms3header.Ebms3Receipt;
 import com.helger.phase4.ebms3header.Ebms3SignalMessage;
 import com.helger.phase4.ebms3header.Ebms3UserMessage;
@@ -116,11 +115,6 @@ public class AS4ReceiptMessage extends AbstractAS4Message <AS4ReceiptMessage>
       aSignalMessage.setMessageInfo (MessageHelperMethods.createEbms3MessageInfo (sMessageID, sRefToMsgID));
     }
 
-    // This is only here for testing in the HR eDelivery environment
-    final boolean bNoCustomContentInReceipt = AS4Configuration.getConfig ()
-                                                              .getAsBoolean ("as4.internal.no.custom.content.in.receipt",
-                                                                             false);
-
     final Ebms3Receipt aEbms3Receipt = new Ebms3Receipt ();
     if (aDSRefs.isNotEmpty () && bShouldUseNonRepudiation)
     {
@@ -146,44 +140,38 @@ public class AS4ReceiptMessage extends AbstractAS4Message <AS4ReceiptMessage>
       else
         LOGGER.info ("Non-repudiation is disabled, hence returning the source UserMessage in the Receipt");
 
-      if (!bNoCustomContentInReceipt)
+      // If the original usermessage is not signed, the receipt will contain
+      // the original message part without wss4j security
+      final Document aWrappedDoc = XMLFactory.newDocument ();
+      if (aEbms3UserMessageToRespond != null)
       {
-        // If the original usermessage is not signed, the receipt will contain
-        // the original message part without wss4j security
-        final Document aWrappedDoc = XMLFactory.newDocument ();
-        if (aEbms3UserMessageToRespond != null)
-        {
-          // It is not possible to directly contain the original UserMessage,
-          // because the XSD requires
-          // <xsd:any namespace="##other" processContents="lax"
-          // maxOccurs="unbounded"/>
-          // And UserMessage and SignalMessage share the same namespace NS
+        // It is not possible to directly contain the original UserMessage,
+        // because the XSD requires
+        // <xsd:any namespace="##other" processContents="lax"
+        // maxOccurs="unbounded"/>
+        // And UserMessage and SignalMessage share the same namespace NS
 
-          // As the Receipt cannot be empty, it is wrapped in another element
-          // of another namespace instead to work
-          final Element eWrappedRoot = (Element) aWrappedDoc.appendChild (aWrappedDoc.createElementNS (PHASE4_RECEIPT_WRAPPER_NS,
-                                                                                                       "OriginalUserMessage"));
-          eWrappedRoot.appendChild (aWrappedDoc.adoptNode (new Ebms3UserMessageMarshaller ().getAsElement (aEbms3UserMessageToRespond)));
-        }
-        else
-        {
-          // No user message provided
-          aWrappedDoc.appendChild (aWrappedDoc.createElementNS (PHASE4_RECEIPT_WRAPPER_NS,
-                                                                "WithoutOriginalUserMessage"));
-        }
-        aEbms3Receipt.addAny (aWrappedDoc.getDocumentElement ());
+        // As the Receipt cannot be empty, it is wrapped in another element
+        // of another namespace instead to work
+        final Element eWrappedRoot = (Element) aWrappedDoc.appendChild (aWrappedDoc.createElementNS (PHASE4_RECEIPT_WRAPPER_NS,
+                                                                                                     "OriginalUserMessage"));
+        eWrappedRoot.appendChild (aWrappedDoc.adoptNode (new Ebms3UserMessageMarshaller ().getAsElement (aEbms3UserMessageToRespond)));
       }
+      else
+      {
+        // No user message provided
+        aWrappedDoc.appendChild (aWrappedDoc.createElementNS (PHASE4_RECEIPT_WRAPPER_NS,
+                                                              "WithoutOriginalUserMessage"));
+      }
+      aEbms3Receipt.addAny (aWrappedDoc.getDocumentElement ());
     }
 
-    if (!bNoCustomContentInReceipt)
-    {
-      // Add a small phase4 marker in the Receipt (since v3.0.0)
-      final Document aDoc = XMLFactory.newDocument ();
-      final Element eRoot = (Element) aDoc.appendChild (aDoc.createElementNS (PHASE4_RECEIPT_INFO_NS, "phase4"));
-      eRoot.setAttributeNS (PHASE4_RECEIPT_INFO_NS, "version", CAS4Version.BUILD_VERSION);
-      eRoot.setAttributeNS (PHASE4_RECEIPT_INFO_NS, "timestamp", CAS4Version.BUILD_TIMESTAMP);
-      aEbms3Receipt.addAny (aDoc.getDocumentElement ());
-    }
+    // Add a small phase4 marker in the Receipt (since v3.0.0)
+    final Document aDoc = XMLFactory.newDocument ();
+    final Element eRoot = (Element) aDoc.appendChild (aDoc.createElementNS (PHASE4_RECEIPT_INFO_NS, "phase4"));
+    eRoot.setAttributeNS (PHASE4_RECEIPT_INFO_NS, "version", CAS4Version.BUILD_VERSION);
+    eRoot.setAttributeNS (PHASE4_RECEIPT_INFO_NS, "timestamp", CAS4Version.BUILD_TIMESTAMP);
+    aEbms3Receipt.addAny (aDoc.getDocumentElement ());
 
     aSignalMessage.setReceipt (aEbms3Receipt);
 

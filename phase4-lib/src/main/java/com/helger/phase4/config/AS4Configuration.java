@@ -215,6 +215,54 @@ public final class AS4Configuration
   public static final String PROPERTY_PHASE4_OUTGOING_STRICT_RECEIPT_NRR = "phase4.outgoing.strict.receiptnrr";
   public static final boolean DEFAULT_PHASE4_OUTGOING_STRICT_RECEIPT_NRR = true;
 
+  /**
+   * The string property with the ID of the default AS4 profile to use. It has no default value.
+   *
+   * @since 5.0.0
+   */
+  public static final String PROPERTY_PHASE4_DEFAULT_PROFILE = "phase4.default.profile";
+
+  /**
+   * The legacy name of {@link #PROPERTY_PHASE4_DEFAULT_PROFILE} (before v3.0.0). It is only read if
+   * {@link #PROPERTY_PHASE4_DEFAULT_PROFILE} is not configured.
+   *
+   * @since 5.0.0
+   */
+  public static final String PROPERTY_PHASE4_PROFILE_LEGACY = "phase4.profile";
+
+  /**
+   * The string property with the base path for dumping files. Relative paths are resolved against
+   * the application startup directory.
+   *
+   * @since 5.0.0
+   */
+  public static final String PROPERTY_PHASE4_DUMP_PATH = "phase4.dump.path";
+  public static final String DEFAULT_PHASE4_DUMP_PATH = "phase4-dumps";
+
+  /**
+   * The string property with the endpoint address of "our" AP for comparison. It has no default
+   * value.
+   *
+   * @since 5.0.0
+   */
+  public static final String PROPERTY_PHASE4_ENDPOINT_ADDRESS = "phase4.endpoint.address";
+
+  /**
+   * The boolean property that defines if stack traces are contained in error messages.
+   *
+   * @since 5.0.0
+   */
+  public static final String PROPERTY_PHASE4_ERRORMSG_INCLUDE_STACKTRACES = "phase4.errormsg.include.stacktraces";
+  public static final boolean DEFAULT_PHASE4_ERRORMSG_INCLUDE_STACKTRACES = false;
+
+  /**
+   * The boolean property that defines if special Domibus compatibility is needed.
+   *
+   * @since 5.0.0
+   */
+  public static final String PROPERTY_PHASE4_COMPATIBILITY_DOMIBUS = "phase4.compatibility.domibus";
+  public static final boolean DEFAULT_PHASE4_COMPATIBILITY_DOMIBUS = false;
+
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (AS4Configuration.class);
 
   private static final MultiConfigurationValueProvider VP = ConfigFactory.createDefaultValueProvider ();
@@ -394,13 +442,13 @@ public final class AS4Configuration
 
   /**
    * @return The AS4 profile to use, taken from the configuration item
-   *         <code>phase4.default.profile</code> (changed in 3.0.0; was <code>phase4.profile</code>
-   *         before). May be <code>null</code>.
+   *         {@value #PROPERTY_PHASE4_DEFAULT_PROFILE} (changed in 3.0.0; was
+   *         {@value #PROPERTY_PHASE4_PROFILE_LEGACY} before). May be <code>null</code>.
    */
   @Nullable
   public static String getDefaultAS4ProfileID ()
   {
-    return getConfig ().getAsStringOrFallback ("phase4.default.profile", "phase4.profile");
+    return getConfig ().getAsStringOrFallback (PROPERTY_PHASE4_DEFAULT_PROFILE, PROPERTY_PHASE4_PROFILE_LEGACY);
   }
 
   /**
@@ -437,19 +485,20 @@ public final class AS4Configuration
   }
 
   /**
-   * @return The dumping base path. Taken from the configuration item <code>phase4.dump.path</code>.
+   * @return The dumping base path. Taken from the configuration item
+   *         {@value #PROPERTY_PHASE4_DUMP_PATH}. Defaults to {@value #DEFAULT_PHASE4_DUMP_PATH}.
    * @see #getDumpBasePathFile() for the same data as a {@link File}
    */
   @NonNull
   public static String getDumpBasePath ()
   {
-    // "phase4-dumps" relative to application startup directory
-    return getConfig ().getAsString ("phase4.dump.path", "phase4-dumps");
+    // Relative to application startup directory
+    return getConfig ().getAsString (PROPERTY_PHASE4_DUMP_PATH, DEFAULT_PHASE4_DUMP_PATH);
   }
 
   /**
    * @return The dumping base path as a {@link File}. Taken from the configuration item
-   *         <code>phase4.dump.path</code>.
+   *         {@value #PROPERTY_PHASE4_DUMP_PATH}.
    * @see #getDumpBasePath() for the plain String
    */
   @NonNull
@@ -460,25 +509,27 @@ public final class AS4Configuration
 
   /**
    * @return The endpoint address of "our" AP for comparison. Taken from the configuration item
-   *         <code>phase4.endpoint.address</code>. For Peppol this is e.g. required to have the
+   *         {@value #PROPERTY_PHASE4_ENDPOINT_ADDRESS}. For Peppol this is e.g. required to have the
    *         `https` protocol in production mode.
    */
   @Nullable
   public static String getThisEndpointAddress ()
   {
-    return getConfig ().getAsString ("phase4.endpoint.address");
+    return getConfig ().getAsString (PROPERTY_PHASE4_ENDPOINT_ADDRESS);
   }
 
   /**
    * @return <code>true</code> if stack traces should be contained in error messages,
-   *         <code>false</code> if not. Defaults to <code>true</code>.
+   *         <code>false</code> if not. Taken from the configuration item
+   *         {@value #PROPERTY_PHASE4_ERRORMSG_INCLUDE_STACKTRACES}. Defaults to
+   *         {@value #DEFAULT_PHASE4_ERRORMSG_INCLUDE_STACKTRACES}.
    * @since 2.7.5
    */
   public static boolean isIncludeStackTraceInErrorMessages ()
   {
-    // Defaults to true for backwards compatibility reason
     // Changed default to false in v3.0.2
-    return getConfig ().getAsBoolean ("phase4.errormsg.include.stacktraces", false);
+    return getConfig ().getAsBoolean (PROPERTY_PHASE4_ERRORMSG_INCLUDE_STACKTRACES,
+                                      DEFAULT_PHASE4_ERRORMSG_INCLUDE_STACKTRACES);
   }
 
   /**
@@ -486,12 +537,13 @@ public final class AS4Configuration
    * where there are multiple Domibus nodes.
    *
    * @return <code>true</code> if advanced Domibus compatibility is needed, <code>false</code> if
-   *         not.
+   *         not. Taken from the configuration item {@value #PROPERTY_PHASE4_COMPATIBILITY_DOMIBUS}.
+   *         Defaults to {@value #DEFAULT_PHASE4_COMPATIBILITY_DOMIBUS}.
    * @since 4.0.1
    */
   public static boolean isCompatibilityModeDomibus ()
   {
-    return getConfig ().getAsBoolean ("phase4.compatibility.domibus", false);
+    return getConfig ().getAsBoolean (PROPERTY_PHASE4_COMPATIBILITY_DOMIBUS, DEFAULT_PHASE4_COMPATIBILITY_DOMIBUS);
   }
 
   /**

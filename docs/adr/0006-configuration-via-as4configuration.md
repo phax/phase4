@@ -29,7 +29,9 @@ mechanism of the ecosystem and gives users one place to look for every property.
 * Each library property has a `PROPERTY_<NAME>` constant, a `DEFAULT_<NAME>` constant where a
   default exists, and a typed getter in `AS4Configuration`. Property names start with `phase4.`
   and follow `phase4.<direction or area>.<name>` (e.g. `phase4.incoming.security.enforcepmode`,
-  `phase4.outgoing.strict.receiptnrr`).
+  `phase4.outgoing.strict.receiptnrr`). Exception: the ecosystem-wide ph-commons settings
+  `global.debug`, `global.production`, `global.nostartupinfo` and `global.datapath`, which
+  `AS4Configuration` reads with their common names.
 * A replaced property stays readable for one major version, with a warning, and its constant is
   deprecated for removal (as done for `phase4.incoming.duplicate.returnerror`).
 * Properties that only concern one network live in a configuration class of that network's
