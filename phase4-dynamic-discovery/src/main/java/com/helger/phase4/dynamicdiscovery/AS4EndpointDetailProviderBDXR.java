@@ -118,7 +118,8 @@ public class AS4EndpointDetailProviderBDXR implements IAS4EndpointDetailProvider
     {
       m_aEndpoint = m_aSMPClient.getEndpoint (aReceiverID, aDocTypeID, aProcID, m_aTP);
       if (m_aEndpoint == null)
-        throw new Phase4SMPException ("Failed to resolve SMP endpoint (" +
+        throw new Phase4SMPException (ESmpLookupErrorCode.NO_MATCHING_ENDPOINT,
+                                      "Failed to resolve SMP endpoint (" +
                                       aReceiverID.getURIEncoded () +
                                       ", " +
                                       aDocTypeID.getURIEncoded () +
@@ -142,7 +143,8 @@ public class AS4EndpointDetailProviderBDXR implements IAS4EndpointDetailProvider
     catch (final SMPClientException ex)
     {
       final boolean bRetryFeasible = SMPRetryClassifier.isRetryFeasible (ex);
-      throw new Phase4SMPException ("Failed to resolve SMP endpoint (" +
+      throw new Phase4SMPException (SMPRetryClassifier.getErrorCode (ex),
+                                    "Failed to resolve SMP endpoint (" +
                                     aReceiverID.getURIEncoded () +
                                     ", " +
                                     aDocTypeID.getURIEncoded () +

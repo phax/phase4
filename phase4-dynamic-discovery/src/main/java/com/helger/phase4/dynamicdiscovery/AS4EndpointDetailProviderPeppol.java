@@ -164,7 +164,9 @@ public class AS4EndpointDetailProviderPeppol implements IAS4EndpointDetailProvid
 
       if (m_aEndpoint == null)
       {
-        throw new Phase4SMPException ("Failed to resolve SMP endpoint (" +
+        throw new Phase4SMPException (aSSM == null ? ESmpLookupErrorCode.NO_SERVICE_METADATA
+                                                     : ESmpLookupErrorCode.NO_MATCHING_ENDPOINT,
+                                      "Failed to resolve SMP endpoint (" +
                                       aReceiverID.getURIEncoded () +
                                       ", " +
                                       aDocTypeID.getURIEncoded () +
@@ -195,7 +197,8 @@ public class AS4EndpointDetailProviderPeppol implements IAS4EndpointDetailProvid
     catch (final SMPClientException ex)
     {
       final boolean bRetryFeasible = SMPRetryClassifier.isRetryFeasible (ex);
-      throw new Phase4SMPException ("Failed to resolve SMP endpoint (" +
+      throw new Phase4SMPException (SMPRetryClassifier.getErrorCode (ex),
+                                    "Failed to resolve SMP endpoint (" +
                                     aReceiverID.getURIEncoded () +
                                     ", " +
                                     aDocTypeID.getURIEncoded () +

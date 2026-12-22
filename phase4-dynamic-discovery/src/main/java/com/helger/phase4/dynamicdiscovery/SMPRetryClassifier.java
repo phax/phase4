@@ -21,15 +21,18 @@ import java.io.IOException;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.http.CHttp;
 import com.helger.phase4.messaging.http.HttpRetryClassifier;
 import com.helger.smpclient.exception.SMPClientBadResponseException;
 import com.helger.smpclient.exception.SMPClientException;
 import com.helger.smpclient.exception.SMPClientHttpException;
+import com.helger.smpclient.exception.SMPClientNotFoundException;
 import com.helger.smpclient.exception.SMPClientSMPUnavailableException;
 
 /**
  * Decide whether a failed SMP lookup may be retried at a later point in time. SMP queries are HTTP
- * GET requests, so replaying them is always safe.
+ * GET requests, so replaying them is always safe. Also determine the {@link ESmpLookupErrorCode} of a
+ * failed SMP lookup.
  *
  * @author Philip Helger
  * @since 4.9.0
@@ -74,6 +77,42 @@ public final class SMPRetryClassifier
       // certificate mismatch
       default -> ex.getCause () instanceof final IOException aIOEx &&
                  HttpRetryClassifier.classifyException (aIOEx).isRetryFeasible (true);
+    };
+  }
+
+  /**
+   * Get the error code for the provided SMP client exception.
+   * <ul>
+   * <li>HTTP 404 - {@link ESmpLookupErrorCode#NO_SERVICE_METADATA}</li>
+   * <li>The SMP could not be contacted at all, answered with an HTTP 5xx status code or with an
+   * invalid response, or another {@link IOException} occurred -
+   * {@link ESmpLookupErrorCode#SMP_UNAVAILABLE}</li>
+   * <li>Everything else (e.g. other HTTP 4xx status codes, identifier or certificate mismatch) -
+   * {@link ESmpLookupErrorCode#OTHER}</li>
+   * </ul>
+   *
+   * @param ex
+   *        The exception to check. May not be <code>null</code>.
+   * @return The error code and never <code>null</code>.
+   * @since 4.9.4
+   */
+  @NonNull
+  public static ESmpLookupErrorCode getErrorCode (@NonNull final SMPClientException ex)
+  {
+    return switch (ex)
+    {
+      // The SMP answered that it has no such Service Metadata
+      case final SMPClientNotFoundException aNotFoundEx -> ESmpLookupErrorCode.NO_SERVICE_METADATA;
+      // The SMP could not be contacted at all
+      case final SMPClientSMPUnavailableException aUnavailableEx -> ESmpLookupErrorCode.SMP_UNAVAILABLE;
+      // An HTTP response was received - a 5xx is a problem of the SMP, a 4xx one of the request
+      case final SMPClientHttpException aHttpEx -> aHttpEx.getResponseStatusCode () >= CHttp.HTTP_INTERNAL_SERVER_ERROR
+                                                   ? ESmpLookupErrorCode.SMP_UNAVAILABLE
+                                                   : ESmpLookupErrorCode.OTHER;
+      // Invalid signature, malformed or empty response, missing trust store
+      case final SMPClientBadResponseException aBadResponseEx -> ESmpLookupErrorCode.SMP_UNAVAILABLE;
+      // Any other technical problem, otherwise e.g. identifier or certificate mismatch
+      default -> ex.getCause () instanceof IOException ? ESmpLookupErrorCode.SMP_UNAVAILABLE : ESmpLookupErrorCode.OTHER;
     };
   }
 }

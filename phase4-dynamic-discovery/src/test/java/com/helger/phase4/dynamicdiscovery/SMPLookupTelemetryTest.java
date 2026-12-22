@@ -116,7 +116,7 @@ public final class SMPLookupTelemetryTest
   @Test
   public void testFailure ()
   {
-    final Phase4SMPException aEx = new Phase4SMPException ("Not found");
+    final Phase4SMPException aEx = new Phase4SMPException (ESmpLookupErrorCode.NO_MATCHING_ENDPOINT, "Not found");
     aEx.setRetryFeasible (false);
     try
     {
