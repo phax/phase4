@@ -21,17 +21,17 @@ import org.apache.hc.core5.util.Timeout;
 import com.helger.base.CGlobal;
 import com.helger.http.tls.ETLSVersion;
 import com.helger.http.tls.TLSConfigurationMode;
-import com.helger.httpclient.HttpClientSettings;
 import com.helger.phase4.CAS4;
 import com.helger.phase4.CAS4Version;
+import com.helger.phase4.messaging.http.Phase4HttpClientSettings;
 
 /**
- * Special {@link HttpClientSettings} with better defaults for HR eDelivery
+ * Special {@link Phase4HttpClientSettings} with better defaults for HR eDelivery
  *
  * @author Philip Helger
  * @since 4.0.2
  */
-public class Phase4HREDeliveryHttpClientSettings extends HttpClientSettings
+public class Phase4HREDeliveryHttpClientSettings extends Phase4HttpClientSettings
 {
   public static final Timeout DEFAULT_HR_EDELIVERY_CONNECTION_REQUEST_TIMEOUT = Timeout.ofSeconds (1);
   public static final Timeout DEFAULT_HR_EDELIVERY_CONNECT_TIMEOUT = Timeout.ofSeconds (5);

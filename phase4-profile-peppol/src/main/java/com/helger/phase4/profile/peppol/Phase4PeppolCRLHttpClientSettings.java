@@ -36,5 +36,8 @@ public class Phase4PeppolCRLHttpClientSettings extends Phase4PeppolHttpClientSet
 
     // CRL downloads are not retried on the phase4-level
     setDisableAutomaticRetries (false);
+
+    // CRL servers are usually the same, so keep the cookies
+    setCookieManagementEnabled (true);
   }
 }

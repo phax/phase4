@@ -35,10 +35,11 @@ import com.helger.nss.MozillaNSSTrustStore;
 import com.helger.phase4.CAS4;
 import com.helger.phase4.CAS4Version;
 import com.helger.phase4.logging.Phase4LoggerFactory;
+import com.helger.phase4.messaging.http.Phase4HttpClientSettings;
 import com.helger.security.revocation.CertificateRevocationCheckerDefaults;
 
 /**
- * Special {@link HttpClientSettings} with better defaults for Peppol.<br>
+ * Special {@link Phase4HttpClientSettings} with better defaults for Peppol.<br>
  * Was originally in phase4-peppol-client but was moved to phase4-profile-peppol in v2.7.4
  * <p>
  * <b>Behaviour change in 4.5.0:</b> Prior to 4.5.0 this class installed an SSLContext that trusted
@@ -64,7 +65,7 @@ import com.helger.security.revocation.CertificateRevocationCheckerDefaults;
  * @author Philip Helger
  * @since 0.9.10, 2.7.4
  */
-public class Phase4PeppolHttpClientSettings extends HttpClientSettings
+public class Phase4PeppolHttpClientSettings extends Phase4HttpClientSettings
 {
   public static final Timeout DEFAULT_PEPPOL_CONNECTION_REQUEST_TIMEOUT = Timeout.ofSeconds (1);
   // 10 seconds according to Peppol SLAs

@@ -16,6 +16,7 @@
  */
 package com.helger.phase4.profile.peppol;
 
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
@@ -35,6 +36,8 @@ public final class Phase4PeppolHttpClientSettingsTest
     final Phase4PeppolHttpClientSettings aSettings = new Phase4PeppolHttpClientSettings ();
     // 4.5.0 onwards: no implicit SSLContext is installed
     assertNull (aSettings.getSSLContext ());
+    // AS4 is stateless
+    assertFalse (aSettings.isCookieManagementEnabled ());
   }
 
   @Test

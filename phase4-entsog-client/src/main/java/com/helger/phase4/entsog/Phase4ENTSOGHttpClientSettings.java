@@ -24,17 +24,17 @@ import org.apache.hc.core5.util.Timeout;
 import com.helger.base.CGlobal;
 import com.helger.http.tls.ETLSVersion;
 import com.helger.http.tls.TLSConfigurationMode;
-import com.helger.httpclient.HttpClientSettings;
 import com.helger.phase4.CAS4;
 import com.helger.phase4.CAS4Version;
+import com.helger.phase4.messaging.http.Phase4HttpClientSettings;
 
 /**
- * Special {@link HttpClientSettings} with better defaults for ENTSOG.
+ * Special {@link Phase4HttpClientSettings} with better defaults for ENTSOG.
  *
  * @author Pavel Rotek
  * @since 0.14.0
  */
-public class Phase4ENTSOGHttpClientSettings extends HttpClientSettings
+public class Phase4ENTSOGHttpClientSettings extends Phase4HttpClientSettings
 {
   public static final Timeout DEFAULT_ENTSOG_CONNECTION_REQUEST_TIMEOUT = Timeout.ofSeconds (1);
   public static final Timeout DEFAULT_ENTSOG_CONNECT_TIMEOUT = Timeout.ofSeconds (5);

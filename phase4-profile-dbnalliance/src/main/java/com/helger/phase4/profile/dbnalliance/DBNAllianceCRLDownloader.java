@@ -39,11 +39,12 @@ public class DBNAllianceCRLDownloader extends CRLDownloader
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (DBNAllianceCRLDownloader.class);
 
   /**
-   * Default constructor using {@link Phase4DBNAllianceHttpClientSettings}.
+   * Default constructor using {@link Phase4DBNAllianceHttpClientSettings} with enabled cookie management, because CRL
+   * servers are usually the same.
    */
   public DBNAllianceCRLDownloader ()
   {
-    this (new Phase4DBNAllianceHttpClientSettings ());
+    this (new Phase4DBNAllianceHttpClientSettings ().setCookieManagementEnabled (true));
   }
 
   /**
