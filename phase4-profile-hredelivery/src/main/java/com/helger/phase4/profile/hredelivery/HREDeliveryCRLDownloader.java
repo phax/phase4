@@ -41,11 +41,12 @@ public class HREDeliveryCRLDownloader extends CRLDownloader
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (HREDeliveryCRLDownloader.class);
 
   /**
-   * Default constructor using {@link Phase4HREDeliveryHttpClientSettings}.
+   * Default constructor using {@link Phase4HREDeliveryHttpClientSettings} with enabled cookie management, because CRL
+   * servers are usually the same.
    */
   public HREDeliveryCRLDownloader ()
   {
-    this (new Phase4HREDeliveryHttpClientSettings ());
+    this (new Phase4HREDeliveryHttpClientSettings ().setCookieManagementEnabled (true));
   }
 
   /**

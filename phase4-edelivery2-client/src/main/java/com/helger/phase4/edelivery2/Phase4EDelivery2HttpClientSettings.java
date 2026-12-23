@@ -22,19 +22,19 @@ import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.CGlobal;
 import com.helger.http.tls.ETLSVersion;
 import com.helger.http.tls.TLSConfigurationMode;
-import com.helger.httpclient.HttpClientSettings;
 import com.helger.phase4.CAS4;
 import com.helger.phase4.CAS4Version;
+import com.helger.phase4.messaging.http.Phase4HttpClientSettings;
 
 /**
- * Special {@link HttpClientSettings} with better defaults for eDelivery AS4 2.0. TLS 1.2 is the
+ * Special {@link Phase4HttpClientSettings} with better defaults for eDelivery AS4 2.0. TLS 1.2 is the
  * minimum required version; TLS 1.3 is preferred.
  *
  * @author Philip Helger
  * @since 4.4.0
  */
 @NotThreadSafe
-public class Phase4EDelivery2HttpClientSettings extends HttpClientSettings
+public class Phase4EDelivery2HttpClientSettings extends Phase4HttpClientSettings
 {
   @SuppressWarnings ("hiding")
   public static final Timeout DEFAULT_CONNECTION_REQUEST_TIMEOUT = Timeout.ofSeconds (1);

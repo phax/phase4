@@ -16,6 +16,8 @@
  */
 package com.helger.phase4.profile.peppol;
 
+import static org.junit.Assert.assertTrue;
+
 import org.junit.Test;
 
 /**
@@ -28,6 +30,8 @@ public final class Phase4PeppolCRLHttpClientSettingsTest
   @Test
   public void testBasic ()
   {
-    new Phase4PeppolCRLHttpClientSettings ();
+    final Phase4PeppolCRLHttpClientSettings aSettings = new Phase4PeppolCRLHttpClientSettings ();
+    // CRL servers are usually the same
+    assertTrue (aSettings.isCookieManagementEnabled ());
   }
 }

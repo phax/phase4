@@ -30,17 +30,17 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.tls.ETLSVersion;
 import com.helger.http.tls.TLSConfigurationMode;
-import com.helger.httpclient.HttpClientSettings;
 import com.helger.phase4.CAS4;
 import com.helger.phase4.CAS4Version;
+import com.helger.phase4.messaging.http.Phase4HttpClientSettings;
 
 /**
- * Special {@link HttpClientSettings} with better defaults for euctp.
+ * Special {@link Phase4HttpClientSettings} with better defaults for euctp.
  *
  * @author Ulrik Stehling
  */
 @NotThreadSafe
-public class Phase4EuCtpHttpClientSettings extends HttpClientSettings
+public class Phase4EuCtpHttpClientSettings extends Phase4HttpClientSettings
 {
   public static final Timeout DEFAULT_EUCTP_CONNECTION_REQUEST_TIMEOUT = Timeout.ofSeconds (1);
   public static final Timeout DEFAULT_EUCTP_CONNECT_TIMEOUT = Timeout.ofSeconds (5);

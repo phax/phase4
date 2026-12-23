@@ -54,7 +54,6 @@ import com.helger.http.CHttpHeader;
 import com.helger.http.header.HttpHeaderMap;
 import com.helger.httpclient.HttpClientFactory;
 import com.helger.httpclient.HttpClientManager;
-import com.helger.httpclient.HttpClientSettings;
 import com.helger.httpclient.IHttpClientProvider;
 import com.helger.httpclient.response.ExtendedHttpResponseException;
 import com.helger.phase4.client.IAS4OnRetryCallback;
@@ -82,13 +81,14 @@ public class BasicHttpPoster implements IHttpPoster
   /**
    * @return The default {@link HttpClientFactory} to be used. Never <code>null</code>. Since 4.9.0
    *         all automatic retries of Apache HttpClient are disabled, because retries are handled on
-   *         the phase4-level.
+   *         the phase4-level. Since 5.0.0 {@link Phase4HttpClientSettings} are used, so cookie
+   *         management is disabled.
    * @since 0.8.3
    */
   @NonNull
   public static HttpClientFactory createDefaultHttpClientFactory ()
   {
-    return new HttpClientFactory (new HttpClientSettings ().setDisableAutomaticRetries (true));
+    return new HttpClientFactory (new Phase4HttpClientSettings ().setDisableAutomaticRetries (true));
   }
 
   private static final Logger LOGGER = Phase4LoggerFactory.getLogger (BasicHttpPoster.class);
